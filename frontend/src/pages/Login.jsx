@@ -57,17 +57,17 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FDEFF6] via-[#FCE4F1] to-[#FBE4F0] flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#F0FCFD] via-[#E0F7F8] to-[#E6FAF9] flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
       {/* Background Soft Blush and Magenta Glows */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#E14DB0]/15 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-[#B5179E]/15 blur-3xl pointer-events-none" />
+      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#52DEE5]/15 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-[#52DEE5]/15 blur-3xl pointer-events-none" />
 
       {/* Login Card in White Plum Luxe */}
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="w-full max-w-md bg-white border border-[#F6D3E6] rounded-3xl shadow-[0_16px_40px_rgba(181,23,158,0.12)] p-6 sm:p-8 text-[#6B4A62] relative z-10"
+        className="w-full max-w-md bg-white border border-[#BCEEF1] rounded-3xl shadow-[0_16px_40px_rgba(82, 222, 229,0.12)] p-6 sm:p-8 text-[#6B4A62] relative z-10"
       >
         {/* Header */}
         <div className="text-center mb-6">
@@ -84,7 +84,7 @@ export default function Login() {
           <p className="text-xs font-semibold text-[#6B4A62] tracking-normal">
             Multi-Vendor E-Commerce Analytics Platform
           </p>
-          <p className="text-[11px] uppercase tracking-wider font-semibold text-[#B5179E] mt-2">
+          <p className="text-[11px] uppercase tracking-wider font-semibold text-[#52DEE5] mt-2">
             Platform Operations Access
           </p>
         </div>
@@ -97,14 +97,14 @@ export default function Login() {
               Email Address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#B5179E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-[#52DEE5] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@shopsense.com"
-                className="w-full pl-10 pr-4 py-2.5 bg-[#FDEFF6]/50 border border-[#F6D3E6] rounded-xl text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 focus:border-[#B5179E] transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-[#F0FCFD]/50 border border-[#BCEEF1] rounded-xl text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
               />
             </div>
           </div>
@@ -115,14 +115,14 @@ export default function Login() {
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#B5179E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[#52DEE5] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full pl-10 pr-10 py-2.5 bg-[#FDEFF6]/50 border border-[#F6D3E6] rounded-xl text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 focus:border-[#B5179E] transition-all"
+                className="w-full pl-10 pr-10 py-2.5 bg-[#F0FCFD]/50 border border-[#BCEEF1] rounded-xl text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
               />
               <button
                 type="button"
@@ -139,7 +139,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#B5179E] via-[#E14DB0] to-[#7A1259] text-white font-semibold text-sm shadow-md hover:shadow-[0_8px_20px_rgba(181,23,158,0.35)] transition-all duration-200 flex items-center justify-center gap-2 group disabled:opacity-60"
+            className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white font-semibold text-sm shadow-md hover:shadow-[0_8px_20px_rgba(82, 222, 229,0.35)] transition-all duration-200 flex items-center justify-center gap-2 group disabled:opacity-60"
           >
             {loading ? (
               <span>Authenticating...</span>
@@ -153,14 +153,14 @@ export default function Login() {
         </form>
 
         {/* 1-Click Admin Access */}
-        <div className="mt-5 pt-5 border-t border-[#F6D3E6]">
+        <div className="mt-5 pt-5 border-t border-[#BCEEF1]">
           <button
             type="button"
             onClick={handleAdminQuickAccess}
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-xl border border-[#F6D3E6] bg-[#FDEFF6] hover:bg-[#FCE4F1] text-[#7A1259] hover:text-[#3B0A33] font-semibold text-xs transition-all flex items-center justify-center gap-2 group shadow-xs"
+            className="w-full py-2.5 px-4 rounded-xl border border-[#BCEEF1] bg-[#F0FCFD] hover:bg-[#E0F7F8] text-[#2BB8BF] hover:text-[#3B0A33] font-semibold text-xs transition-all flex items-center justify-center gap-2 group shadow-xs"
           >
-            <ShieldCheck className="w-4 h-4 text-[#B5179E]" />
+            <ShieldCheck className="w-4 h-4 text-[#52DEE5]" />
             <span>1-Click Admin Access</span>
           </button>
         </div>

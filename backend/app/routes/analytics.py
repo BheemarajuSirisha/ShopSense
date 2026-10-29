@@ -1,5 +1,5 @@
-from typing import List
-from fastapi import APIRouter, Depends, Query
+from typing import List, Optional
+from fastapi import APIRouter, Depends, Query, Header
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.schemas.analytics import (
@@ -90,3 +90,62 @@ def category_revenue_breakdown(db: Session = Depends(get_db)):
     Returns revenue breakdown by product category with share percentage.
     """
     return get_category_revenue(db)
+
+
+@router.get("/customers")
+def customer_analytics(
+    vendor_id: Optional[int] = Query(None, description="Filter by vendor ID (Admin only)"),
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    """
+    Customer Analytics Dashboard:
+    - Customer: returns only private personal insights
+    - Vendor: returns only aggregated stats with anonymized customer identities
+    - Admin: marketplace-wide metrics, top customers, and segment distribution
+    """
+    from app.services.customer_analytics_service import get_customer_analytics_dashboard
+    from app.routes.inventory import get_optional_user
+
+    user = get_optional_user(authorization)
+    role = (user.get("role") or "admin").lower() if user else "admin"
+    c_id = user.get("customer_id") if user else None
+
+    if role == "vendor":
+        effective_v_id = user.get("vendor_id") or 1
+    else:
+        effective_v_id = vendor_id
+
+    return get_customer_analytics_dashboard(
+        db,
+        user_role=role,
+        vendor_id=effective_v_id,
+        customer_id=c_id
+    )
+
+
+@router.get("/segments")
+def customer_segments_analytics(
+    vendor_id: Optional[int] = Query(None, description="Filter by vendor ID"),
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    """
+    K-Means Customer Segmentation:
+    - Features: total orders, total spending, AOV, purchase frequency, recency
+    - StandardScaler normalization
+    - Dynamic persona mapping (High-Value, Regular, Occasional, At-Risk)
+    - Measured Silhouette Score and target evaluation
+    """
+    from app.services.customer_analytics_service import get_customer_segments_analytics
+    from app.routes.inventory import get_optional_user
+
+    user = get_optional_user(authorization)
+    role = (user.get("role") or "admin").lower() if user else "admin"
+
+    if role == "vendor":
+        effective_v_id = user.get("vendor_id") or 1
+    else:
+        effective_v_id = vendor_id
+
+    return get_customer_segments_analytics(db, vendor_id=effective_v_id)

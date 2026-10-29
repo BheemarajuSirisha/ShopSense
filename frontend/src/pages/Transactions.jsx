@@ -239,7 +239,7 @@ export default function Transactions() {
             <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#3B0A33]">
               Transactions Ledger
             </h1>
-            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-[#FCE4F1] text-[#B5179E] border border-[#F6D3E6]">
+            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-[#E0F7F8] text-[#52DEE5] border border-[#BCEEF1]">
               PostgreSQL Persisted
             </span>
           </div>
@@ -252,24 +252,24 @@ export default function Transactions() {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className="p-2.5 rounded-xl border border-[#F6D3E6] bg-white hover:bg-[#FDEFF6] text-[#6B4A62] transition-all shadow-xs flex items-center gap-2 text-sm font-medium"
+            className="p-2.5 rounded-xl border border-[#BCEEF1] bg-white hover:bg-[#F0FCFD] text-[#6B4A62] transition-all shadow-xs flex items-center gap-2 text-sm font-medium"
             title="Refresh Ledger"
           >
-            <RefreshCw className={`w-4 h-4 text-[#B5179E] ${refreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4 text-[#52DEE5] ${refreshing ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline">Refresh</span>
           </button>
 
           <button
             onClick={handleExportCSV}
-            className="px-4 py-2.5 rounded-xl border border-[#F6D3E6] bg-white hover:bg-[#FDEFF6] text-[#3B0A33] transition-all shadow-xs flex items-center gap-2 text-sm font-semibold"
+            className="px-4 py-2.5 rounded-xl border border-[#BCEEF1] bg-white hover:bg-[#F0FCFD] text-[#3B0A33] transition-all shadow-xs flex items-center gap-2 text-sm font-semibold"
           >
-            <Download className="w-4 h-4 text-[#B5179E]" />
+            <Download className="w-4 h-4 text-[#52DEE5]" />
             <span>Export CSV</span>
           </button>
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#B5179E] via-[#E14DB0] to-[#7A1259] text-white hover:shadow-[0_8px_20px_rgba(181,23,158,0.3)] transition-all shadow-sm flex items-center gap-2 text-sm font-semibold"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white hover:shadow-[0_8px_20px_rgba(82, 222, 229,0.3)] transition-all shadow-sm flex items-center gap-2 text-sm font-semibold"
           >
             <Plus className="w-4 h-4" />
             <span>Record Sale</span>
@@ -305,7 +305,7 @@ export default function Transactions() {
       </div>
 
       {/* Filter and Search Bar: search by vendor/product, filter by vendor & date range */}
-      <div className="plum-card p-5 bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)] space-y-4">
+      <div className="plum-card p-5 bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)] space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5">
           {/* Search by vendor / product / id */}
           <div className="md:col-span-4 relative">
@@ -318,7 +318,7 @@ export default function Transactions() {
                 setSearchQuery(e.target.value);
                 setPage(1);
               }}
-              className="w-full pl-9 pr-4 py-2.5 bg-[#FDEFF6]/40 border border-[#F6D3E6] rounded-xl text-xs sm:text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 focus:border-[#B5179E] transition-all"
+              className="w-full pl-9 pr-4 py-2.5 bg-[#F0FCFD]/40 border border-[#BCEEF1] rounded-xl text-xs sm:text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
             />
           </div>
 
@@ -330,7 +330,7 @@ export default function Transactions() {
                 setSelectedVendor(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3.5 py-2.5 bg-[#FDEFF6]/40 border border-[#F6D3E6] rounded-xl text-xs sm:text-sm text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 focus:border-[#B5179E] transition-all font-medium"
+              className="w-full px-3.5 py-2.5 bg-[#F0FCFD]/40 border border-[#BCEEF1] rounded-xl text-xs sm:text-sm text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all font-medium"
             >
               <option value="all">All Vendors</option>
               {vendors.map(v => (
@@ -350,7 +350,7 @@ export default function Transactions() {
                 setFromDate(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3 py-2 bg-[#FDEFF6]/40 border border-[#F6D3E6] rounded-xl text-xs text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 focus:border-[#B5179E] transition-all"
+              className="w-full px-3 py-2 bg-[#F0FCFD]/40 border border-[#BCEEF1] rounded-xl text-xs text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
               title="Filter from date"
             />
           </div>
@@ -364,7 +364,7 @@ export default function Transactions() {
                 setToDate(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3 py-2 bg-[#FDEFF6]/40 border border-[#F6D3E6] rounded-xl text-xs text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 focus:border-[#B5179E] transition-all"
+              className="w-full px-3 py-2 bg-[#F0FCFD]/40 border border-[#BCEEF1] rounded-xl text-xs text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
               title="Filter to date"
             />
           </div>
@@ -374,7 +374,7 @@ export default function Transactions() {
             {hasActiveFilters && (
               <button
                 onClick={handleResetFilters}
-                className="w-full p-2.5 rounded-xl border border-[#F6D3E6] bg-[#FDEFF6] hover:bg-[#FCE4F1] text-[#7A1259] flex items-center justify-center transition-all"
+                className="w-full p-2.5 rounded-xl border border-[#BCEEF1] bg-[#F0FCFD] hover:bg-[#E0F7F8] text-[#2BB8BF] flex items-center justify-center transition-all"
                 title="Reset all filters"
               >
                 <FilterX className="w-4 h-4" />
@@ -384,11 +384,11 @@ export default function Transactions() {
         </div>
 
         {/* Filter Chips & Limit Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-[#A98AA0] pt-2 border-t border-[#F6D3E6]/60 gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-[#A98AA0] pt-2 border-t border-[#BCEEF1]/60 gap-2">
           <div className="flex items-center gap-2">
             <span>Showing records: <strong>{totalCount}</strong> matching transactions</span>
             {hasActiveFilters && (
-              <span className="text-[#B5179E] font-semibold">(Filtered)</span>
+              <span className="text-[#52DEE5] font-semibold">(Filtered)</span>
             )}
           </div>
 
@@ -400,7 +400,7 @@ export default function Transactions() {
                 setLimit(Number(e.target.value));
                 setPage(1);
               }}
-              className="px-2.5 py-1 bg-[#FDEFF6]/60 border border-[#F6D3E6] rounded-lg text-xs font-semibold text-[#7A1259] focus:outline-none"
+              className="px-2.5 py-1 bg-[#F0FCFD]/60 border border-[#BCEEF1] rounded-lg text-xs font-semibold text-[#2BB8BF] focus:outline-none"
             >
               <option value={10}>10</option>
               <option value={25}>25</option>
@@ -412,7 +412,7 @@ export default function Transactions() {
 
       {/* Transactions Paginated Table */}
       {loading ? (
-        <div className="plum-card p-6 bg-white rounded-2xl border border-[#F6D3E6]">
+        <div className="plum-card p-6 bg-white rounded-2xl border border-[#BCEEF1]">
           <TableSkeleton rows={limit} />
         </div>
       ) : transactions.length === 0 ? (
@@ -428,11 +428,11 @@ export default function Transactions() {
           onAction={hasActiveFilters ? handleResetFilters : () => setIsModalOpen(true)}
         />
       ) : (
-        <div className="plum-card overflow-hidden bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+        <div className="plum-card overflow-hidden bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#F6D3E6] bg-[#FDEFF6] text-[11px] uppercase tracking-wider text-[#A98AA0] font-semibold">
+                <tr className="border-b border-[#BCEEF1] bg-[#F0FCFD] text-[11px] uppercase tracking-wider text-[#A98AA0] font-semibold">
                   <th className="py-3.5 px-6">Transaction ID</th>
                   <th className="py-3.5 px-6">Date & Time</th>
                   <th className="py-3.5 px-6">Vendor Name</th>
@@ -442,7 +442,7 @@ export default function Transactions() {
                   <th className="py-3.5 px-6 text-center">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F6D3E6]/60 text-sm">
+              <tbody className="divide-y divide-[#BCEEF1]/60 text-sm">
                 {transactions.map((txn, idx) => {
                   const dateStr = txn.transaction_date 
                     ? new Date(txn.transaction_date).toLocaleDateString('en-IN', {
@@ -460,10 +460,10 @@ export default function Transactions() {
                   return (
                     <tr 
                       key={txn.transaction_id}
-                      className="hover:bg-[#FDEFF6]/40 transition-colors group"
+                      className="hover:bg-[#F0FCFD]/40 transition-colors group"
                     >
                       <td className="py-4 px-6">
-                        <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FDEFF6] text-[#7A1259] border border-[#F6D3E6]">
+                        <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#F0FCFD] text-[#2BB8BF] border border-[#BCEEF1]">
                           #TXN{txn.transaction_id}
                         </span>
                       </td>
@@ -477,7 +477,7 @@ export default function Transactions() {
 
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-2">
-                          <Store className="w-4 h-4 text-[#E14DB0] shrink-0" />
+                          <Store className="w-4 h-4 text-[#52DEE5] shrink-0" />
                           <span className="text-[#6B4A62] font-medium">
                             {txn.vendor_name || `Vendor #${txn.vendor_id}`}
                           </span>
@@ -486,7 +486,7 @@ export default function Transactions() {
 
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-2">
-                          <Package className="w-4 h-4 text-[#B5179E] shrink-0" />
+                          <Package className="w-4 h-4 text-[#52DEE5] shrink-0" />
                           <span className="font-semibold text-[#3B0A33]">
                             {txn.product_name || `Product #${txn.product_id}`}
                           </span>
@@ -494,13 +494,13 @@ export default function Transactions() {
                       </td>
 
                       <td className="py-4 px-6 text-center">
-                        <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#FDEFF6] border border-[#F6D3E6] font-semibold text-xs text-[#3B0A33]">
+                        <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#F0FCFD] border border-[#BCEEF1] font-semibold text-xs text-[#3B0A33]">
                           {txn.quantity}
                         </span>
                       </td>
 
                       <td className="py-4 px-6 text-right">
-                        <span className="font-bold text-[#B5179E] text-base">
+                        <span className="font-bold text-[#52DEE5] text-base">
                           {formatINR(txn.amount)}
                         </span>
                       </td>
@@ -518,7 +518,7 @@ export default function Transactions() {
           </div>
 
           {/* Pagination Controls */}
-          <div className="p-4 border-t border-[#F6D3E6] bg-[#FDEFF6]/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div className="p-4 border-t border-[#BCEEF1] bg-[#F0FCFD]/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div className="text-[#A98AA0]">
               Showing page <strong>{page}</strong> of <strong>{totalPages}</strong> ({totalCount} total transactions)
             </div>
@@ -527,7 +527,7 @@ export default function Transactions() {
               <button
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page <= 1}
-                className="px-3 py-1.5 rounded-xl border border-[#F6D3E6] bg-white text-[#6B4A62] hover:bg-[#FDEFF6] disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1 font-medium"
+                className="px-3 py-1.5 rounded-xl border border-[#BCEEF1] bg-white text-[#6B4A62] hover:bg-[#F0FCFD] disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1 font-medium"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Prev</span>
@@ -549,8 +549,8 @@ export default function Transactions() {
                       onClick={() => setPage(pNum)}
                       className={`w-8 h-8 rounded-xl text-xs font-semibold transition-all ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#B5179E] to-[#7A1259] text-white shadow-xs'
-                          : 'bg-white border border-[#F6D3E6] text-[#6B4A62] hover:bg-[#FDEFF6]'
+                          ? 'bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white shadow-xs'
+                          : 'bg-white border border-[#BCEEF1] text-[#6B4A62] hover:bg-[#F0FCFD]'
                       }`}
                     >
                       {pNum}
@@ -562,7 +562,7 @@ export default function Transactions() {
               <button
                 onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages}
-                className="px-3 py-1.5 rounded-xl border border-[#F6D3E6] bg-white text-[#6B4A62] hover:bg-[#FDEFF6] disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1 font-medium"
+                className="px-3 py-1.5 rounded-xl border border-[#BCEEF1] bg-white text-[#6B4A62] hover:bg-[#F0FCFD] disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1 font-medium"
               >
                 <span>Next</span>
                 <ChevronRight className="w-4 h-4" />
@@ -587,7 +587,7 @@ export default function Transactions() {
               value={formData.product_id}
               onChange={(e) => handleProductChange(e.target.value)}
               required
-              className="w-full px-3.5 py-2.5 text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#B5179E] text-[#3B0A33]"
+              className="w-full px-3.5 py-2.5 text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#52DEE5] text-[#3B0A33]"
             >
               <option value="">-- Choose a Product --</option>
               {products.map(p => (
@@ -609,7 +609,7 @@ export default function Transactions() {
                 value={formData.quantity}
                 onChange={(e) => handleQuantityChange(e.target.value)}
                 required
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#B5179E] text-[#3B0A33]"
+                className="w-full px-3.5 py-2.5 text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#52DEE5] text-[#3B0A33]"
               />
             </div>
 
@@ -624,7 +624,7 @@ export default function Transactions() {
                 value={formData.amount}
                 onChange={(e) => setFormData(prev => ({ ...prev, amount: e.target.value }))}
                 required
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#B5179E] font-semibold text-[#B5179E]"
+                className="w-full px-3.5 py-2.5 text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#52DEE5] font-semibold text-[#52DEE5]"
               />
             </div>
           </div>
@@ -636,18 +636,18 @@ export default function Transactions() {
             </p>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#F6D3E6]">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#BCEEF1]">
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="px-4 py-2 rounded-xl border border-[#F6D3E6] text-[#6B4A62] text-sm font-medium hover:bg-[#FDEFF6]"
+              className="px-4 py-2 rounded-xl border border-[#BCEEF1] text-[#6B4A62] text-sm font-medium hover:bg-[#F0FCFD]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#B5179E] via-[#E14DB0] to-[#7A1259] text-white text-sm font-semibold hover:shadow-[0_4px_16px_rgba(181,23,158,0.35)] transition-all"
+              className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white text-sm font-semibold hover:shadow-[0_4px_16px_rgba(82, 222, 229,0.35)] transition-all"
             >
               {submitting ? 'Recording...' : 'Confirm Sale'}
             </button>

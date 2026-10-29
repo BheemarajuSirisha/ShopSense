@@ -15,13 +15,13 @@ import EmptyState from '../components/EmptyState';
 import { analyticsApi } from '../api';
 import { formatINR } from '../utils/formatters';
 
-// Strictly magenta/pink shades:
-// #7A1259, #B5179E, #E14DB0, #F8B4D9
+// Strictly magenta/cyan shades:
+// #2BB8BF, #52DEE5, #52DEE5, #52DEE5
 const PALETTE = [
-  '#B5179E', // Primary Magenta
-  '#E14DB0', // Accent Pink
-  '#7A1259', // Primary Dark Plum
-  '#F8B4D9', // Light Pink
+  '#52DEE5', // Main Cyan
+  '#2BB8BF', // Darker Cyan Contrast
+  '#1A8B91', // Deep Cyan Accent
+  '#85E8ED', // Soft Cyan
 ];
 
 export default function Analytics() {
@@ -84,25 +84,25 @@ export default function Analytics() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="px-4 py-2 rounded-xl bg-white border border-[#F6D3E6] text-[#B5179E] text-xs sm:text-sm font-bold shadow-xs">
+          <div className="px-4 py-2 rounded-xl bg-white border border-[#BCEEF1] text-[#52DEE5] text-xs sm:text-sm font-bold shadow-xs">
             Gross Merchandising Value: {formatINR(revenueSummary.total_revenue || 0)}
           </div>
         </div>
       </div>
 
       {/* Chart Section 1: Vendor Comparative Bar Chart */}
-      <div className="plum-card p-6 bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+      <div className="plum-card p-6 bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-6">
           <div>
             <h3 className="font-heading text-lg font-bold text-[#3B0A33] flex items-center gap-2">
-              <Store className="w-5 h-5 text-[#B5179E]" />
+              <Store className="w-5 h-5 text-[#52DEE5]" />
               Vendor Revenue & Order Benchmark
             </h3>
             <p className="text-xs text-[#A98AA0]">
               Comparison of total sales generated across registered merchants
             </p>
           </div>
-          <span className="text-[11px] font-semibold text-[#B5179E] bg-[#FCE4F1] px-3 py-1 rounded-full border border-[#F6D3E6]">
+          <span className="text-[11px] font-semibold text-[#52DEE5] bg-[#E0F7F8] px-3 py-1 rounded-full border border-[#BCEEF1]">
             Aggregate Breakdown
           </span>
         </div>
@@ -117,14 +117,14 @@ export default function Analytics() {
               <BarChart data={vendorRevenue} margin={{ top: 10, right: 20, left: 20, bottom: 25 }}>
                 <defs>
                   <linearGradient id="vendorBarGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#B5179E" />
-                    <stop offset="100%" stopColor="#7A1259" />
+                    <stop offset="0%" stopColor="#52DEE5" />
+                    <stop offset="100%" stopColor="#2BB8BF" />
                   </linearGradient>
                 </defs>
                 <XAxis
                   dataKey="business_name"
                   tick={{ fill: '#A98AA0', fontSize: 11 }}
-                  axisLine={{ stroke: '#F6D3E6' }}
+                  axisLine={{ stroke: '#BCEEF1' }}
                   tickLine={false}
                   interval={0}
                   angle={-20}
@@ -132,7 +132,7 @@ export default function Analytics() {
                 />
                 <YAxis
                   tick={{ fill: '#A98AA0', fontSize: 11 }}
-                  axisLine={{ stroke: '#F6D3E6' }}
+                  axisLine={{ stroke: '#BCEEF1' }}
                   tickLine={false}
                   tickFormatter={(val) => `₹${(val / 1000).toFixed(0)}k`}
                 />
@@ -156,11 +156,11 @@ export default function Analytics() {
       {/* Chart Section 2: Monthly Trajectory Line Chart & Category Share */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Monthly Revenue & Orders dual trend */}
-        <div className="lg:col-span-2 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+        <div className="lg:col-span-2 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-heading text-lg font-bold text-[#3B0A33] flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-[#B5179E]" />
+                <BarChart3 className="w-5 h-5 text-[#52DEE5]" />
                 Monthly Revenue Progression
               </h3>
               <p className="text-xs text-[#A98AA0]">
@@ -177,15 +177,15 @@ export default function Analytics() {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={monthlyTrend} margin={{ top: 10, right: 15, left: 10, bottom: 5 }}>
-                  <XAxis dataKey="month_label" tick={{ fill: '#A98AA0', fontSize: 12 }} axisLine={{ stroke: '#F6D3E6' }} />
-                  <YAxis tick={{ fill: '#A98AA0', fontSize: 12 }} axisLine={{ stroke: '#F6D3E6' }} tickFormatter={(val) => `₹${(val / 1000).toFixed(0)}k`} />
+                  <XAxis dataKey="month_label" tick={{ fill: '#A98AA0', fontSize: 12 }} axisLine={{ stroke: '#BCEEF1' }} />
+                  <YAxis tick={{ fill: '#A98AA0', fontSize: 12 }} axisLine={{ stroke: '#BCEEF1' }} tickFormatter={(val) => `₹${(val / 1000).toFixed(0)}k`} />
                   <Tooltip formatter={(value) => [formatINR(value), 'Revenue']} />
                   <Line
                     type="monotone"
                     dataKey="revenue"
-                    stroke="#B5179E"
+                    stroke="#52DEE5"
                     strokeWidth={3}
-                    dot={{ fill: '#E14DB0', stroke: '#7A1259', strokeWidth: 2, r: 5 }}
+                    dot={{ fill: '#52DEE5', stroke: '#2BB8BF', strokeWidth: 2, r: 5 }}
                     activeDot={{ r: 7 }}
                   />
                 </LineChart>
@@ -195,11 +195,11 @@ export default function Analytics() {
         </div>
 
         {/* Category Share Donut */}
-        <div className="plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+        <div className="plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
           <div className="flex items-center justify-between mb-2">
             <div>
               <h3 className="font-heading text-lg font-bold text-[#3B0A33] flex items-center gap-2">
-                <PieIcon className="w-5 h-5 text-[#B5179E]" />
+                <PieIcon className="w-5 h-5 text-[#52DEE5]" />
                 Category Distribution
               </h3>
               <p className="text-xs text-[#A98AA0]">Revenue share by market sector</p>
@@ -234,7 +234,7 @@ export default function Analytics() {
             )}
           </div>
 
-          <div className="space-y-1.5 pt-3 border-t border-[#F6D3E6]/60 max-h-36 overflow-y-auto">
+          <div className="space-y-1.5 pt-3 border-t border-[#BCEEF1]/60 max-h-36 overflow-y-auto">
             {categoryRevenue.map((cat, i) => (
               <div key={cat.category} className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-1.5 truncate max-w-[150px]">
@@ -244,7 +244,7 @@ export default function Analytics() {
                   />
                   <span className="truncate text-[#6B4A62]">{cat.category}</span>
                 </div>
-                <span className="font-bold text-[#B5179E]">{cat.percentage}%</span>
+                <span className="font-bold text-[#52DEE5]">{cat.percentage}%</span>
               </div>
             ))}
           </div>
@@ -252,11 +252,11 @@ export default function Analytics() {
       </div>
 
       {/* Section 3: Deep SKU Performance Comparison Table */}
-      <div className="plum-card p-6 space-y-4 bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+      <div className="plum-card p-6 space-y-4 bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-heading text-lg font-bold text-[#3B0A33] flex items-center gap-2">
-              <Package className="w-5 h-5 text-[#B5179E]" />
+              <Package className="w-5 h-5 text-[#52DEE5]" />
               Product Performance Matrix
             </h3>
             <p className="text-xs text-[#A98AA0]">
@@ -270,7 +270,7 @@ export default function Analytics() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-3 py-1.5 rounded-xl text-xs bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+              className="px-3 py-1.5 rounded-xl text-xs bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
             >
               <option value="revenue" className="bg-white text-[#3B0A33]">Highest Revenue</option>
               <option value="units" className="bg-white text-[#3B0A33]">Most Units Sold</option>
@@ -286,7 +286,7 @@ export default function Analytics() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-[#FDEFF6] border-b border-[#F6D3E6] text-[#A98AA0] text-[11px] uppercase tracking-wider font-semibold">
+                <tr className="bg-[#F0FCFD] border-b border-[#BCEEF1] text-[#A98AA0] text-[11px] uppercase tracking-wider font-semibold">
                   <th className="py-3 px-4">Rank</th>
                   <th className="py-3 px-4">Product Name</th>
                   <th className="py-3 px-4">Category</th>
@@ -296,17 +296,17 @@ export default function Analytics() {
                   <th className="py-3 px-4 text-right">Gross Revenue</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F6D3E6]/60">
+              <tbody className="divide-y divide-[#BCEEF1]/60">
                 {sortedProducts.map((p, idx) => (
-                  <tr key={p.product_id} className="hover:bg-[#FDEFF6]/40 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-[#B5179E] text-xs">
+                  <tr key={p.product_id} className="hover:bg-[#F0FCFD]/40 transition-colors">
+                    <td className="py-3.5 px-4 font-bold text-[#52DEE5] text-xs">
                       #{idx + 1}
                     </td>
                     <td className="py-3.5 px-4 font-semibold text-[#3B0A33]">
                       {p.product_name}
                     </td>
                     <td className="py-3.5 px-4 text-xs">
-                      <span className="text-xs text-[#7A1259] bg-[#FCE4F1] px-2 py-0.5 rounded-full border border-[#F6D3E6]">
+                      <span className="text-xs text-[#2BB8BF] bg-[#E0F7F8] px-2 py-0.5 rounded-full border border-[#BCEEF1]">
                         {p.category}
                       </span>
                     </td>
@@ -319,7 +319,7 @@ export default function Analytics() {
                     <td className="py-3.5 px-4 font-semibold text-[#3B0A33]">
                       {p.units_sold} units
                     </td>
-                    <td className="py-3.5 px-4 text-right font-bold text-[#B5179E]">
+                    <td className="py-3.5 px-4 text-right font-bold text-[#52DEE5]">
                       {formatINR(p.total_revenue)}
                     </td>
                   </tr>

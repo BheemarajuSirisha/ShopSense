@@ -57,15 +57,15 @@ export default function Header({ onOpenSidebar }) {
   );
 
   return (
-    <header className="h-20 bg-white/80 backdrop-blur-md border-b border-[#F6D3E6] sticky top-0 z-30 px-4 sm:px-8 flex items-center justify-between transition-all">
+    <header className="h-20 bg-white/80 backdrop-blur-md border-b border-[#BCEEF1] sticky top-0 z-30 px-4 sm:px-8 flex items-center justify-between transition-all">
       {/* Left: Mobile menu & Rounded Search Field */}
       <div className="flex items-center gap-3 sm:gap-4 flex-1 max-w-lg">
         <button
           onClick={onOpenSidebar}
-          className="lg:hidden p-2 rounded-xl text-[#3B0A33] hover:bg-[#FCE4F1] border border-[#F6D3E6] transition-colors"
+          className="lg:hidden p-2 rounded-xl text-[#3B0A33] hover:bg-[#E0F7F8] border border-[#BCEEF1] transition-colors"
           aria-label="Open sidebar drawer"
         >
-          <Menu className="w-5 h-5 text-[#B5179E]" />
+          <Menu className="w-5 h-5 text-[#52DEE5]" />
         </button>
 
         {/* Rounded Search Field: ("Search products, vendors, orders...") */}
@@ -74,7 +74,7 @@ export default function Header({ onOpenSidebar }) {
           <input
             type="text"
             placeholder="Search products, vendors, orders..."
-            className="w-full pl-9 pr-4 py-2 rounded-full bg-white border border-[#F6D3E6] text-xs sm:text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 focus:border-[#B5179E] transition-all shadow-xs"
+            className="w-full pl-9 pr-4 py-2 rounded-full bg-white border border-[#BCEEF1] text-xs sm:text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all shadow-xs"
           />
         </div>
       </div>
@@ -82,20 +82,26 @@ export default function Header({ onOpenSidebar }) {
       {/* Right: Notification Bell, Avatar Dropdown, Date Chip */}
       <div className="flex items-center gap-3 sm:gap-4">
         {/* Date Chip on the right */}
-        <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#F6D3E6] text-xs font-medium text-[#6B4A62] shadow-xs">
-          <Calendar className="w-3.5 h-3.5 text-[#B5179E]" />
+        <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#BCEEF1] text-xs font-medium text-[#6B4A62] shadow-xs">
+          <Calendar className="w-3.5 h-3.5 text-[#52DEE5]" />
           <span>{dateFormatted}</span>
+        </div>
+
+        {/* Development Data Badge */}
+        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-50/90 border border-cyan-200 text-cyan-800 text-xs font-semibold shadow-xs">
+          <span className="w-2 h-2 rounded-full bg-[#52DEE5] animate-pulse" />
+          <span>Development Data</span>
         </div>
 
         {/* Notification Bell with dot */}
         <div className="relative">
           <button
             onClick={() => toast('No new notifications right now', { icon: '🔔' })}
-            className="p-2 rounded-full bg-white border border-[#F6D3E6] text-[#6B4A62] hover:text-[#B5179E] hover:border-[#E14DB0] shadow-xs transition-colors relative"
+            className="p-2 rounded-full bg-white border border-[#BCEEF1] text-[#6B4A62] hover:text-[#52DEE5] hover:border-[#52DEE5] shadow-xs transition-colors relative"
             aria-label="Notifications"
           >
             <Bell className="w-4 h-4" />
-            <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#B5179E] ring-2 ring-white" />
+            <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#52DEE5] ring-2 ring-white" />
           </button>
         </div>
 
@@ -103,11 +109,11 @@ export default function Header({ onOpenSidebar }) {
         <div className="relative" ref={dropdownRef}>
           <button
             onClick={() => setDropdownOpen(!dropdownOpen)}
-            className="flex items-center gap-2.5 p-1.5 sm:px-3 sm:py-1.5 rounded-full bg-white border border-[#F6D3E6] hover:border-[#E14DB0] text-left transition-all shadow-xs"
+            className="flex items-center gap-2.5 p-1.5 sm:px-3 sm:py-1.5 rounded-full bg-white border border-[#BCEEF1] hover:border-[#52DEE5] text-left transition-all shadow-xs"
             aria-haspopup="true"
             aria-expanded={dropdownOpen}
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#B5179E] to-[#7A1259] text-white font-semibold text-xs flex items-center justify-center shrink-0 shadow-xs ring-1 ring-[#F6D3E6]">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#52DEE5] to-[#2BB8BF] text-white font-semibold text-xs flex items-center justify-center shrink-0 shadow-xs ring-1 ring-[#BCEEF1]">
               {user?.avatar || 'SA'}
             </div>
             <div className="hidden sm:block leading-tight pr-1">
@@ -123,8 +129,8 @@ export default function Header({ onOpenSidebar }) {
 
           {/* Dropdown Menu */}
           {dropdownOpen && (
-            <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#F6D3E6] shadow-xl py-2 z-50 text-xs">
-              <div className="px-4 py-2 border-b border-[#F6D3E6]/60">
+            <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#BCEEF1] shadow-xl py-2 z-50 text-xs">
+              <div className="px-4 py-2 border-b border-[#BCEEF1]/60">
                 <p className="font-semibold text-[#3B0A33]">{user?.name || 'Administrator'}</p>
                 <p className="text-[11px] text-[#A98AA0] truncate">{user?.email || 'admin@shopsense.com'}</p>
               </div>
@@ -135,32 +141,42 @@ export default function Header({ onOpenSidebar }) {
                 </div>
                 <button
                   onClick={() => handleSwitchAccount('admin')}
-                  className="w-full px-4 py-2 text-left flex items-center justify-between text-[#6B4A62] hover:bg-[#FCE4F1] hover:text-[#B5179E] transition-colors"
+                  className="w-full px-4 py-2 text-left flex items-center justify-between text-[#6B4A62] hover:bg-[#E0F7F8] hover:text-[#52DEE5] transition-colors"
                 >
                   <span className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#B5179E]" />
+                    <ShieldCheck className="w-4 h-4 text-[#52DEE5]" />
                     <span>Admin ({DEMO_USERS.admin.name})</span>
                   </span>
-                  {user?.id === DEMO_USERS.admin.id && <Check className="w-3.5 h-3.5 text-[#B5179E]" />}
+                  {user?.id === DEMO_USERS.admin.id && <Check className="w-3.5 h-3.5 text-[#52DEE5]" />}
                 </button>
                 <button
                   onClick={() => handleSwitchAccount('vendor')}
-                  className="w-full px-4 py-2 text-left flex items-center justify-between text-[#6B4A62] hover:bg-[#FCE4F1] hover:text-[#B5179E] transition-colors"
+                  className="w-full px-4 py-2 text-left flex items-center justify-between text-[#6B4A62] hover:bg-[#E0F7F8] hover:text-[#52DEE5] transition-colors"
                 >
                   <span className="flex items-center gap-2">
-                    <User className="w-4 h-4 text-[#E14DB0]" />
+                    <User className="w-4 h-4 text-[#52DEE5]" />
                     <span>Vendor ({DEMO_USERS.vendor.name})</span>
                   </span>
-                  {user?.id === DEMO_USERS.vendor.id && <Check className="w-3.5 h-3.5 text-[#E14DB0]" />}
+                  {user?.id === DEMO_USERS.vendor.id && <Check className="w-3.5 h-3.5 text-[#52DEE5]" />}
+                </button>
+                <button
+                  onClick={() => handleSwitchAccount('customer')}
+                  className="w-full px-4 py-2 text-left flex items-center justify-between text-[#6B4A62] hover:bg-[#E0F7F8] hover:text-[#52DEE5] transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <User className="w-4 h-4 text-[#52DEE5]" />
+                    <span>Customer ({DEMO_USERS.customer?.name || 'Customer'})</span>
+                  </span>
+                  {user?.id === DEMO_USERS.customer?.id && <Check className="w-3.5 h-3.5 text-[#52DEE5]" />}
                 </button>
               </div>
 
-              <div className="border-t border-[#F6D3E6]/60 pt-1 mt-1">
+              <div className="border-t border-[#BCEEF1]/60 pt-1 mt-1">
                 <a
                   href="http://127.0.0.1:8000/docs"
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full px-4 py-2 text-left flex items-center gap-2 text-[#6B4A62] hover:bg-[#FCE4F1] hover:text-[#B5179E] transition-colors"
+                  className="w-full px-4 py-2 text-left flex items-center gap-2 text-[#6B4A62] hover:bg-[#E0F7F8] hover:text-[#52DEE5] transition-colors"
                 >
                   <ExternalLink className="w-3.5 h-3.5 text-[#A98AA0]" />
                   <span>FastAPI Docs</span>

@@ -104,18 +104,59 @@ def check_connection_and_list_existing_tables():
         sys.exit(1)
 
 
+def migrate_existing_columns():
+    """
+    Applies non-destructive ALTER TABLE ... ADD COLUMN IF NOT EXISTS statements
+    to adapt pre-existing tables to Milestone 2 schema.
+    """
+    from sqlalchemy import text
+    from app.database import engine
+
+    sql_statements = [
+        # Products table extensions
+        "ALTER TABLE products ADD COLUMN IF NOT EXISTS subcategory VARCHAR(100);",
+        "ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_price FLOAT DEFAULT 0.0;",
+        "ALTER TABLE products ADD COLUMN IF NOT EXISTS description VARCHAR(500);",
+        "ALTER TABLE products ADD COLUMN IF NOT EXISTS availability VARCHAR(50) DEFAULT 'in_stock';",
+        "ALTER TABLE products ADD COLUMN IF NOT EXISTS status VARCHAR(50) DEFAULT 'active';",
+        "ALTER TABLE products ADD COLUMN IF NOT EXISTS is_synthetic BOOLEAN DEFAULT FALSE;",
+
+        # Inventory table extensions
+        "ALTER TABLE inventory ADD COLUMN IF NOT EXISTS warehouse_id INTEGER;",
+        "ALTER TABLE inventory ADD COLUMN IF NOT EXISTS last_updated TIMESTAMPTZ DEFAULT NOW();",
+        "ALTER TABLE inventory ADD COLUMN IF NOT EXISTS is_synthetic BOOLEAN DEFAULT FALSE;",
+
+        # Transactions table extensions
+        "ALTER TABLE transactions ADD COLUMN IF NOT EXISTS customer_id INTEGER;",
+        "ALTER TABLE transactions ADD COLUMN IF NOT EXISTS status VARCHAR(50) DEFAULT 'completed';",
+        "ALTER TABLE transactions ADD COLUMN IF NOT EXISTS is_synthetic BOOLEAN DEFAULT FALSE;",
+
+        # Backfill cost_price where 0 or null (assume 60% of price for healthy 40% margin)
+        "UPDATE products SET cost_price = ROUND(CAST(price * 0.60 AS NUMERIC), 2) WHERE cost_price IS NULL OR cost_price = 0;",
+        "UPDATE products SET availability = CASE WHEN stock <= 0 THEN 'out_of_stock' WHEN stock <= 15 THEN 'low_stock' ELSE 'in_stock' END WHERE availability IS NULL OR availability = '';",
+        "UPDATE products SET status = 'active' WHERE status IS NULL OR status = '';",
+        "UPDATE transactions SET status = 'completed' WHERE status IS NULL OR status = '';",
+    ]
+
+    print("🔧 Applying non-destructive column migrations (ADD COLUMN IF NOT EXISTS)...")
+    with engine.begin() as conn:
+        for stmt in sql_statements:
+            conn.execute(text(stmt))
+    print("✅ Column migrations executed successfully!")
+
+
 def create_missing_tables(existing_tables):
     """
     Imports all models and creates ONLY missing tables using Base.metadata.create_all().
     Does NOT drop existing tables.
     """
     from app.database import Base, engine
-    from app.models.vendor import Vendor
-    from app.models.product import Product
-    from app.models.inventory import Inventory
-    from app.models.transaction import Transaction
+    import app.models  # Registers all models with Base.metadata
 
-    required_tables = {"vendors", "products", "inventory", "transactions"}
+    required_tables = {
+        "vendors", "products", "inventory", "transactions",
+        "warehouses", "inventory_movements", "customers", "customer_interactions"
+    }
     missing_tables = required_tables - set(existing_tables)
 
     print("🔨 Checking required application tables...")
@@ -133,10 +174,13 @@ def create_missing_tables(existing_tables):
         for table_name in sorted(current_tables):
             is_new = table_name in missing_tables
             status_tag = "🆕 [CREATED]" if is_new else "✓ [PRE-EXISTING]"
-            print(f"   • {table_name:20} {status_tag}")
+            print(f"   • {table_name:25} {status_tag}")
+
+        # Now apply safe column migrations
+        migrate_existing_columns()
 
     except Exception as e:
-        print(f"❌ Failed to create tables: {explain_db_error(e)}", file=sys.stderr)
+        print(f"❌ Failed to create/migrate tables: {explain_db_error(e)}", file=sys.stderr)
         sys.exit(1)
 
 
@@ -148,4 +192,4 @@ if __name__ == "__main__":
 
     existing = check_connection_and_list_existing_tables()
     create_missing_tables(existing)
-    print("\n🎉 Table setup finished successfully!\n")
+    print("\n🎉 Table and schema setup finished successfully!\n")

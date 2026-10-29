@@ -32,6 +32,7 @@ def get_transactions(
     db: Session,
     vendor_id: Optional[int] = None,
     product_id: Optional[int] = None,
+    customer_id: Optional[int] = None,
     search: Optional[str] = None,
     skip: int = 0,
     limit: int = 100,
@@ -57,6 +58,9 @@ def get_transactions(
 
     if product_id:
         query = query.where(Transaction.product_id == product_id)
+
+    if customer_id:
+        query = query.where(Transaction.customer_id == customer_id)
 
     if search:
         search_pattern = f"%{search.strip().lower()}%"
@@ -98,6 +102,7 @@ def count_transactions(
     db: Session,
     vendor_id: Optional[int] = None,
     product_id: Optional[int] = None,
+    customer_id: Optional[int] = None,
     search: Optional[str] = None,
     from_date: Optional[str] = None,
     to_date: Optional[str] = None,
@@ -116,6 +121,9 @@ def count_transactions(
 
     if product_id:
         query = query.where(Transaction.product_id == product_id)
+
+    if customer_id:
+        query = query.where(Transaction.customer_id == customer_id)
 
     if search:
         search_pattern = f"%{search.strip().lower()}%"
@@ -176,10 +184,11 @@ def get_transaction_by_id(db: Session, transaction_id: int) -> Optional[Dict[str
     }
 
 
-def create_transaction(db: Session, transaction_in: TransactionCreate) -> Dict[str, Any]:
+def create_transaction(db: Session, transaction_in: TransactionCreate, customer_id: Optional[int] = None) -> Dict[str, Any]:
     """
     Creates a new transaction, validating product and vendor existence.
-    Automatically decrements warehouse inventory and product stock.
+    PREVENTS NEGATIVE STOCK under concurrent requests using SELECT ... FOR UPDATE row lock.
+    Automatically decrements warehouse inventory and logs a 'sale' InventoryMovement.
     """
     # 1. Validate Product
     product = db.execute(
@@ -207,24 +216,72 @@ def create_transaction(db: Session, transaction_in: TransactionCreate) -> Dict[s
     if amount is None or amount <= 0:
         amount = round(float(product.price) * transaction_in.quantity, 2)
 
-    # 5. Decrement warehouse stock if inventory exists
+    # 5. Row-lock inventory to prevent negative stock under repeated/concurrent requests
     inv = db.execute(
-        select(Inventory).where(Inventory.product_id == product.product_id)
+        select(Inventory).where(Inventory.product_id == product.product_id).with_for_update()
     ).scalar_one_or_none()
-    if inv:
-        inv.current_stock = max(0, inv.current_stock - transaction_in.quantity)
 
-    product.stock = max(0, product.stock - transaction_in.quantity)
+    if inv:
+        if inv.current_stock < transaction_in.quantity:
+            raise ValueError(
+                f"Insufficient stock for '{product.product_name}'. "
+                f"Requested: {transaction_in.quantity}, Available: {inv.current_stock}"
+            )
+        prev_stock = inv.current_stock
+        new_stock = inv.current_stock - transaction_in.quantity
+        inv.current_stock = new_stock
+        inv.last_updated = utc_now()
+        product.stock = new_stock
+
+        if new_stock <= 0:
+            product.availability = "out_of_stock"
+        elif new_stock <= inv.reorder_level:
+            product.availability = "low_stock"
+        else:
+            product.availability = "in_stock"
+    else:
+        prev_stock = product.stock
+        if product.stock < transaction_in.quantity:
+            raise ValueError(
+                f"Insufficient stock for '{product.product_name}'. "
+                f"Requested: {transaction_in.quantity}, Available: {product.stock}"
+            )
+        new_stock = product.stock - transaction_in.quantity
+        product.stock = new_stock
+        product.availability = "out_of_stock" if new_stock <= 0 else ("low_stock" if new_stock <= 15 else "in_stock")
 
     # 6. Create Transaction
     txn = Transaction(
         product_id=transaction_in.product_id,
         vendor_id=transaction_in.vendor_id,
+        customer_id=customer_id,
         quantity=transaction_in.quantity,
         amount=amount,
-        transaction_date=transaction_in.transaction_date or utc_now()
+        status="completed",
+        transaction_date=transaction_in.transaction_date or utc_now(),
+        is_synthetic=False
     )
     db.add(txn)
+    db.flush()
+
+    # 7. Record 'sale' movement in InventoryMovement table
+    from app.models.inventory_movement import InventoryMovement
+    movement = InventoryMovement(
+        inventory_id=inv.inventory_id if inv else 1,
+        product_id=product.product_id,
+        movement_type="sale",
+        quantity=transaction_in.quantity,
+        previous_stock=prev_stock,
+        new_stock=new_stock,
+        warehouse=inv.warehouse if inv else "Central Hub Warehouse",
+        reference_id=f"TXN-{txn.transaction_id}",
+        reason="Customer order placement",
+        created_by="Checkout System",
+        timestamp=txn.transaction_date,
+        is_synthetic=False
+    )
+    db.add(movement)
+
     db.commit()
     db.refresh(txn)
 
@@ -232,9 +289,83 @@ def create_transaction(db: Session, transaction_in: TransactionCreate) -> Dict[s
         "transaction_id": txn.transaction_id,
         "product_id": txn.product_id,
         "vendor_id": txn.vendor_id,
+        "customer_id": txn.customer_id,
         "quantity": txn.quantity,
         "amount": float(txn.amount),
+        "status": txn.status,
         "transaction_date": txn.transaction_date,
         "product_name": product.product_name,
         "vendor_name": vendor.business_name,
+    }
+
+
+def cancel_transaction(db: Session, transaction_id: int, vendor_id: Optional[int] = None) -> Dict[str, Any]:
+    """
+    Cancels a transaction and restores inventory stock safely with row lock.
+    Logs a 'cancel' InventoryMovement.
+    """
+    txn = db.execute(
+        select(Transaction).where(Transaction.transaction_id == transaction_id).with_for_update()
+    ).scalar_one_or_none()
+
+    if not txn:
+        raise ValueError(f"Transaction with ID {transaction_id} not found")
+
+    if vendor_id and txn.vendor_id != vendor_id:
+        raise ValueError("Cannot cancel transactions belonging to another vendor")
+
+    if txn.status == "cancelled":
+        raise ValueError(f"Transaction {transaction_id} has already been cancelled")
+
+    # Restore inventory stock
+    inv = db.execute(
+        select(Inventory).where(Inventory.product_id == txn.product_id).with_for_update()
+    ).scalar_one_or_none()
+
+    prod = db.execute(
+        select(Product).where(Product.product_id == txn.product_id)
+    ).scalar_one_or_none()
+
+    if inv:
+        prev_stock = inv.current_stock
+        new_stock = inv.current_stock + txn.quantity
+        inv.current_stock = new_stock
+        inv.last_updated = utc_now()
+        if prod:
+            prod.stock = new_stock
+            prod.availability = "out_of_stock" if new_stock <= 0 else ("low_stock" if new_stock <= inv.reorder_level else "in_stock")
+    else:
+        prev_stock = prod.stock if prod else 0
+        new_stock = prev_stock + txn.quantity
+        if prod:
+            prod.stock = new_stock
+            prod.availability = "out_of_stock" if new_stock <= 0 else ("low_stock" if new_stock <= 15 else "in_stock")
+
+    txn.status = "cancelled"
+
+    # Record 'cancel' movement
+    from app.models.inventory_movement import InventoryMovement
+    movement = InventoryMovement(
+        inventory_id=inv.inventory_id if inv else 1,
+        product_id=txn.product_id,
+        movement_type="cancel",
+        quantity=txn.quantity,
+        previous_stock=prev_stock,
+        new_stock=new_stock,
+        warehouse=inv.warehouse if inv else "Central Hub Warehouse",
+        reference_id=f"TXN-CANCEL-{txn.transaction_id}",
+        reason="Order cancellation / return",
+        created_by="Operations",
+        timestamp=utc_now(),
+        is_synthetic=False
+    )
+    db.add(movement)
+    db.commit()
+
+    return {
+        "success": True,
+        "message": f"Transaction {transaction_id} successfully cancelled. {txn.quantity} units restored to inventory.",
+        "transaction_id": transaction_id,
+        "status": "cancelled",
+        "current_stock": new_stock
     }

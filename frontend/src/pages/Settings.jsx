@@ -37,9 +37,9 @@ export default function Settings() {
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* General Store Configuration */}
-        <div className="plum-card p-6 bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)] space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#F6D3E6]">
-            <Globe className="w-5 h-5 text-[#B5179E]" />
+        <div className="plum-card p-6 bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)] space-y-4">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-[#BCEEF1]">
+            <Globe className="w-5 h-5 text-[#52DEE5]" />
             <h3 className="font-heading font-bold text-base text-[#3B0A33]">General Platform Settings</h3>
           </div>
 
@@ -50,7 +50,7 @@ export default function Settings() {
                 type="text"
                 value={storeName}
                 onChange={(e) => setStoreName(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
               />
             </div>
 
@@ -59,7 +59,7 @@ export default function Settings() {
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 font-semibold"
+                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 font-semibold"
               >
                 <option value="INR">Indian Rupee (₹) — en-IN Grouping</option>
               </select>
@@ -68,20 +68,20 @@ export default function Settings() {
         </div>
 
         {/* Database & Infrastructure */}
-        <div className="plum-card p-6 bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)] space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#F6D3E6]">
-            <Database className="w-5 h-5 text-[#B5179E]" />
+        <div className="plum-card p-6 bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)] space-y-4">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-[#BCEEF1]">
+            <Database className="w-5 h-5 text-[#52DEE5]" />
             <h3 className="font-heading font-bold text-base text-[#3B0A33]">Database & Backend Infrastructure</h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-3 rounded-xl bg-[#FDEFF6]/60 border border-[#F6D3E6]">
-              <span className="font-semibold text-[#7A1259] block mb-1">Connected Database</span>
+            <div className="p-3 rounded-xl bg-[#F0FCFD]/60 border border-[#BCEEF1]">
+              <span className="font-semibold text-[#2BB8BF] block mb-1">Connected Database</span>
               <span className="font-mono text-[#3B0A33]">PostgreSQL (shopIQ)</span>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#FDEFF6]/60 border border-[#F6D3E6]">
-              <span className="font-semibold text-[#7A1259] block mb-1">FastAPI Backend Status</span>
+            <div className="p-3 rounded-xl bg-[#F0FCFD]/60 border border-[#BCEEF1]">
+              <span className="font-semibold text-[#2BB8BF] block mb-1">FastAPI Backend Status</span>
               <span className="text-emerald-700 font-semibold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 Live on port 8000
@@ -91,9 +91,9 @@ export default function Settings() {
         </div>
 
         {/* Notifications & Automation */}
-        <div className="plum-card p-6 bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)] space-y-4">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#F6D3E6]">
-            <Bell className="w-5 h-5 text-[#B5179E]" />
+        <div className="plum-card p-6 bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)] space-y-4">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-[#BCEEF1]">
+            <Bell className="w-5 h-5 text-[#52DEE5]" />
             <h3 className="font-heading font-bold text-base text-[#3B0A33]">Automations & Alerts</h3>
           </div>
 
@@ -103,7 +103,7 @@ export default function Settings() {
                 type="checkbox"
                 checked={notifications}
                 onChange={(e) => setNotifications(e.target.checked)}
-                className="w-4 h-4 rounded text-[#B5179E] focus:ring-[#B5179E] border-[#F6D3E6]"
+                className="w-4 h-4 rounded text-[#52DEE5] focus:ring-[#52DEE5] border-[#BCEEF1]"
               />
               <span className="text-xs text-[#3B0A33] font-medium">
                 Enable low-stock threshold email notifications to vendor contacts
@@ -115,7 +115,7 @@ export default function Settings() {
                 type="checkbox"
                 checked={autoReorder}
                 onChange={(e) => setAutoReorder(e.target.checked)}
-                className="w-4 h-4 rounded text-[#B5179E] focus:ring-[#B5179E] border-[#F6D3E6]"
+                className="w-4 h-4 rounded text-[#52DEE5] focus:ring-[#52DEE5] border-[#BCEEF1]"
               />
               <span className="text-xs text-[#3B0A33] font-medium">
                 Automatic purchase order drafting when current stock ≤ reorder level
@@ -127,7 +127,7 @@ export default function Settings() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#B5179E] via-[#E14DB0] to-[#7A1259] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow-[0_4px_16px_rgba(181,23,158,0.35)] transition-all"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow-[0_4px_16px_rgba(82, 222, 229,0.35)] transition-all"
           >
             <Save className="w-4 h-4" />
             <span>Save Preferences</span>

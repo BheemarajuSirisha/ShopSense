@@ -271,7 +271,7 @@ def get_recent_activity(db: Session, limit: int = 8) -> List[Dict[str, Any]]:
     activities = []
     
     statuses = ["Delivered", "Shipped", "Processing", "Delivered"]
-    dot_colors = ["#B5179E", "#7A1259", "#E14DB0", "#B5179E"]
+    dot_colors = ["#52DEE5", "#2BB8BF", "#52DEE5", "#52DEE5"]
 
     for idx, (tx_id, amount, qty, tx_date, prod_name, vendor_name) in enumerate(rows):
         status = statuses[idx % len(statuses)]

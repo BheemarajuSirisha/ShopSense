@@ -1,0 +1,57 @@
+product_id,product_name,category,subcategory,price,cost_price,stock,availability,status,vendor_id,is_synthetic
+134,Mulberry Silk Kimono Robe,Fashion & Apparel,General Goods,260.0,156.0,28,in_stock,active,37,False
+133,Hand-Woven Moroccan Wool Throw,Home & Living,Decor,210.0,126.0,16,in_stock,active,36,False
+135,Hand-Dyed Kashmiri Cashmere Scarf,Fashion & Apparel,Essentials,190.0,114.0,35,in_stock,active,37,False
+136,Embroidered Velvet Cushion Cover,Fashion & Apparel,General Goods,75.0,45.0,48,in_stock,active,37,False
+138,Silk Crepe de Chine Evening Shawl,Fashion & Apparel,General Goods,175.0,105.0,22,in_stock,active,37,False
+139,Ethiopian Yirgacheffe Washed Beans (1kg),Gourmet & Beverage,General Goods,38.0,22.8,110,in_stock,active,38,False
+140,Geisha Special Reserve Peaberry (250g),Gourmet & Beverage,General Goods,68.0,40.8,15,in_stock,active,38,False
+164,bangles,Jewelry & Luxury,Earrings,230.0,138.0,6,in_stock,active,42,False
+165,bangles,Jewelry & Luxury,Earrings,230.0,138.0,7,in_stock,active,42,False
+167,laptops,Jewelry & Luxury,Fine Rings,5000.0,3000.0,50,in_stock,active,45,False
+168,cups,Jewelry & Luxury,Bracelets,477.0,286.2,45,in_stock,active,46,False
+114,18k Gold Vermeil Choker,Jewelry & Luxury,Fine Rings,320.0,192.0,45,in_stock,active,33,False
+115,Diamond Pavé Teardrop Earrings,Jewelry & Luxury,Bracelets,850.0,510.0,18,in_stock,active,33,False
+116,Solitaire Moissanite Ring,Jewelry & Luxury,Necklaces,1150.0,690.0,8,in_stock,active,33,False
+117,Handcrafted Pearl Cuff Bracelet,Jewelry & Luxury,Earrings,240.0,144.0,32,in_stock,active,33,False
+118,Hammered Gold Signet Band,Jewelry & Luxury,Bracelets,195.0,117.0,12,in_stock,active,33,False
+119,Tuscan Calfskin Messenger Bag,Accessories,Bags,480.0,288.0,25,in_stock,active,34,False
+120,Suede Trim Weekend Duffle,Accessories,Leather Goods,620.0,372.0,14,in_stock,active,34,False
+121,Hand-Stitched Bifold Wallet,Accessories,Wallets,110.0,66.0,60,in_stock,active,34,False
+122,Minimalist Leather Cardholder,Accessories,Leather Goods,65.0,39.0,85,in_stock,active,34,False
+123,Brass Buckle Saddle Belt,Accessories,Belts,145.0,87.0,38,in_stock,active,34,False
+124,Reserve Biodynamic Pinot Noir 2021,Gourmet & Beverage,Essentials,85.0,51.0,50,in_stock,active,35,False
+125,Cold-Pressed Truffle Infused Olive Oil,Gourmet & Beverage,Essentials,42.0,25.2,9,in_stock,active,35,False
+126,Artisan Aged Balsamic Modena (12yr),Gourmet & Beverage,General Goods,58.0,34.8,40,in_stock,active,35,False
+127,Wildflower Raw Honey Sampler,Gourmet & Beverage,Essentials,34.0,20.4,75,in_stock,active,35,False
+128,Single-Estate Matcha Green Tea,Gourmet & Beverage,General Goods,48.0,28.8,55,in_stock,active,35,False
+129,Hand-Turned Walnut Salad Bowl,Home & Living,Ceramics,165.0,99.0,20,in_stock,active,36,False
+130,Ceramic Stoneware Dining Set (16pc),Home & Living,Decor,380.0,228.0,10,in_stock,active,36,False
+131,Linen Hemstitch Table Runner,Home & Living,Bedding,55.0,33.0,65,in_stock,active,36,False
+132,Mouth-Blown Amber Carafe & Tumblers,Home & Living,Bedding,95.0,57.0,30,in_stock,active,36,False
+137,Organic Cotton Loungewear Set,Fashion & Apparel,General Goods,130.0,78.0,100,in_stock,active,37,False
+141,Bourbon Barrel-Aged Espresso Roast,Gourmet & Beverage,General Goods,44.0,26.4,70,in_stock,active,38,False
+142,Ceramic Conical Burr Hand Grinder,Gourmet & Beverage,General Goods,89.0,53.4,34,in_stock,active,38,False
+143,Heritage Double-Wall Pour-Over Dripper,Gourmet & Beverage,General Goods,54.0,32.4,42,in_stock,active,38,False
+144,Rosehip & Squalane Radiance Face Oil,Beauty & Wellness,Essentials,72.0,43.2,62,in_stock,active,39,False
+145,Bakuchiol Retinol-Alternative Serum,Beauty & Wellness,General Goods,84.0,50.4,40,in_stock,active,39,False
+146,Botanical AHA Exfoliating Toner,Beauty & Wellness,General Goods,46.0,27.6,50,in_stock,active,39,False
+147,Whipped Shea & Jasmine Body Soufflé,Beauty & Wellness,Essentials,52.0,31.2,11,in_stock,active,39,False
+148,Wild Camellia Cleansing Balm,Beauty & Wellness,Essentials,42.0,25.2,58,in_stock,active,39,False
+149,Audiophile Planar Magnetic Headphones,Consumer Electronics,Essentials,590.0,354.0,20,in_stock,active,40,False
+150,Walnut Hi-Fi Bluetooth Bookshelf Speakers,Consumer Electronics,General Goods,450.0,270.0,15,in_stock,active,40,False
+151,Direct-Drive Vinyl Turntable System,Consumer Electronics,General Goods,780.0,468.0,7,in_stock,active,40,False
+152,Machined Aluminum Desk DAC & Amp,Consumer Electronics,General Goods,299.0,179.4,30,in_stock,active,40,False
+153,Braided Oxygen-Free Copper Audio Cable,Consumer Electronics,Essentials,49.0,29.4,90,in_stock,active,40,False
+154,Royal Amber & Oud Extrait de Parfum,Fragrance & Care,General Goods,240.0,144.0,30,in_stock,active,41,False
+155,Smoky Bergamot & Vetiver Cologne,Fragrance & Care,General Goods,175.0,105.0,45,in_stock,active,41,False
+156,Damascus Rose Scented Soy Candle,Fragrance & Care,General Goods,48.0,28.8,80,in_stock,active,41,False
+157,Pure Sandalwood Room Fragrance Reed,Fragrance & Care,Essentials,64.0,38.4,35,in_stock,active,41,False
+158,Solid Brass Incense Burner & Resin,Fragrance & Care,Essentials,88.0,52.8,26,in_stock,active,41,False
+159,A5 Japanese Wagyu Ribeye Cut (12oz),Gourmet & Beverage,Essentials,210.0,126.0,12,in_stock,active,42,False
+160,Royal Ossetra Caviar (50g tin),Gourmet & Beverage,Essentials,290.0,174.0,18,in_stock,active,42,False
+161,Spanish Jamón Ibérico de Bellota,Gourmet & Beverage,General Goods,195.0,117.0,22,in_stock,active,42,False
+162,Artisan Raw Milk Farmhouse Cheddar,Gourmet & Beverage,Essentials,36.0,21.6,50,in_stock,active,42,False
+163,Black Summer Truffle Butter Jar,Gourmet & Beverage,General Goods,28.0,16.8,63,in_stock,active,42,False
+166,laptops,Jewelry & Luxury,Earrings,345.0,207.0,100,in_stock,active,43,False
+169,laptops,Jewelry & Luxury,Earrings,5000.0,3000.0,46,in_stock,active,47,False

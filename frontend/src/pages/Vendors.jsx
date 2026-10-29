@@ -175,7 +175,7 @@ export default function Vendors() {
 
         <button
           onClick={() => setIsRegisterOpen(true)}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#B5179E] via-[#E14DB0] to-[#7A1259] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow-[0_4px_16px_rgba(181,23,158,0.35)] transition-all duration-200 active:scale-95"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow-[0_4px_16px_rgba(82, 222, 229,0.35)] transition-all duration-200 active:scale-95"
         >
           <Plus className="w-4 h-4" />
           <span>Register Vendor</span>
@@ -183,7 +183,7 @@ export default function Vendors() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="plum-card p-4 flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+      <div className="plum-card p-4 flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
         {/* Search Input */}
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-[#A98AA0] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -192,7 +192,7 @@ export default function Vendors() {
             placeholder="Search by business name, owner, or email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 focus:border-[#B5179E] transition-all text-[#3B0A33] placeholder:text-[#A98AA0]"
+            className="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all text-[#3B0A33] placeholder:text-[#A98AA0]"
           />
         </div>
 
@@ -201,7 +201,7 @@ export default function Vendors() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+            className="px-3 py-2 rounded-xl text-xs bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c} className="bg-white text-[#3B0A33]">
@@ -213,7 +213,7 @@ export default function Vendors() {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+            className="px-3 py-2 rounded-xl text-xs bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
           >
             <option value="All" className="bg-white text-[#3B0A33]">Status: All</option>
             <option value="Active" className="bg-white text-[#3B0A33]">Active</option>
@@ -224,7 +224,7 @@ export default function Vendors() {
           <button
             onClick={fetchVendors}
             title="Refresh Vendors"
-            className="p-2 rounded-xl border border-[#F6D3E6] text-[#B5179E] hover:bg-[#FDEFF6] transition-colors"
+            className="p-2 rounded-xl border border-[#BCEEF1] text-[#52DEE5] hover:bg-[#F0FCFD] transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -232,7 +232,7 @@ export default function Vendors() {
       </div>
 
       {/* Vendors Table */}
-      <div className="plum-card overflow-hidden bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+      <div className="plum-card overflow-hidden bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
         {loading ? (
           <div className="p-6">
             <TableSkeleton rows={6} />
@@ -249,7 +249,7 @@ export default function Vendors() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-[#FDEFF6] border-b border-[#F6D3E6] text-[#A98AA0] text-[11px] uppercase tracking-wider font-semibold">
+                <tr className="bg-[#F0FCFD] border-b border-[#BCEEF1] text-[#A98AA0] text-[11px] uppercase tracking-wider font-semibold">
                   <th className="py-3.5 px-4 sm:px-6">Merchant & Contact</th>
                   <th className="py-3.5 px-4">Category</th>
                   <th className="py-3.5 px-4">Catalog / Sales</th>
@@ -257,15 +257,15 @@ export default function Vendors() {
                   <th className="py-3.5 px-4 sm:px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F6D3E6]/60">
+              <tbody className="divide-y divide-[#BCEEF1]/60">
                 {vendors.map((v) => (
                   <tr
                     key={v.vendor_id}
-                    className="hover:bg-[#FDEFF6]/40 transition-colors duration-150 group"
+                    className="hover:bg-[#F0FCFD]/40 transition-colors duration-150 group"
                   >
                     <td className="py-4 px-4 sm:px-6">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#B5179E] to-[#7A1259] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#52DEE5] to-[#2BB8BF] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
                           {v.business_name.substring(0, 2).toUpperCase()}
                         </div>
                         <div className="min-w-0">
@@ -277,11 +277,11 @@ export default function Vendors() {
                           </div>
                           <div className="flex items-center gap-3 text-[11px] text-[#6B4A62] mt-1">
                             <span className="flex items-center gap-1">
-                              <Mail className="w-3 h-3 text-[#B5179E]" />
+                              <Mail className="w-3 h-3 text-[#52DEE5]" />
                               {v.email}
                             </span>
                             <span className="flex items-center gap-1">
-                              <Phone className="w-3 h-3 text-[#E14DB0]" />
+                              <Phone className="w-3 h-3 text-[#52DEE5]" />
                               {v.phone}
                             </span>
                           </div>
@@ -361,9 +361,9 @@ export default function Vendors() {
               value={formData.business_name}
               onChange={handleInputChange}
               placeholder="e.g., Crown Jewels & Silks"
-              className={`w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border ${
-                formErrors.business_name ? 'border-red-400 bg-red-50' : 'border-[#F6D3E6]'
-              } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 text-[#3B0A33] placeholder-[#A98AA0]`}
+              className={`w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border ${
+                formErrors.business_name ? 'border-red-400 bg-red-50' : 'border-[#BCEEF1]'
+              } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 text-[#3B0A33] placeholder-[#A98AA0]`}
             />
             {formErrors.business_name && (
               <p className="text-[11px] text-red-500 mt-0.5">{formErrors.business_name}</p>
@@ -380,9 +380,9 @@ export default function Vendors() {
               value={formData.owner_name}
               onChange={handleInputChange}
               placeholder="e.g., Katherine Wright"
-              className={`w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border ${
-                formErrors.owner_name ? 'border-red-400 bg-red-50' : 'border-[#F6D3E6]'
-              } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 text-[#3B0A33] placeholder-[#A98AA0]`}
+              className={`w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border ${
+                formErrors.owner_name ? 'border-red-400 bg-red-50' : 'border-[#BCEEF1]'
+              } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 text-[#3B0A33] placeholder-[#A98AA0]`}
             />
             {formErrors.owner_name && (
               <p className="text-[11px] text-red-500 mt-0.5">{formErrors.owner_name}</p>
@@ -400,9 +400,9 @@ export default function Vendors() {
                 value={formData.email}
                 onChange={handleInputChange}
                 placeholder="partner@domain.com"
-                className={`w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border ${
-                  formErrors.email ? 'border-red-400 bg-red-50' : 'border-[#F6D3E6]'
-                } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 text-[#3B0A33] placeholder-[#A98AA0]`}
+                className={`w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border ${
+                  formErrors.email ? 'border-red-400 bg-red-50' : 'border-[#BCEEF1]'
+                } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 text-[#3B0A33] placeholder-[#A98AA0]`}
               />
               {formErrors.email && (
                 <p className="text-[11px] text-red-500 mt-0.5">{formErrors.email}</p>
@@ -419,9 +419,9 @@ export default function Vendors() {
                 value={formData.phone}
                 onChange={handleInputChange}
                 placeholder="+91 98765 43210"
-                className={`w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border ${
-                  formErrors.phone ? 'border-red-400 bg-red-50' : 'border-[#F6D3E6]'
-                } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 text-[#3B0A33] placeholder-[#A98AA0]`}
+                className={`w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border ${
+                  formErrors.phone ? 'border-red-400 bg-red-50' : 'border-[#BCEEF1]'
+                } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 text-[#3B0A33] placeholder-[#A98AA0]`}
               />
               {formErrors.phone && (
                 <p className="text-[11px] text-red-500 mt-0.5">{formErrors.phone}</p>
@@ -436,7 +436,7 @@ export default function Vendors() {
                 name="category"
                 value={formData.category}
                 onChange={handleInputChange}
-                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
               >
                 {CATEGORIES.filter((c) => c !== 'All').map((c) => (
                   <option key={c} value={c} className="bg-white text-[#3B0A33]">
@@ -452,7 +452,7 @@ export default function Vendors() {
                 name="status"
                 value={formData.status}
                 onChange={handleInputChange}
-                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
               >
                 <option value="active" className="bg-white text-[#3B0A33]">Active (Immediate)</option>
                 <option value="pending" className="bg-white text-[#3B0A33]">Pending Approval</option>
@@ -460,18 +460,18 @@ export default function Vendors() {
             </div>
           </div>
 
-          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#F6D3E6]">
+          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#BCEEF1]">
             <button
               type="button"
               onClick={() => setIsRegisterOpen(false)}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-[#6B4A62] hover:bg-[#FDEFF6] border border-transparent transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-medium text-[#6B4A62] hover:bg-[#F0FCFD] border border-transparent transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#B5179E] via-[#E14DB0] to-[#7A1259] text-white hover:shadow-[0_4px_16px_rgba(181,23,158,0.35)] shadow-sm transition-all duration-200 disabled:opacity-50"
+              className="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white hover:shadow-[0_4px_16px_rgba(82, 222, 229,0.35)] shadow-sm transition-all duration-200 disabled:opacity-50"
             >
               {submitting ? 'Registering...' : 'Complete Registration'}
             </button>

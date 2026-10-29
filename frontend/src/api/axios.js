@@ -12,6 +12,15 @@ const apiClient = axios.create({
   timeout: 15000,
 });
 
+// Request interceptor to attach JWT token
+apiClient.interceptors.request.use((config) => {
+  const token = sessionStorage.getItem('shopsense_jwt_token') || localStorage.getItem('shopsense_jwt_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+}, (error) => Promise.reject(error));
+
 // Response interceptor for unified error toasts
 apiClient.interceptors.response.use(
   (response) => response,
@@ -44,16 +53,16 @@ apiClient.interceptors.response.use(
 
     toast.error(message, {
       style: {
-        background: '#4A0D3F',
+        background: '#0F2C33',
         color: '#FFFFFF',
         borderRadius: '16px',
-        border: '1px solid #F6D3E6',
+        border: '1px solid #BCEEF1',
         fontSize: '13px',
         fontWeight: '500',
-        boxShadow: '0 8px 24px rgba(181, 23, 158, 0.15)',
+        boxShadow: '0 8px 24px rgba(82, 222, 229, 0.15)',
       },
       iconTheme: {
-        primary: '#E14DB0',
+        primary: '#52DEE5',
         secondary: '#FFFFFF',
       },
     });

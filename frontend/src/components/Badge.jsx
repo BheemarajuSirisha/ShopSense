@@ -14,18 +14,18 @@ export default function Badge({ children, status, variant = 'default', size = 'm
   // Pending/Processing = magenta on pink tint
   // Shipped = purple on lavender
   // Suspended/Cancelled = red on light red
-  let colorClasses = 'bg-[#FCE4F1] text-[#B5179E] border-[#F6D3E6]';
-  let dotColor = 'bg-[#B5179E]';
+  let colorClasses = 'bg-[#E0F7F8] text-[#52DEE5] border-[#BCEEF1]';
+  let dotColor = 'bg-[#52DEE5]';
 
   if (normStatus === 'active' || normStatus === 'delivered' || normStatus === 'settled') {
     colorClasses = 'bg-emerald-50 text-emerald-700 border-emerald-200';
     dotColor = 'bg-emerald-500';
   } else if (normStatus === 'pending' || normStatus === 'processing') {
-    colorClasses = 'bg-[#FCE4F1] text-[#B5179E] border-[#F6D3E6]';
-    dotColor = 'bg-[#B5179E]';
+    colorClasses = 'bg-[#E0F7F8] text-[#52DEE5] border-[#BCEEF1]';
+    dotColor = 'bg-[#52DEE5]';
   } else if (normStatus === 'shipped') {
-    colorClasses = 'bg-purple-50 text-purple-700 border-purple-200';
-    dotColor = 'bg-purple-500';
+    colorClasses = 'bg-[#E0F7F8] text-[#2BB8BF] border-[#BCEEF1]';
+    dotColor = 'bg-[#2BB8BF]';
   } else if (normStatus === 'suspended' || normStatus === 'cancelled' || normStatus === 'canceled') {
     colorClasses = 'bg-red-50 text-red-700 border-red-200';
     dotColor = 'bg-red-500';
@@ -33,8 +33,8 @@ export default function Badge({ children, status, variant = 'default', size = 'm
     colorClasses = 'bg-rose-50 text-rose-700 border-rose-200';
     dotColor = 'bg-rose-500 animate-pulse';
   } else if (variant === 'category') {
-    colorClasses = 'bg-[#FCE4F1]/60 text-[#7A1259] border-[#F6D3E6] font-medium';
-    dotColor = 'bg-[#E14DB0]';
+    colorClasses = 'bg-[#E0F7F8]/60 text-[#2BB8BF] border-[#BCEEF1] font-medium';
+    dotColor = 'bg-[#52DEE5]';
   }
 
   return (

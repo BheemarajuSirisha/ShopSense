@@ -62,7 +62,7 @@ export default function Reports() {
 
         <button
           onClick={() => handleDownloadReport('Comprehensive Platform Audit')}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#B5179E] via-[#E14DB0] to-[#7A1259] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow-[0_4px_16px_rgba(181,23,158,0.35)] transition-all"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow-[0_4px_16px_rgba(82, 222, 229,0.35)] transition-all"
         >
           <Download className="w-4 h-4" />
           <span>Export All Reports</span>
@@ -76,11 +76,11 @@ export default function Reports() {
           return (
             <div
               key={rep.title}
-              className="plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)] hover:shadow-[0_14px_30px_rgba(181,23,158,0.14)] hover:-translate-y-0.5 transition-all"
+              className="plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)] hover:shadow-[0_14px_30px_rgba(82, 222, 229,0.14)] hover:-translate-y-0.5 transition-all"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FCE4F1] border border-[#F6D3E6] flex items-center justify-center text-[#B5179E] shadow-2xs">
+                  <div className="w-12 h-12 rounded-2xl bg-[#E0F7F8] border border-[#BCEEF1] flex items-center justify-center text-[#52DEE5] shadow-2xs">
                     <Icon className="w-6 h-6 stroke-[1.8]" />
                   </div>
                   <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 uppercase tracking-wider flex items-center gap-1">
@@ -92,7 +92,7 @@ export default function Reports() {
                 <h3 className="font-heading font-bold text-base text-[#3B0A33] mb-1">
                   {rep.title}
                 </h3>
-                <p className="text-xs text-[#B5179E] font-medium mb-3 flex items-center gap-1">
+                <p className="text-xs text-[#52DEE5] font-medium mb-3 flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{rep.period}</span>
                 </p>
@@ -101,11 +101,11 @@ export default function Reports() {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#F6D3E6]/60 flex items-center justify-between">
+              <div className="pt-4 border-t border-[#BCEEF1]/60 flex items-center justify-between">
                 <span className="text-[11px] text-[#A98AA0] font-medium">Format: {rep.type}</span>
                 <button
                   onClick={() => handleDownloadReport(rep.title)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FCE4F1] text-[#7A1259] hover:bg-[#B5179E] hover:text-white border border-[#F6D3E6] text-xs font-semibold transition-all shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E0F7F8] text-[#2BB8BF] hover:bg-[#52DEE5] hover:text-white border border-[#BCEEF1] text-xs font-semibold transition-all shadow-2xs"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download</span>
@@ -117,8 +117,8 @@ export default function Reports() {
       </div>
 
       {/* Security & Audit Verification Note */}
-      <div className="plum-card p-5 bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)] flex items-center gap-4">
-        <div className="w-10 h-10 rounded-xl bg-[#FCE4F1] flex items-center justify-center text-[#B5179E] shrink-0">
+      <div className="plum-card p-5 bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)] flex items-center gap-4">
+        <div className="w-10 h-10 rounded-xl bg-[#E0F7F8] flex items-center justify-center text-[#52DEE5] shrink-0">
           <ShieldCheck className="w-5 h-5" />
         </div>
         <div>

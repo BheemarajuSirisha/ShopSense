@@ -19,22 +19,22 @@ ShopSense is an enterprise-grade multi-vendor e-commerce foundation and real-tim
 ## 🎨 Unique Design System – "Plum Magenta Blush"
 
 ShopSense deliberately steps away from generic blue/purple SaaS templates in favor of a curated luxury palette:
-- **Page Background**: Soft blush gradient (`#FDEFF6` → `#FBE4F0`)
-- **Sidebar**: Deep plum gradient (`#4A0D3F` → `#7A1259`) with faint decorative wave lines at the bottom
-- **Primary Magenta**: `#B5179E`
-- **Primary Dark**: `#7A1259`
-- **Accent Pink**: `#E14DB0`
-- **Light Pink**: `#F8B4D9`
-- **Pink Tint**: `#FCE4F1`
-- **Card Borders**: 1px border `#F6D3E6`
-- **Cards**: White (`#FFFFFF`), rounded-2xl, shadow `0 8px 24px rgba(181,23,158,0.08)`, hover lift
+- **Page Background**: Soft blush gradient (`#F0FCFD` → `#E0F7F8`)
+- **Sidebar**: Deep plum gradient (`#0F2C33` → `#2BB8BF`) with faint decorative wave lines at the bottom
+- **Primary Magenta**: `#52DEE5`
+- **Primary Dark**: `#2BB8BF`
+- **Accent Pink**: `#52DEE5`
+- **Light Pink**: `#52DEE5`
+- **Pink Tint**: `#E0F7F8`
+- **Card Borders**: 1px border `#BCEEF1`
+- **Cards**: White (`#FFFFFF`), rounded-2xl, shadow `0 8px 24px rgba(82, 222, 229,0.08)`, hover lift
 - **Typography**: *"Poppins"* (headings, numerals, and interface body)
 - **Status Badges**:
   - Active / Delivered: Green on light green (`#15803D` on `#DCFCE7`)
-  - Pending / Processing: Magenta on pink tint (`#B5179E` on `#FCE4F1`)
+  - Pending / Processing: Magenta on pink tint (`#52DEE5` on `#E0F7F8`)
   - Shipped: Purple on lavender (`#7E22CE` on `#F3E8FF`)
   - Suspended / Cancelled: Red on light red (`#B91C1C` on `#FEE2E2`)
-- **Charts**: Only magenta/pink shades (`#7A1259`, `#B5179E`, `#E14DB0`, `#F8B4D9`) with pink gradient area fills
+- **Charts**: Only magenta/pink shades (`#2BB8BF`, `#52DEE5`, `#52DEE5`, `#52DEE5`) with pink gradient area fills
 - **Minimal Storefront Logo**: Custom SVG storefront logo with striped awning and small upward chart-spark, colored with the Plum Magenta Blush theme palette.
 
 ---

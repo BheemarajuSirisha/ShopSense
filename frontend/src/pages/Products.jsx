@@ -192,7 +192,7 @@ export default function Products() {
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#B5179E] via-[#E14DB0] to-[#7A1259] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow-[0_4px_16px_rgba(181,23,158,0.35)] transition-all duration-200 active:scale-95"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow-[0_4px_16px_rgba(82, 222, 229,0.35)] transition-all duration-200 active:scale-95"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Product</span>
@@ -200,7 +200,7 @@ export default function Products() {
       </div>
 
       {/* Filter and View Controls Bar */}
-      <div className="plum-card p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+      <div className="plum-card p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-[#A98AA0] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -208,7 +208,7 @@ export default function Products() {
             placeholder="Search by product name, category, or vendor..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 focus:border-[#B5179E] transition-all text-[#3B0A33] placeholder:text-[#A98AA0]"
+            className="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all text-[#3B0A33] placeholder:text-[#A98AA0]"
           />
         </div>
 
@@ -216,7 +216,7 @@ export default function Products() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-2 rounded-xl text-xs bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+            className="px-3 py-2 rounded-xl text-xs bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c} className="bg-white text-[#3B0A33]">
@@ -226,11 +226,11 @@ export default function Products() {
           </select>
 
           {/* View mode toggle */}
-          <div className="flex items-center bg-[#FDEFF6] p-1 rounded-xl border border-[#F6D3E6]">
+          <div className="flex items-center bg-[#F0FCFD] p-1 rounded-xl border border-[#BCEEF1]">
             <button
               onClick={() => setViewMode('table')}
               className={`p-1.5 rounded-lg text-xs transition-colors ${
-                viewMode === 'table' ? 'bg-[#B5179E] text-white shadow-xs' : 'text-[#6B4A62] hover:text-[#3B0A33]'
+                viewMode === 'table' ? 'bg-[#52DEE5] text-white shadow-xs' : 'text-[#6B4A62] hover:text-[#3B0A33]'
               }`}
               title="Table view"
             >
@@ -239,7 +239,7 @@ export default function Products() {
             <button
               onClick={() => setViewMode('grid')}
               className={`p-1.5 rounded-lg text-xs transition-colors ${
-                viewMode === 'grid' ? 'bg-[#B5179E] text-white shadow-xs' : 'text-[#6B4A62] hover:text-[#3B0A33]'
+                viewMode === 'grid' ? 'bg-[#52DEE5] text-white shadow-xs' : 'text-[#6B4A62] hover:text-[#3B0A33]'
               }`}
               title="Grid view"
             >
@@ -250,7 +250,7 @@ export default function Products() {
           <button
             onClick={fetchData}
             title="Refresh Products"
-            className="p-2 rounded-xl border border-[#F6D3E6] text-[#B5179E] hover:bg-[#FDEFF6] transition-colors"
+            className="p-2 rounded-xl border border-[#BCEEF1] text-[#52DEE5] hover:bg-[#F0FCFD] transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -259,7 +259,7 @@ export default function Products() {
 
       {/* Content: Table or Grid */}
       {loading ? (
-        <div className="plum-card p-6 bg-white rounded-2xl border border-[#F6D3E6]">
+        <div className="plum-card p-6 bg-white rounded-2xl border border-[#BCEEF1]">
           <TableSkeleton rows={6} />
         </div>
       ) : products.length === 0 ? (
@@ -270,11 +270,11 @@ export default function Products() {
           onAction={openAddModal}
         />
       ) : viewMode === 'table' ? (
-        <div className="plum-card overflow-hidden bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+        <div className="plum-card overflow-hidden bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-[#FDEFF6] border-b border-[#F6D3E6] text-[#A98AA0] text-[11px] uppercase tracking-wider font-semibold">
+                <tr className="bg-[#F0FCFD] border-b border-[#BCEEF1] text-[#A98AA0] text-[11px] uppercase tracking-wider font-semibold">
                   <th className="py-3.5 px-4 sm:px-6">Product Title</th>
                   <th className="py-3.5 px-4">Category</th>
                   <th className="py-3.5 px-4">Vendor Partner</th>
@@ -283,13 +283,13 @@ export default function Products() {
                   <th className="py-3.5 px-4 sm:px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F6D3E6]/60">
+              <tbody className="divide-y divide-[#BCEEF1]/60">
                 {products.map((p) => {
                   const isLow = p.stock <= (p.reorder_level || 15);
                   return (
-                    <tr key={p.product_id} className="hover:bg-[#FDEFF6]/40 transition-colors group">
+                    <tr key={p.product_id} className="hover:bg-[#F0FCFD]/40 transition-colors group">
                       <td className="py-4 px-4 sm:px-6">
-                        <div className="font-semibold text-[#3B0A33] group-hover:text-[#B5179E] transition-colors">
+                        <div className="font-semibold text-[#3B0A33] group-hover:text-[#52DEE5] transition-colors">
                           {p.product_name}
                         </div>
                         <div className="text-[11px] text-[#A98AA0]">
@@ -305,12 +305,12 @@ export default function Products() {
 
                       <td className="py-4 px-4">
                         <div className="text-xs text-[#6B4A62] font-medium flex items-center gap-1.5">
-                          <Building className="w-3.5 h-3.5 text-[#E14DB0]" />
+                          <Building className="w-3.5 h-3.5 text-[#52DEE5]" />
                           <span>{p.vendor_name || `Vendor #${p.vendor_id}`}</span>
                         </div>
                       </td>
 
-                      <td className="py-4 px-4 font-bold text-[#B5179E] text-sm">
+                      <td className="py-4 px-4 font-bold text-[#52DEE5] text-sm">
                         {formatINR(p.price)}
                       </td>
 
@@ -331,7 +331,7 @@ export default function Products() {
                         <div className="inline-flex items-center gap-1">
                           <button
                             onClick={() => openEditModal(p)}
-                            className="p-1.5 rounded-lg text-[#6B4A62] hover:text-[#B5179E] hover:bg-[#FDEFF6] transition-colors"
+                            className="p-1.5 rounded-lg text-[#6B4A62] hover:text-[#52DEE5] hover:bg-[#F0FCFD] transition-colors"
                             title="Edit Product"
                           >
                             <Edit3 className="w-4 h-4" />
@@ -360,7 +360,7 @@ export default function Products() {
             return (
               <div
                 key={p.product_id}
-                className="plum-card p-5 flex flex-col justify-between bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)] hover:shadow-[0_14px_30px_rgba(181,23,158,0.14)] hover:-translate-y-0.5 transition-all"
+                className="plum-card p-5 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)] hover:shadow-[0_14px_30px_rgba(82, 222, 229,0.14)] hover:-translate-y-0.5 transition-all"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -370,7 +370,7 @@ export default function Products() {
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => openEditModal(p)}
-                        className="p-1 text-[#A98AA0] hover:text-[#B5179E]"
+                        className="p-1 text-[#A98AA0] hover:text-[#52DEE5]"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                       </button>
@@ -387,13 +387,13 @@ export default function Products() {
                     {p.product_name}
                   </h3>
                   <p className="text-xs text-[#A98AA0] flex items-center gap-1 mb-3">
-                    <Building className="w-3 h-3 text-[#E14DB0]" />
+                    <Building className="w-3 h-3 text-[#52DEE5]" />
                     <span>{p.vendor_name || `Vendor #${p.vendor_id}`}</span>
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#F6D3E6]/60 flex items-center justify-between">
-                  <span className="text-base font-bold text-[#B5179E]">
+                <div className="pt-3 border-t border-[#BCEEF1]/60 flex items-center justify-between">
+                  <span className="text-base font-bold text-[#52DEE5]">
                     {formatINR(p.price)}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -423,7 +423,7 @@ export default function Products() {
               value={formData.product_name}
               onChange={(e) => setFormData({ ...formData, product_name: e.target.value })}
               placeholder="e.g., Artisan Ceramic Espresso Cup"
-              className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+              className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
             />
           </div>
 
@@ -433,7 +433,7 @@ export default function Products() {
               <select
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
               >
                 {CATEGORIES.filter(c => c !== 'All').map(c => (
                   <option key={c} value={c} className="bg-white text-[#3B0A33]">{c}</option>
@@ -447,7 +447,7 @@ export default function Products() {
                 disabled={!!editingProduct}
                 value={formData.vendor_id}
                 onChange={(e) => setFormData({ ...formData, vendor_id: e.target.value })}
-                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 disabled:opacity-60"
+                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 disabled:opacity-60"
               >
                 {vendors.map(v => (
                   <option key={v.vendor_id} value={v.vendor_id} className="bg-white text-[#3B0A33]">
@@ -469,7 +469,7 @@ export default function Products() {
                 value={formData.price}
                 onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                 placeholder="2499.00"
-                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
               />
             </div>
 
@@ -482,22 +482,22 @@ export default function Products() {
                 value={formData.stock}
                 onChange={(e) => setFormData({ ...formData, stock: e.target.value })}
                 placeholder="50"
-                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#FDEFF6]/40 border border-[#F6D3E6] text-[#3B0A33] font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20"
+                className="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#F0FCFD]/40 border border-[#BCEEF1] text-[#3B0A33] font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20"
               />
             </div>
           </div>
 
-          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#F6D3E6]">
+          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#BCEEF1]">
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-[#6B4A62] hover:bg-[#FDEFF6] transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-medium text-[#6B4A62] hover:bg-[#F0FCFD] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#B5179E] via-[#E14DB0] to-[#7A1259] text-white hover:shadow-[0_4px_16px_rgba(181,23,158,0.35)] shadow-sm transition-all duration-200"
+              className="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white hover:shadow-[0_4px_16px_rgba(82, 222, 229,0.35)] shadow-sm transition-all duration-200"
             >
               {editingProduct ? 'Save Changes' : 'Create Product'}
             </button>
@@ -518,11 +518,11 @@ export default function Products() {
             This will cascade and remove its warehouse inventory record permanently.
           </p>
 
-          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#F6D3E6]">
+          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#BCEEF1]">
             <button
               type="button"
               onClick={() => setDeleteProductItem(null)}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-[#6B4A62] hover:bg-[#FDEFF6] transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-medium text-[#6B4A62] hover:bg-[#F0FCFD] transition-colors"
             >
               Cancel
             </button>

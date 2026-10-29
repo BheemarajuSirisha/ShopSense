@@ -12,6 +12,9 @@ import Analytics from './pages/Analytics';
 import Transactions from './pages/Transactions';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
+import DemandForecasting from './pages/DemandForecasting';
+import CustomerAnalytics from './pages/CustomerAnalytics';
+import RecommendationAnalytics from './pages/RecommendationAnalytics';
 
 export default function App() {
   return (
@@ -34,6 +37,9 @@ export default function App() {
             <Route path="vendors" element={<Vendors />} />
             <Route path="products" element={<Products />} />
             <Route path="inventory" element={<Inventory />} />
+            <Route path="forecasting" element={<DemandForecasting />} />
+            <Route path="customer-analytics" element={<CustomerAnalytics />} />
+            <Route path="recommendations" element={<RecommendationAnalytics />} />
             <Route path="analytics" element={<Analytics />} />
             <Route path="transactions" element={<Transactions />} />
             <Route path="reports" element={<Reports />} />

@@ -11,7 +11,11 @@ import {
   Clock,
   ChevronDown,
   Layers,
-  PieChart as PieIcon
+  PieChart as PieIcon,
+  Boxes,
+  LineChart as LineChartIcon,
+  Users,
+  Sparkles
 } from 'lucide-react';
 import { 
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, 
@@ -22,17 +26,26 @@ import { CardSkeleton, ChartSkeleton } from '../components/SkeletonLoader';
 import EmptyState from '../components/EmptyState';
 import { analyticsApi, transactionsApi } from '../api';
 import { formatINR } from '../utils/formatters';
+import { useAuth } from '../context/useAuth';
+import CustomerShop from './CustomerShop';
 
-// Strictly magenta/pink shades as required:
-// #7A1259, #B5179E, #E14DB0, #F8B4D9
+// Strictly magenta/cyan shades as required:
+// #2BB8BF, #52DEE5, #52DEE5, #52DEE5
 const CHART_PINK_PALETTE = [
-  '#B5179E', // Primary Magenta
-  '#E14DB0', // Accent Pink
-  '#7A1259', // Primary Dark Plum
-  '#F8B4D9', // Light Pink
+  '#52DEE5', // Main Cyan
+  '#2BB8BF', // Darker Cyan Contrast
+  '#1A8B91', // Deep Cyan Accent
+  '#85E8ED', // Soft Cyan
 ];
 
 export default function Dashboard() {
+  const { user } = useAuth();
+  const role = (user?.tokenRole || (user?.role?.toLowerCase().includes('merchant') || user?.role?.toLowerCase().includes('vendor') ? 'vendor' : (user?.role?.toLowerCase().includes('customer') ? 'customer' : 'admin')));
+
+  if (role === 'customer') {
+    return <CustomerShop />;
+  }
+
   const [loading, setLoading] = useState(true);
   const [salesPeriod, setSalesPeriod] = useState('30d'); // '7d', '30d', '6m'
   const [salesOverviewData, setSalesOverviewData] = useState([]);
@@ -105,10 +118,10 @@ export default function Dashboard() {
   // Derived Order Status Distribution for the Donut Chart
   const orderCount = kpis.total_orders || 680;
   const statusDistribution = [
-    { name: 'Delivered', value: Math.round(orderCount * 0.65), color: '#B5179E' },
-    { name: 'Shipped', value: Math.round(orderCount * 0.20), color: '#E14DB0' },
-    { name: 'Processing', value: Math.round(orderCount * 0.10), color: '#7A1259' },
-    { name: 'Cancelled', value: Math.max(1, orderCount - Math.round(orderCount * 0.65) - Math.round(orderCount * 0.20) - Math.round(orderCount * 0.10)), color: '#F8B4D9' },
+    { name: 'Delivered', value: Math.round(orderCount * 0.65), color: '#52DEE5' },
+    { name: 'Shipped', value: Math.round(orderCount * 0.20), color: '#2BB8BF' },
+    { name: 'Processing', value: Math.round(orderCount * 0.10), color: '#1A8B91' },
+    { name: 'Cancelled', value: Math.max(1, orderCount - Math.round(orderCount * 0.65) - Math.round(orderCount * 0.20) - Math.round(orderCount * 0.10)), color: '#85E8ED' },
   ];
 
   if (loading) {
@@ -150,10 +163,73 @@ export default function Dashboard() {
         </div>
 
         {/* Live Status indicator */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#F6D3E6] shadow-xs text-xs font-semibold text-[#7A1259] shrink-0 self-start sm:self-auto">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#BCEEF1] shadow-xs text-xs font-semibold text-[#2BB8BF] shrink-0 self-start sm:self-auto">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span>PostgreSQL shopIQ Connected</span>
         </div>
+      </div>
+
+      {/* Milestone 2 Intelligence Quick Navigation */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <Link
+          to="/inventory"
+          className="p-3.5 rounded-2xl bg-white hover:bg-[#F0FCFD] border border-[#BCEEF1] shadow-xs flex items-center gap-3 transition-all hover:border-[#52DEE5] group"
+        >
+          <div className="w-9 h-9 rounded-xl bg-[#E0F7F8] group-hover:bg-[#52DEE5] text-[#2BB8BF] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+            <Boxes className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#3B0A33] group-hover:text-[#2BB8BF] truncate">
+              Inventory Intelligence
+            </div>
+            <div className="text-[10px] text-[#A98AA0] truncate">Turnover & Restock</div>
+          </div>
+        </Link>
+
+        <Link
+          to="/forecasting"
+          className="p-3.5 rounded-2xl bg-white hover:bg-[#F0FCFD] border border-[#BCEEF1] shadow-xs flex items-center gap-3 transition-all hover:border-[#52DEE5] group"
+        >
+          <div className="w-9 h-9 rounded-xl bg-[#E0F7F8] group-hover:bg-[#52DEE5] text-[#2BB8BF] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+            <LineChartIcon className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#3B0A33] group-hover:text-[#2BB8BF] truncate">
+              Demand Forecasting
+            </div>
+            <div className="text-[10px] text-[#A98AA0] truncate">RandomForest ML</div>
+          </div>
+        </Link>
+
+        <Link
+          to="/customer-analytics"
+          className="p-3.5 rounded-2xl bg-white hover:bg-[#F0FCFD] border border-[#BCEEF1] shadow-xs flex items-center gap-3 transition-all hover:border-[#52DEE5] group"
+        >
+          <div className="w-9 h-9 rounded-xl bg-[#E0F7F8] group-hover:bg-[#52DEE5] text-[#2BB8BF] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+            <Users className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#3B0A33] group-hover:text-[#2BB8BF] truncate">
+              Customer Analytics
+            </div>
+            <div className="text-[10px] text-[#A98AA0] truncate">K-Means Segments</div>
+          </div>
+        </Link>
+
+        <Link
+          to="/recommendations"
+          className="p-3.5 rounded-2xl bg-white hover:bg-[#F0FCFD] border border-[#BCEEF1] shadow-xs flex items-center gap-3 transition-all hover:border-[#52DEE5] group"
+        >
+          <div className="w-9 h-9 rounded-xl bg-[#E0F7F8] group-hover:bg-[#52DEE5] text-[#2BB8BF] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+            <Sparkles className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#3B0A33] group-hover:text-[#2BB8BF] truncate">
+              Recommendation Engine
+            </div>
+            <div className="text-[10px] text-[#A98AA0] truncate">Item Collab Filter</div>
+          </div>
+        </Link>
       </div>
 
       {/* Row 1: 4 KPI Cards with rounded pink icon tiles, big number, green "▲ % vs last week", animated count-up */}
@@ -197,7 +273,7 @@ export default function Dashboard() {
       {/* Row 2: Sales Overview area chart, Status donut chart, Top Categories bar chart */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* 1. Sales Overview Area Chart (lg:col-span-6) */}
-        <div className="lg:col-span-6 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+        <div className="lg:col-span-6 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
               <h3 className="font-heading text-lg font-bold text-[#3B0A33]">
@@ -213,13 +289,13 @@ export default function Dashboard() {
               <select
                 value={salesPeriod}
                 onChange={(e) => setSalesPeriod(e.target.value)}
-                className="appearance-none bg-[#FDEFF6] border border-[#F6D3E6] text-[#7A1259] font-semibold py-1.5 pl-3 pr-8 rounded-full focus:outline-none focus:ring-2 focus:ring-[#B5179E]/20 cursor-pointer shadow-2xs"
+                className="appearance-none bg-[#F0FCFD] border border-[#BCEEF1] text-[#2BB8BF] font-semibold py-1.5 pl-3 pr-8 rounded-full focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 cursor-pointer shadow-2xs"
               >
                 <option value="7d">Last 7 Days</option>
                 <option value="30d">Last 30 Days</option>
                 <option value="6m">Last 6 Months</option>
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-[#B5179E] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#52DEE5] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
 
@@ -235,19 +311,19 @@ export default function Dashboard() {
                 <AreaChart data={salesOverviewData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="plumMagentaAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#B5179E" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#E14DB0" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="#52DEE5" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#52DEE5" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
                   <XAxis 
                     dataKey="date_label" 
                     tick={{ fill: '#A98AA0', fontSize: 11 }} 
-                    axisLine={{ stroke: '#F6D3E6' }} 
+                    axisLine={{ stroke: '#BCEEF1' }} 
                     tickLine={false} 
                   />
                   <YAxis 
                     tick={{ fill: '#A98AA0', fontSize: 11 }} 
-                    axisLine={{ stroke: '#F6D3E6' }} 
+                    axisLine={{ stroke: '#BCEEF1' }} 
                     tickLine={false} 
                     tickFormatter={(val) => `₹${(val / 1000).toFixed(0)}k`} 
                   />
@@ -258,7 +334,7 @@ export default function Dashboard() {
                   <Area
                     type="monotone"
                     dataKey="revenue"
-                    stroke="#B5179E"
+                    stroke="#52DEE5"
                     strokeWidth={2.5}
                     fillOpacity={1}
                     fill="url(#plumMagentaAreaGrad)"
@@ -270,7 +346,7 @@ export default function Dashboard() {
         </div>
 
         {/* 2. Status Donut Chart with Total in the Center and Legend (lg:col-span-3) */}
-        <div className="lg:col-span-3 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+        <div className="lg:col-span-3 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
           <div className="flex items-center justify-between mb-2">
             <div>
               <h3 className="font-heading text-lg font-bold text-[#3B0A33]">
@@ -278,7 +354,7 @@ export default function Dashboard() {
               </h3>
               <p className="text-xs text-[#A98AA0]">Fulfillment breakdown</p>
             </div>
-            <div className="w-8 h-8 rounded-xl bg-[#FCE4F1] flex items-center justify-center text-[#B5179E]">
+            <div className="w-8 h-8 rounded-xl bg-[#E0F7F8] flex items-center justify-center text-[#52DEE5]">
               <PieIcon className="w-4 h-4" />
             </div>
           </div>
@@ -317,7 +393,7 @@ export default function Dashboard() {
           </div>
 
           {/* Legend */}
-          <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[#F6D3E6]/60">
+          <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[#BCEEF1]/60">
             {statusDistribution.map((st, i) => (
               <div key={st.name} className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-1.5 min-w-0">
@@ -336,7 +412,7 @@ export default function Dashboard() {
         </div>
 
         {/* 3. Top Categories Bar Chart with Gradient Bars (lg:col-span-3) */}
-        <div className="lg:col-span-3 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+        <div className="lg:col-span-3 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
           <div className="flex items-center justify-between mb-2">
             <div>
               <h3 className="font-heading text-lg font-bold text-[#3B0A33]">
@@ -344,7 +420,7 @@ export default function Dashboard() {
               </h3>
               <p className="text-xs text-[#A98AA0]">Sales by product domain</p>
             </div>
-            <div className="w-8 h-8 rounded-xl bg-[#FCE4F1] flex items-center justify-center text-[#B5179E]">
+            <div className="w-8 h-8 rounded-xl bg-[#E0F7F8] flex items-center justify-center text-[#52DEE5]">
               <Layers className="w-4 h-4" />
             </div>
           </div>
@@ -361,21 +437,21 @@ export default function Dashboard() {
                 >
                   <defs>
                     <linearGradient id="catGradientBars" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#7A1259" />
-                      <stop offset="100%" stopColor="#E14DB0" />
+                      <stop offset="0%" stopColor="#2BB8BF" />
+                      <stop offset="100%" stopColor="#52DEE5" />
                     </linearGradient>
                   </defs>
                   <XAxis 
                     type="number" 
                     tick={{ fill: '#A98AA0', fontSize: 10 }} 
-                    axisLine={{ stroke: '#F6D3E6' }} 
+                    axisLine={{ stroke: '#BCEEF1' }} 
                     tickFormatter={(val) => `₹${(val / 1000).toFixed(0)}k`} 
                   />
                   <YAxis 
                     type="category" 
                     dataKey="category" 
                     tick={{ fill: '#6B4A62', fontSize: 10, fontWeight: 500 }} 
-                    axisLine={{ stroke: '#F6D3E6' }} 
+                    axisLine={{ stroke: '#BCEEF1' }} 
                     tickLine={false} 
                     width={95}
                   />
@@ -393,14 +469,14 @@ export default function Dashboard() {
       </div>
 
       {/* Row 3: Recent Transactions Card (with View All link & 6 columns) */}
-      <div className="plum-card p-6 bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+      <div className="plum-card p-6 bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
             <div className="flex items-center gap-2.5">
               <h3 className="font-heading text-lg font-bold text-[#3B0A33]">
                 Recent Transactions
               </h3>
-              <span className="text-[10px] font-semibold text-[#B5179E] bg-[#FCE4F1] border border-[#F6D3E6] px-2.5 py-0.5 rounded-full">
+              <span className="text-[10px] font-semibold text-[#52DEE5] bg-[#E0F7F8] border border-[#BCEEF1] px-2.5 py-0.5 rounded-full">
                 Latest 8 Records
               </span>
             </div>
@@ -411,7 +487,7 @@ export default function Dashboard() {
 
           <Link
             to="/transactions"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FDEFF6] hover:bg-[#FCE4F1] border border-[#F6D3E6] text-xs font-semibold text-[#B5179E] hover:text-[#7A1259] transition-all group shrink-0 shadow-2xs"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F0FCFD] hover:bg-[#E0F7F8] border border-[#BCEEF1] text-xs font-semibold text-[#52DEE5] hover:text-[#2BB8BF] transition-all group shrink-0 shadow-2xs"
           >
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -427,7 +503,7 @@ export default function Dashboard() {
           ) : (
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#F6D3E6] bg-[#FDEFF6]/60 text-[11px] uppercase tracking-wider text-[#A98AA0] font-semibold">
+                <tr className="border-b border-[#BCEEF1] bg-[#F0FCFD]/60 text-[11px] uppercase tracking-wider text-[#A98AA0] font-semibold">
                   <th className="py-3 px-4">Transaction ID</th>
                   <th className="py-3 px-4">Vendor Name</th>
                   <th className="py-3 px-4">Product Name</th>
@@ -436,7 +512,7 @@ export default function Dashboard() {
                   <th className="py-3 px-4 text-right">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F6D3E6]/60">
+              <tbody className="divide-y divide-[#BCEEF1]/60">
                 {recentTransactions.map((tx) => {
                   const formattedDate = tx.transaction_date
                     ? new Date(tx.transaction_date).toLocaleDateString('en-IN', {
@@ -449,10 +525,10 @@ export default function Dashboard() {
                   return (
                     <tr
                       key={tx.transaction_id}
-                      className="hover:bg-[#FDEFF6]/40 transition-colors group"
+                      className="hover:bg-[#F0FCFD]/40 transition-colors group"
                     >
                       <td className="py-3.5 px-4">
-                        <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FDEFF6] text-[#7A1259] border border-[#F6D3E6]">
+                        <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#F0FCFD] text-[#2BB8BF] border border-[#BCEEF1]">
                           #TXN{tx.transaction_id}
                         </span>
                       </td>
@@ -463,11 +539,11 @@ export default function Dashboard() {
                         {tx.product_name || `Product #${tx.product_id}`}
                       </td>
                       <td className="py-3.5 px-4 text-center font-medium text-[#3B0A33]">
-                        <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#FDEFF6] border border-[#F6D3E6]/60 text-xs font-semibold">
+                        <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#F0FCFD] border border-[#BCEEF1]/60 text-xs font-semibold">
                           {tx.quantity}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-right font-bold text-[#B5179E]">
+                      <td className="py-3.5 px-4 text-right font-bold text-[#52DEE5]">
                         {formatINR(tx.amount)}
                       </td>
                       <td className="py-3.5 px-4 text-right text-xs text-[#A98AA0]">
@@ -485,7 +561,7 @@ export default function Dashboard() {
       {/* Row 4: Top Products & Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Top Products List (lg:col-span-7) */}
-        <div className="lg:col-span-7 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+        <div className="lg:col-span-7 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-heading text-lg font-bold text-[#3B0A33]">
@@ -493,7 +569,7 @@ export default function Dashboard() {
               </h3>
               <p className="text-xs text-[#A98AA0]">Ranked by total revenue</p>
             </div>
-            <ArrowUpRight className="w-4 h-4 text-[#B5179E]" />
+            <ArrowUpRight className="w-4 h-4 text-[#52DEE5]" />
           </div>
 
           <div className="space-y-3">
@@ -503,10 +579,10 @@ export default function Dashboard() {
               topProducts.map((p, idx) => (
                 <div
                   key={p.product_id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-[#FDEFF6]/50 border border-[#F6D3E6] hover:border-[#E14DB0] transition-colors"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[#F0FCFD]/50 border border-[#BCEEF1] hover:border-[#52DEE5] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-6 h-6 rounded-full bg-[#B5179E] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                    <span className="w-6 h-6 rounded-full bg-[#52DEE5] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">
                       {idx + 1}
                     </span>
                     <div className="min-w-0">
@@ -520,7 +596,7 @@ export default function Dashboard() {
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="text-sm font-bold text-[#B5179E]">
+                    <span className="text-sm font-bold text-[#52DEE5]">
                       {formatINR(p.total_revenue)}
                     </span>
                   </div>
@@ -531,7 +607,7 @@ export default function Dashboard() {
         </div>
 
         {/* Recent Activity Timeline (lg:col-span-5) */}
-        <div className="lg:col-span-5 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#F6D3E6] shadow-[0_8px_24px_rgba(181,23,158,0.08)]">
+        <div className="lg:col-span-5 plum-card p-6 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)]">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="font-heading text-lg font-bold text-[#3B0A33]">
@@ -539,10 +615,10 @@ export default function Dashboard() {
               </h3>
               <p className="text-xs text-[#A98AA0]">Live marketplace audit</p>
             </div>
-            <Clock className="w-4 h-4 text-[#B5179E]" />
+            <Clock className="w-4 h-4 text-[#52DEE5]" />
           </div>
 
-          <div className="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-[#B5179E] before:via-[#E14DB0] before:to-[#F8B4D9]">
+          <div className="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-[#52DEE5] before:via-[#52DEE5] before:to-[#52DEE5]">
             {recentActivity.length === 0 ? (
               <p className="text-xs text-[#A98AA0] py-4">No recent activity detected.</p>
             ) : (
@@ -550,7 +626,7 @@ export default function Dashboard() {
                 <div key={act.id} className="relative text-xs">
                   <span
                     className="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full ring-4 ring-white"
-                    style={{ backgroundColor: act.dot_color || '#B5179E' }}
+                    style={{ backgroundColor: act.dot_color || '#52DEE5' }}
                   />
                   <div className="min-w-0">
                     <p className="font-semibold text-[#3B0A33] truncate">

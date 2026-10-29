@@ -1,5 +1,5 @@
 from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, Header, status
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.schemas.transaction import TransactionCreate, TransactionResponse
@@ -8,12 +8,15 @@ from app.services.transaction_service import (
     get_recent_transactions, count_transactions
 )
 
+from app.routes.inventory import get_optional_user
+
 router = APIRouter(prefix="/transactions", tags=["Transactions"])
 
 
 @router.get("/recent", response_model=List[TransactionResponse])
 def get_recent(
     limit: int = Query(8, ge=1, le=100, description="Number of recent transactions to fetch"),
+    authorization: Optional[str] = Header(None),
     db: Session = Depends(get_db)
 ):
     """
@@ -28,6 +31,7 @@ def list_transactions(
     response: Response,
     vendor_id: Optional[int] = Query(None, description="Filter by vendor ID"),
     product_id: Optional[int] = Query(None, description="Filter by product ID"),
+    customer_id: Optional[int] = Query(None, description="Filter by customer ID"),
     search: Optional[str] = Query(None, description="Search by product or vendor name"),
     q: Optional[str] = Query(None, description="Search query alias for search"),
     from_: Optional[str] = Query(None, alias="from", description="Filter from date (YYYY-MM-DD or ISO)"),
@@ -35,19 +39,33 @@ def list_transactions(
     page: Optional[int] = Query(None, ge=1, description="1-indexed page number"),
     skip: Optional[int] = Query(None, ge=0),
     limit: int = Query(10, ge=1, le=500),
+    authorization: Optional[str] = Header(None),
     db: Session = Depends(get_db)
 ):
     """
     Retrieves chronological transaction logs with product and vendor metadata.
     Supports pagination, date range filtering, vendor filtering, and text search.
+    Enforces role-based isolation (vendor sees own products, customer sees own orders).
     """
+    user = get_optional_user(authorization)
+    role = (user.get("role") or "").lower() if user else None
+
+    effective_vendor_id = vendor_id
+    effective_customer_id = customer_id
+
+    if role == "vendor":
+        effective_vendor_id = user.get("vendor_id") or vendor_id
+    elif role == "customer":
+        effective_customer_id = user.get("customer_id") or customer_id
+
     search_query = q if q is not None else search
     offset = skip if skip is not None else ((page - 1) * limit if page is not None else 0)
 
     total_count = count_transactions(
         db,
-        vendor_id=vendor_id,
+        vendor_id=effective_vendor_id,
         product_id=product_id,
+        customer_id=effective_customer_id,
         search=search_query,
         from_date=from_,
         to_date=to_
@@ -60,8 +78,9 @@ def list_transactions(
 
     return get_transactions(
         db,
-        vendor_id=vendor_id,
+        vendor_id=effective_vendor_id,
         product_id=product_id,
+        customer_id=effective_customer_id,
         search=search_query,
         skip=offset,
         limit=limit,
@@ -85,13 +104,37 @@ def retrieve_transaction(transaction_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("", response_model=TransactionResponse, status_code=status.HTTP_201_CREATED)
-def record_transaction(transaction_in: TransactionCreate, db: Session = Depends(get_db)):
+def record_transaction(
+    transaction_in: TransactionCreate,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
     """
     Records a new transaction and decrements product inventory.
     Validates product and vendor existence and relationship.
+    Assigns customer_id from authenticated JWT if available.
     """
+    user = get_optional_user(authorization)
+    c_id = user.get("customer_id") if user else None
+
     try:
-        return create_transaction(db, transaction_in)
+        return create_transaction(db, transaction_in, customer_id=c_id)
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={"message": str(e)}
+        )
+
+
+@router.post("/{transaction_id}/cancel")
+def cancel_order(transaction_id: int, db: Session = Depends(get_db)):
+    """
+    Cancels an order and automatically restores warehouse inventory stock.
+    Logs a 'cancel' InventoryMovement.
+    """
+    from app.services.transaction_service import cancel_transaction
+    try:
+        return cancel_transaction(db, transaction_id)
     except ValueError as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

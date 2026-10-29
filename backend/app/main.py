@@ -7,11 +7,13 @@ from app.routes.products import router as products_router
 from app.routes.inventory import router as inventory_router
 from app.routes.analytics import router as analytics_router
 from app.routes.transactions import router as transactions_router
+from app.routes.auth import router as auth_router
+from app.routes.recommendations import router as recommendations_router
 
 app = FastAPI(
     title="ShopSense API – Multi-Vendor E-Commerce Analytics Platform",
-    description="Production-grade RESTful API for Multi-Vendor E-Commerce marketplace foundation and financial analytics.",
-    version="1.0.0",
+    description="Production-grade RESTful API for Multi-Vendor E-Commerce marketplace foundation, inventory intelligence, customer analytics, and recommendations.",
+    version="2.0.0",
     docs_url="/docs",
     redoc_url="/redoc",
 )
@@ -36,20 +38,32 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Register routers
+# Register routers (standard paths)
 app.include_router(vendors_router)
 app.include_router(products_router)
 app.include_router(inventory_router)
 app.include_router(analytics_router)
 app.include_router(transactions_router)
+app.include_router(auth_router)
+app.include_router(recommendations_router)
+
+# Register /api prefixed aliases for direct API clients
+app.include_router(vendors_router, prefix="/api")
+app.include_router(products_router, prefix="/api")
+app.include_router(inventory_router, prefix="/api")
+app.include_router(analytics_router, prefix="/api")
+app.include_router(transactions_router, prefix="/api")
+app.include_router(auth_router, prefix="/api")
+app.include_router(recommendations_router, prefix="/api")
 
 
 @app.get("/", tags=["Health"])
 def root():
     return {
         "platform": "ShopSense – Multi-Vendor E-Commerce Analytics Platform",
+        "milestone": "Milestone 2: Inventory Intelligence, Customer Analytics & Recommendations",
         "status": "online",
-        "version": "1.0.0",
+        "version": "2.0.0",
         "docs": "/docs",
         "database_connected": check_db_connection(),
     }
