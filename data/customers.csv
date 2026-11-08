@@ -1,0 +1,151 @@
+customer_id,name,email,phone,city,state,customer_segment,created_at,is_synthetic
+1,Tara Jones,tara.jones1179@devcustomer.shopsense.internal,+1 (823) 850-3803,Dallas,TX,Regular,2025-10-21 16:14:01.085302+05:30,True
+2,Maya Brown,maya.brown6226@devcustomer.shopsense.internal,+1 (476) 855-4598,Atlanta,GA,Regular,2026-02-05 16:14:01.085302+05:30,True
+3,Amara Garcia,amara.garcia5178@devcustomer.shopsense.internal,+1 (610) 474-2084,Los Angeles,CA,Regular,2026-04-04 16:14:01.085302+05:30,True
+4,Rohan Jones,rohan.jones6492@devcustomer.shopsense.internal,+1 (858) 669-3340,Miami,FL,Regular,2026-03-08 16:14:01.085302+05:30,True
+5,Fatima Garcia,fatima.garcia8840@devcustomer.shopsense.internal,+1 (469) 798-8019,Minneapolis,MN,Regular,2025-09-26 16:14:01.085302+05:30,True
+6,William Martinez,william.martinez2276@devcustomer.shopsense.internal,+1 (721) 705-2489,San Diego,CA,Regular,2026-06-27 16:14:01.085302+05:30,True
+7,Elena Williams,elena.williams6926@devcustomer.shopsense.internal,+1 (810) 265-7304,Philadelphia,PA,Regular,2026-01-07 16:14:01.085302+05:30,True
+8,Ananya Anderson,ananya.anderson9074@devcustomer.shopsense.internal,+1 (211) 896-2876,Dallas,TX,Regular,2025-10-20 16:14:01.085302+05:30,True
+9,Olivia Thompson,olivia.thompson1837@devcustomer.shopsense.internal,+1 (500) 645-3591,San Jose,CA,Regular,2025-12-01 16:14:01.085302+05:30,True
+10,Aarav Lewis,aarav.lewis8211@devcustomer.shopsense.internal,+1 (980) 382-9317,Dallas,TX,Regular,2026-05-28 16:14:01.085302+05:30,True
+11,Quinn Harris,quinn.harris9987@devcustomer.shopsense.internal,+1 (403) 356-7126,Portland,OR,Regular,2026-04-30 16:14:01.085302+05:30,True
+12,Aarav Moore,aarav.moore8015@devcustomer.shopsense.internal,+1 (219) 314-6947,San Jose,CA,Regular,2026-02-14 16:14:01.085302+05:30,True
+13,Maya Patel,maya.patel9305@devcustomer.shopsense.internal,+1 (280) 287-8962,San Diego,CA,Regular,2026-06-16 16:14:01.085302+05:30,True
+14,Fatima Williams,fatima.williams9017@devcustomer.shopsense.internal,+1 (369) 471-9645,Miami,FL,Regular,2025-12-17 16:14:01.085302+05:30,True
+15,Kavya Ramirez,kavya.ramirez3305@devcustomer.shopsense.internal,+1 (930) 519-7537,Minneapolis,MN,Regular,2026-01-11 16:14:01.085302+05:30,True
+16,Zachary Clark,zachary.clark7407@devcustomer.shopsense.internal,+1 (323) 453-4681,Portland,OR,Regular,2026-06-19 16:14:01.085302+05:30,True
+17,Sophia Sharma,sophia.sharma9085@devcustomer.shopsense.internal,+1 (435) 802-4608,Charlotte,NC,Regular,2026-07-18 16:14:01.085302+05:30,True
+18,Benjamin Lee,benjamin.lee3760@devcustomer.shopsense.internal,+1 (269) 232-6413,Los Angeles,CA,Regular,2026-06-15 16:14:01.085302+05:30,True
+19,Maya Miller,maya.miller3520@devcustomer.shopsense.internal,+1 (752) 335-8744,Miami,FL,Regular,2026-03-19 16:14:01.085302+05:30,True
+20,Lucas White,lucas.white3129@devcustomer.shopsense.internal,+1 (296) 299-8062,Boston,MA,Regular,2026-01-21 16:14:01.085302+05:30,True
+21,Yasmin Lopez,yasmin.lopez897@devcustomer.shopsense.internal,+1 (889) 869-2612,Atlanta,GA,Regular,2026-06-20 16:14:01.085302+05:30,True
+22,William Perez,william.perez1800@devcustomer.shopsense.internal,+1 (454) 396-4116,San Jose,CA,Regular,2025-10-20 16:14:01.085302+05:30,True
+23,Zachary Williams,zachary.williams3016@devcustomer.shopsense.internal,+1 (485) 673-5092,Boston,MA,Regular,2026-06-13 16:14:01.085302+05:30,True
+24,Zachary White,zachary.white1614@devcustomer.shopsense.internal,+1 (251) 867-9856,Minneapolis,MN,Regular,2026-07-14 16:14:01.085302+05:30,True
+25,Chloe Ramirez,chloe.ramirez2734@devcustomer.shopsense.internal,+1 (616) 697-8886,San Diego,CA,Regular,2026-04-03 16:14:01.085302+05:30,True
+26,William Clark,william.clark2707@devcustomer.shopsense.internal,+1 (588) 202-7396,Los Angeles,CA,Regular,2026-03-08 16:14:01.085302+05:30,True
+27,Ananya Davis,ananya.davis9115@devcustomer.shopsense.internal,+1 (877) 698-3536,Boston,MA,Regular,2026-04-15 16:14:01.085302+05:30,True
+28,Priya Jones,priya.jones9499@devcustomer.shopsense.internal,+1 (953) 755-1998,Los Angeles,CA,Regular,2026-02-11 16:14:01.085302+05:30,True
+29,Amara Patel,amara.patel7821@devcustomer.shopsense.internal,+1 (714) 743-3579,Charlotte,NC,Regular,2026-06-22 16:14:01.085302+05:30,True
+30,Chloe Sanchez,chloe.sanchez1132@devcustomer.shopsense.internal,+1 (809) 269-4853,Philadelphia,PA,Regular,2025-12-27 16:14:01.085302+05:30,True
+31,Elena Lewis,elena.lewis4043@devcustomer.shopsense.internal,+1 (792) 808-1651,Charlotte,NC,Regular,2026-06-10 16:14:01.085302+05:30,True
+32,Xavier Martin,xavier.martin9270@devcustomer.shopsense.internal,+1 (735) 523-5272,Charlotte,NC,Regular,2026-04-08 16:14:01.085302+05:30,True
+33,Rohan Garcia,rohan.garcia6494@devcustomer.shopsense.internal,+1 (334) 887-5915,Dallas,TX,Regular,2025-11-29 16:14:01.085302+05:30,True
+34,Rohan Ramirez,rohan.ramirez162@devcustomer.shopsense.internal,+1 (669) 836-2638,Chicago,IL,Regular,2026-06-14 16:14:01.085302+05:30,True
+35,Kavya Anderson,kavya.anderson2180@devcustomer.shopsense.internal,+1 (557) 270-5002,Dallas,TX,Regular,2026-01-13 16:14:01.085302+05:30,True
+36,Priya Brown,priya.brown8910@devcustomer.shopsense.internal,+1 (920) 509-9666,Atlanta,GA,Regular,2026-07-17 16:14:01.085302+05:30,True
+37,Quinn Ramirez,quinn.ramirez2210@devcustomer.shopsense.internal,+1 (470) 318-2753,Houston,TX,Regular,2025-10-11 16:14:01.085302+05:30,True
+38,Gabriel Miller,gabriel.miller9919@devcustomer.shopsense.internal,+1 (415) 551-4335,Austin,TX,Regular,2026-03-08 16:14:01.085302+05:30,True
+39,Mei Miller,mei.miller1522@devcustomer.shopsense.internal,+1 (849) 633-5533,Los Angeles,CA,Regular,2026-06-29 16:14:01.085302+05:30,True
+40,Aarav Rodriguez,aarav.rodriguez4301@devcustomer.shopsense.internal,+1 (365) 652-8007,Phoenix,AZ,Regular,2025-10-07 16:14:01.085302+05:30,True
+41,Aarav Johnson,aarav.johnson2452@devcustomer.shopsense.internal,+1 (758) 236-7049,Chicago,IL,Regular,2025-09-26 16:14:01.085302+05:30,True
+42,Gabriel Lopez,gabriel.lopez695@devcustomer.shopsense.internal,+1 (515) 573-1653,Phoenix,AZ,Regular,2026-01-19 16:14:01.085302+05:30,True
+43,Kavya Martin,kavya.martin1694@devcustomer.shopsense.internal,+1 (562) 773-7658,San Diego,CA,Regular,2026-05-03 16:14:01.085302+05:30,True
+44,Maya Sanchez,maya.sanchez2910@devcustomer.shopsense.internal,+1 (622) 225-3938,Philadelphia,PA,Regular,2026-02-01 16:14:01.085302+05:30,True
+45,Xavier White,xavier.white4381@devcustomer.shopsense.internal,+1 (363) 310-7267,San Diego,CA,Regular,2026-07-02 16:14:01.085302+05:30,True
+46,Lucas Garcia,lucas.garcia7551@devcustomer.shopsense.internal,+1 (558) 512-4728,San Antonio,TX,Regular,2026-03-29 16:14:01.085302+05:30,True
+47,Aditi Martin,aditi.martin6538@devcustomer.shopsense.internal,+1 (536) 485-2137,San Antonio,TX,Regular,2026-03-01 16:14:01.085302+05:30,True
+48,Tara Jackson,tara.jackson6558@devcustomer.shopsense.internal,+1 (895) 749-6425,Portland,OR,Regular,2026-07-07 16:14:01.085302+05:30,True
+49,Elena Clark,elena.clark2935@devcustomer.shopsense.internal,+1 (794) 471-1626,Dallas,TX,Regular,2026-05-27 16:14:01.085302+05:30,True
+50,Yasmin Martinez,yasmin.martinez7159@devcustomer.shopsense.internal,+1 (820) 723-2894,San Jose,CA,Regular,2026-01-05 16:14:01.085302+05:30,True
+51,Jessica Miller,jessica.miller7154@devcustomer.shopsense.internal,+1 (201) 732-9821,Los Angeles,CA,Regular,2026-04-12 16:14:01.085302+05:30,True
+52,Umar Lopez,umar.lopez5419@devcustomer.shopsense.internal,+1 (838) 521-3041,Chicago,IL,Regular,2026-02-18 16:14:01.085302+05:30,True
+53,Quinn Martin,quinn.martin5354@devcustomer.shopsense.internal,+1 (612) 502-3085,Boston,MA,Regular,2026-04-14 16:14:01.085302+05:30,True
+54,Xavier Martin,xavier.martin2861@devcustomer.shopsense.internal,+1 (830) 782-5930,Denver,CO,Regular,2025-12-26 16:14:01.085302+05:30,True
+55,Aarav Davis,aarav.davis3453@devcustomer.shopsense.internal,+1 (640) 793-6279,Austin,TX,Regular,2025-11-25 16:14:01.085302+05:30,True
+56,Zachary Gonzalez,zachary.gonzalez8385@devcustomer.shopsense.internal,+1 (684) 373-2389,San Antonio,TX,Regular,2026-02-26 16:14:01.085302+05:30,True
+57,Sophia Smith,sophia.smith5095@devcustomer.shopsense.internal,+1 (430) 403-3414,San Diego,CA,Regular,2026-07-09 16:14:01.085302+05:30,True
+58,Alexander Garcia,alexander.garcia1203@devcustomer.shopsense.internal,+1 (666) 624-4185,Miami,FL,Regular,2026-01-06 16:14:01.085302+05:30,True
+59,Mei Hernandez,mei.hernandez2427@devcustomer.shopsense.internal,+1 (871) 205-2746,San Diego,CA,Regular,2025-12-16 16:14:01.085302+05:30,True
+60,Liam Brown,liam.brown7621@devcustomer.shopsense.internal,+1 (251) 770-5082,Portland,OR,Regular,2026-05-20 16:14:01.085302+05:30,True
+61,Ananya Williams,ananya.williams8712@devcustomer.shopsense.internal,+1 (772) 809-6198,Atlanta,GA,Regular,2025-12-07 16:14:01.085302+05:30,True
+62,Yasmin Harris,yasmin.harris7315@devcustomer.shopsense.internal,+1 (362) 686-8373,Minneapolis,MN,Regular,2026-03-11 16:14:01.085302+05:30,True
+63,Maya Harris,maya.harris8550@devcustomer.shopsense.internal,+1 (696) 841-4919,Dallas,TX,Regular,2026-03-03 16:14:01.085302+05:30,True
+64,Zachary Smith,zachary.smith3851@devcustomer.shopsense.internal,+1 (478) 543-6238,Austin,TX,Regular,2025-10-18 16:14:01.085302+05:30,True
+65,Chloe Williams,chloe.williams3798@devcustomer.shopsense.internal,+1 (592) 356-4505,Phoenix,AZ,Regular,2026-06-19 16:14:01.085302+05:30,True
+66,Xavier Lopez,xavier.lopez8900@devcustomer.shopsense.internal,+1 (677) 625-2020,San Jose,CA,Regular,2026-04-07 16:14:01.085302+05:30,True
+67,Xavier Hernandez,xavier.hernandez330@devcustomer.shopsense.internal,+1 (983) 789-7232,Charlotte,NC,Regular,2025-11-19 16:14:01.085302+05:30,True
+68,Aarav Lewis,aarav.lewis4902@devcustomer.shopsense.internal,+1 (971) 599-7865,Seattle,WA,Regular,2025-10-19 16:14:01.085302+05:30,True
+69,Liam Wilson,liam.wilson4481@devcustomer.shopsense.internal,+1 (646) 697-1475,San Diego,CA,Regular,2026-01-03 16:14:01.085302+05:30,True
+70,Sophia Martin,sophia.martin2714@devcustomer.shopsense.internal,+1 (678) 330-9751,Denver,CO,Regular,2026-07-08 16:14:01.085302+05:30,True
+71,William Taylor,william.taylor454@devcustomer.shopsense.internal,+1 (285) 858-8022,Charlotte,NC,Regular,2026-05-13 16:14:01.085302+05:30,True
+72,Ananya Brown,ananya.brown4272@devcustomer.shopsense.internal,+1 (588) 535-4467,Los Angeles,CA,Regular,2025-12-01 16:14:01.085302+05:30,True
+73,Rohan Rodriguez,rohan.rodriguez4568@devcustomer.shopsense.internal,+1 (970) 631-5133,Denver,CO,Regular,2026-06-10 16:14:01.085302+05:30,True
+74,Lucas Sharma,lucas.sharma863@devcustomer.shopsense.internal,+1 (558) 429-2124,Minneapolis,MN,Regular,2026-07-01 16:14:01.085302+05:30,True
+75,Aditi Lewis,aditi.lewis3276@devcustomer.shopsense.internal,+1 (220) 836-3496,San Diego,CA,Regular,2026-03-21 16:14:01.085302+05:30,True
+76,Fatima Wilson,fatima.wilson9250@devcustomer.shopsense.internal,+1 (423) 676-5198,Houston,TX,Regular,2026-01-14 16:14:01.085302+05:30,True
+77,Hannah Moore,hannah.moore1886@devcustomer.shopsense.internal,+1 (996) 367-6096,Nashville,TN,Regular,2026-05-27 16:14:01.085302+05:30,True
+78,Aditi Ramirez,aditi.ramirez9443@devcustomer.shopsense.internal,+1 (893) 584-7498,Austin,TX,Regular,2026-04-11 16:14:01.085302+05:30,True
+79,Benjamin Taylor,benjamin.taylor1679@devcustomer.shopsense.internal,+1 (913) 508-2983,San Diego,CA,Regular,2025-10-05 16:14:01.085302+05:30,True
+80,Alexander Martinez,alexander.martinez7028@devcustomer.shopsense.internal,+1 (877) 579-2129,Minneapolis,MN,Regular,2025-11-04 16:14:01.085302+05:30,True
+81,Sophia Sharma,sophia.sharma8041@devcustomer.shopsense.internal,+1 (308) 643-6934,Boston,MA,Regular,2025-11-28 16:14:01.085302+05:30,True
+82,Gabriel Lopez,gabriel.lopez8558@devcustomer.shopsense.internal,+1 (866) 476-9817,Philadelphia,PA,Regular,2025-11-16 16:14:01.085302+05:30,True
+83,Ananya Lopez,ananya.lopez4407@devcustomer.shopsense.internal,+1 (530) 451-2419,Charlotte,NC,Regular,2026-03-01 16:14:01.085302+05:30,True
+84,Zachary Garcia,zachary.garcia9346@devcustomer.shopsense.internal,+1 (824) 884-7209,Atlanta,GA,Regular,2026-01-30 16:14:01.085302+05:30,True
+85,Aditi Wilson,aditi.wilson2989@devcustomer.shopsense.internal,+1 (699) 417-6813,San Jose,CA,Regular,2026-03-11 16:14:01.085302+05:30,True
+86,Sophia Miller,sophia.miller4536@devcustomer.shopsense.internal,+1 (769) 210-9464,Nashville,TN,Regular,2026-04-15 16:14:01.085302+05:30,True
+87,Chloe Garcia,chloe.garcia8014@devcustomer.shopsense.internal,+1 (768) 446-8800,Boston,MA,Regular,2025-11-12 16:14:01.085302+05:30,True
+88,Zachary White,zachary.white1534@devcustomer.shopsense.internal,+1 (501) 426-7625,New York,NY,Regular,2026-03-19 16:14:01.085302+05:30,True
+89,Quinn Martin,quinn.martin6056@devcustomer.shopsense.internal,+1 (684) 766-9698,Charlotte,NC,Regular,2026-01-26 16:14:01.085302+05:30,True
+90,Yasmin Perez,yasmin.perez5429@devcustomer.shopsense.internal,+1 (560) 664-5438,Minneapolis,MN,Regular,2026-02-15 16:14:01.085302+05:30,True
+91,Noah Garcia,noah.garcia3165@devcustomer.shopsense.internal,+1 (523) 322-9779,Houston,TX,Regular,2026-04-18 16:14:01.085302+05:30,True
+92,Jessica Jones,jessica.jones4540@devcustomer.shopsense.internal,+1 (941) 803-9595,Miami,FL,Regular,2026-02-27 16:14:01.085302+05:30,True
+93,Daniel Harris,daniel.harris4863@devcustomer.shopsense.internal,+1 (432) 569-3939,San Antonio,TX,Regular,2026-02-17 16:14:01.085302+05:30,True
+94,Aarav Lee,aarav.lee2083@devcustomer.shopsense.internal,+1 (480) 246-1893,Minneapolis,MN,Regular,2025-10-11 16:14:01.085302+05:30,True
+95,Priya Lee,priya.lee8052@devcustomer.shopsense.internal,+1 (305) 212-5658,Phoenix,AZ,Regular,2025-11-23 16:14:01.085302+05:30,True
+96,Lucas Gonzalez,lucas.gonzalez3030@devcustomer.shopsense.internal,+1 (252) 458-8827,San Jose,CA,Regular,2026-05-24 16:14:01.085302+05:30,True
+97,Benjamin Hernandez,benjamin.hernandez1223@devcustomer.shopsense.internal,+1 (790) 844-1878,Miami,FL,Regular,2026-05-05 16:14:01.085302+05:30,True
+98,Gabriel White,gabriel.white4988@devcustomer.shopsense.internal,+1 (287) 454-2940,Charlotte,NC,Regular,2025-10-09 16:14:01.085302+05:30,True
+99,Xavier Moore,xavier.moore3707@devcustomer.shopsense.internal,+1 (994) 735-7232,Nashville,TN,Regular,2025-12-03 16:14:01.085302+05:30,True
+100,Zachary Davis,zachary.davis7035@devcustomer.shopsense.internal,+1 (512) 782-1986,Charlotte,NC,Regular,2026-06-01 16:14:01.085302+05:30,True
+101,Kavya Jackson,kavya.jackson4345@devcustomer.shopsense.internal,+1 (876) 283-3573,San Antonio,TX,Regular,2026-03-21 16:14:01.085302+05:30,True
+102,Ishaan Thomas,ishaan.thomas2574@devcustomer.shopsense.internal,+1 (202) 618-8381,Chicago,IL,Regular,2025-11-23 16:14:01.085302+05:30,True
+103,Priya Patel,priya.patel4730@devcustomer.shopsense.internal,+1 (923) 489-8438,San Diego,CA,Regular,2026-06-15 16:14:01.085302+05:30,True
+104,Liam Ramirez,liam.ramirez9673@devcustomer.shopsense.internal,+1 (877) 402-7965,Dallas,TX,Regular,2026-05-24 16:14:01.085302+05:30,True
+105,Liam Jackson,liam.jackson4362@devcustomer.shopsense.internal,+1 (345) 273-1977,Phoenix,AZ,Regular,2026-04-28 16:14:01.085302+05:30,True
+106,Quinn Moore,quinn.moore4738@devcustomer.shopsense.internal,+1 (649) 327-8679,Charlotte,NC,Regular,2026-02-16 16:14:01.085302+05:30,True
+107,William Lewis,william.lewis8209@devcustomer.shopsense.internal,+1 (752) 705-8172,Dallas,TX,Regular,2026-06-10 16:14:01.085302+05:30,True
+108,Alexander Clark,alexander.clark5290@devcustomer.shopsense.internal,+1 (818) 456-1423,Boston,MA,Regular,2026-06-05 16:14:01.085302+05:30,True
+109,Liam Lewis,liam.lewis9629@devcustomer.shopsense.internal,+1 (221) 888-5415,Charlotte,NC,Regular,2025-09-29 16:14:01.085302+05:30,True
+110,Alexander Thompson,alexander.thompson7718@devcustomer.shopsense.internal,+1 (731) 867-8245,Philadelphia,PA,Regular,2026-03-01 16:14:01.085302+05:30,True
+111,Ishaan Taylor,ishaan.taylor8066@devcustomer.shopsense.internal,+1 (293) 681-6700,Boston,MA,Regular,2025-12-24 16:14:01.085302+05:30,True
+112,Sophia Rodriguez,sophia.rodriguez2644@devcustomer.shopsense.internal,+1 (537) 621-9117,Houston,TX,Regular,2026-02-24 16:14:01.085302+05:30,True
+113,William Harris,william.harris611@devcustomer.shopsense.internal,+1 (665) 290-6153,Minneapolis,MN,Regular,2026-03-14 16:14:01.085302+05:30,True
+114,Rohan Johnson,rohan.johnson8441@devcustomer.shopsense.internal,+1 (201) 873-9889,Denver,CO,Regular,2025-11-27 16:14:01.085302+05:30,True
+115,Xavier Patel,xavier.patel8504@devcustomer.shopsense.internal,+1 (570) 837-9167,San Antonio,TX,Regular,2025-12-07 16:14:01.085302+05:30,True
+116,Amara Jones,amara.jones9008@devcustomer.shopsense.internal,+1 (334) 494-8178,Dallas,TX,Regular,2025-11-15 16:14:01.085302+05:30,True
+117,Elena Sharma,elena.sharma3930@devcustomer.shopsense.internal,+1 (926) 362-6091,Nashville,TN,Regular,2025-10-12 16:14:01.085302+05:30,True
+118,Aarav Thomas,aarav.thomas1537@devcustomer.shopsense.internal,+1 (430) 316-8560,Boston,MA,Regular,2026-05-22 16:14:01.085302+05:30,True
+119,Gabriel Wilson,gabriel.wilson8347@devcustomer.shopsense.internal,+1 (922) 479-7807,Austin,TX,Regular,2025-11-16 16:14:01.085302+05:30,True
+120,Lucas Garcia,lucas.garcia9041@devcustomer.shopsense.internal,+1 (348) 592-4122,Atlanta,GA,Regular,2025-11-03 16:14:01.085302+05:30,True
+121,Fatima Sanchez,fatima.sanchez4536@devcustomer.shopsense.internal,+1 (991) 624-6568,Chicago,IL,Regular,2025-11-04 16:14:01.085302+05:30,True
+122,Olivia Harris,olivia.harris4644@devcustomer.shopsense.internal,+1 (943) 505-9022,New York,NY,Regular,2026-05-06 16:14:01.085302+05:30,True
+123,Zachary Thomas,zachary.thomas5664@devcustomer.shopsense.internal,+1 (540) 765-9903,Miami,FL,Regular,2026-01-09 16:14:01.085302+05:30,True
+124,Ananya Ramirez,ananya.ramirez3100@devcustomer.shopsense.internal,+1 (914) 444-7274,San Jose,CA,Regular,2026-03-24 16:14:01.085302+05:30,True
+125,Xavier Patel,xavier.patel7759@devcustomer.shopsense.internal,+1 (922) 590-7325,San Jose,CA,Regular,2026-05-05 16:14:01.085302+05:30,True
+126,Mei Lewis,mei.lewis2078@devcustomer.shopsense.internal,+1 (714) 804-6439,Los Angeles,CA,Regular,2026-05-31 16:14:01.085302+05:30,True
+127,Zachary Johnson,zachary.johnson7496@devcustomer.shopsense.internal,+1 (215) 347-7717,Portland,OR,Regular,2026-05-03 16:14:01.085302+05:30,True
+128,Benjamin Wilson,benjamin.wilson5556@devcustomer.shopsense.internal,+1 (838) 607-2315,Dallas,TX,Regular,2026-02-03 16:14:01.085302+05:30,True
+129,Valentina Lewis,valentina.lewis8004@devcustomer.shopsense.internal,+1 (754) 236-2121,San Jose,CA,Regular,2026-03-23 16:14:01.085302+05:30,True
+130,Priya Garcia,priya.garcia7120@devcustomer.shopsense.internal,+1 (300) 848-2646,Chicago,IL,Regular,2025-12-06 16:14:01.085302+05:30,True
+131,Hannah Lee,hannah.lee484@devcustomer.shopsense.internal,+1 (247) 532-1919,Austin,TX,Regular,2026-02-21 16:14:01.085302+05:30,True
+132,Tara Martinez,tara.martinez2395@devcustomer.shopsense.internal,+1 (450) 743-7751,Boston,MA,Regular,2025-10-05 16:14:01.085302+05:30,True
+133,Ishaan Brown,ishaan.brown1303@devcustomer.shopsense.internal,+1 (824) 591-4945,Philadelphia,PA,Regular,2025-11-09 16:14:01.085302+05:30,True
+134,Gabriel Garcia,gabriel.garcia4171@devcustomer.shopsense.internal,+1 (670) 461-1153,Atlanta,GA,Regular,2025-11-25 16:14:01.085302+05:30,True
+135,Priya Martin,priya.martin2598@devcustomer.shopsense.internal,+1 (275) 652-6661,Minneapolis,MN,Regular,2025-09-24 16:14:01.085302+05:30,True
+136,Quinn Jackson,quinn.jackson4107@devcustomer.shopsense.internal,+1 (667) 509-4263,Boston,MA,Regular,2026-01-06 16:14:01.085302+05:30,True
+137,Lucas Johnson,lucas.johnson6258@devcustomer.shopsense.internal,+1 (785) 567-5847,San Diego,CA,Regular,2026-02-20 16:14:01.085302+05:30,True
+138,Aditi Harris,aditi.harris4507@devcustomer.shopsense.internal,+1 (208) 779-1803,Denver,CO,Regular,2025-11-09 16:14:01.085302+05:30,True
+139,Priya Thompson,priya.thompson9956@devcustomer.shopsense.internal,+1 (560) 424-4115,San Diego,CA,Regular,2026-03-15 16:14:01.085302+05:30,True
+140,Fatima Jackson,fatima.jackson655@devcustomer.shopsense.internal,+1 (516) 651-1546,Houston,TX,Regular,2025-09-28 16:14:01.085302+05:30,True
+141,Umar Perez,umar.perez1486@devcustomer.shopsense.internal,+1 (502) 534-7807,Phoenix,AZ,Regular,2026-04-23 16:14:01.085302+05:30,True
+142,Jessica Williams,jessica.williams6004@devcustomer.shopsense.internal,+1 (743) 713-5465,Minneapolis,MN,Regular,2026-04-28 16:14:01.085302+05:30,True
+143,Noah Ramirez,noah.ramirez4845@devcustomer.shopsense.internal,+1 (964) 546-2886,Miami,FL,Regular,2025-11-24 16:14:01.085302+05:30,True
+144,Benjamin Williams,benjamin.williams6521@devcustomer.shopsense.internal,+1 (770) 574-2479,San Diego,CA,Regular,2025-12-31 16:14:01.085302+05:30,True
+145,Aarav Miller,aarav.miller2034@devcustomer.shopsense.internal,+1 (665) 577-5295,Minneapolis,MN,Regular,2025-09-25 16:14:01.085302+05:30,True
+146,Valentina Harris,valentina.harris1785@devcustomer.shopsense.internal,+1 (891) 439-8724,Seattle,WA,Regular,2026-07-09 16:14:01.085302+05:30,True
+147,Rohan Ramirez,rohan.ramirez3636@devcustomer.shopsense.internal,+1 (863) 264-8606,Nashville,TN,Regular,2026-02-17 16:14:01.085302+05:30,True
+148,Xavier Johnson,xavier.johnson752@devcustomer.shopsense.internal,+1 (238) 511-9071,Phoenix,AZ,Regular,2026-05-23 16:14:01.085302+05:30,True
+149,Daniel Garcia,daniel.garcia2232@devcustomer.shopsense.internal,+1 (597) 664-7078,Minneapolis,MN,Regular,2025-10-18 16:14:01.085302+05:30,True
+150,Xavier Taylor,xavier.taylor6807@devcustomer.shopsense.internal,+1 (870) 301-9017,Phoenix,AZ,Regular,2025-12-25 16:14:01.085302+05:30,True

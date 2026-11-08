@@ -57,6 +57,21 @@ app.include_router(auth_router, prefix="/api")
 app.include_router(recommendations_router, prefix="/api")
 
 
+@app.on_event("startup")
+def on_startup():
+    """Seeds default demo accounts idempotently upon server startup."""
+    try:
+        from app.database import SessionLocal
+        from app.services.auth_service import seed_default_users
+        db = SessionLocal()
+        try:
+            seed_default_users(db)
+        finally:
+            db.close()
+    except Exception as e:
+        print(f"Warning during auth seed: {e}")
+
+
 @app.get("/", tags=["Health"])
 def root():
     return {

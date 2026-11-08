@@ -143,6 +143,9 @@ def confirm_restock(
     Atomically updates stock and writes a restock InventoryMovement.
     """
     effective_vendor_id = verify_inventory_access(user)
+    if user and user.get("role") == "vendor":
+        from app.utils.auth import check_vendor_editable
+        check_vendor_editable(user, db)
     user_name = user.get("name") if user else "Operations Lead"
     try:
         return confirm_replenishment(

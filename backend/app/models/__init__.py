@@ -6,6 +6,7 @@ from app.models.warehouse import Warehouse
 from app.models.inventory_movement import InventoryMovement
 from app.models.customer import Customer
 from app.models.customer_interaction import CustomerInteraction
+from app.models.user import User
 
 __all__ = [
     "Vendor",
@@ -16,4 +17,5 @@ __all__ = [
     "InventoryMovement",
     "Customer",
     "CustomerInteraction",
+    "User",
 ]

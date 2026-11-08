@@ -34,16 +34,86 @@ export default function App() {
             }
           >
             <Route index element={<Dashboard />} />
-            <Route path="vendors" element={<Vendors />} />
-            <Route path="products" element={<Products />} />
-            <Route path="inventory" element={<Inventory />} />
-            <Route path="forecasting" element={<DemandForecasting />} />
-            <Route path="customer-analytics" element={<CustomerAnalytics />} />
-            <Route path="recommendations" element={<RecommendationAnalytics />} />
-            <Route path="analytics" element={<Analytics />} />
-            <Route path="transactions" element={<Transactions />} />
-            <Route path="reports" element={<Reports />} />
-            <Route path="settings" element={<Settings />} />
+            <Route
+              path="vendors"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <Vendors />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="products"
+              element={
+                <ProtectedRoute allowedRoles={['admin', 'vendor']}>
+                  <Products />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="inventory"
+              element={
+                <ProtectedRoute allowedRoles={['admin', 'vendor']}>
+                  <Inventory />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="forecasting"
+              element={
+                <ProtectedRoute allowedRoles={['admin', 'vendor']}>
+                  <DemandForecasting />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="customer-analytics"
+              element={
+                <ProtectedRoute allowedRoles={['admin', 'vendor', 'customer']}>
+                  <CustomerAnalytics />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="recommendations"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <RecommendationAnalytics />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="analytics"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <Analytics />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="transactions"
+              element={
+                <ProtectedRoute allowedRoles={['admin', 'vendor', 'customer']}>
+                  <Transactions />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="reports"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <Reports />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="settings"
+              element={
+                <ProtectedRoute allowedRoles={['admin', 'vendor', 'customer']}>
+                  <Settings />
+                </ProtectedRoute>
+              }
+            />
           </Route>
 
           {/* Fallback */}

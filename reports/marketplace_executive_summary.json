@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-11-07T12:51:26.450733+00:00",
+  "platform": "ShopSense Marketplace Analytics Platform",
+  "milestone": "Milestone 3: Advanced Analytics, APIs & Reporting",
+  "financial_summary": {
+    "total_revenue": 1451359.0,
+    "total_orders": 2980,
+    "total_units_sold": 5011,
+    "average_order_value": 487.03,
+    "active_vendors_count": 14,
+    "total_products_count": 56,
+    "low_stock_items_count": 12,
+    "revenue_growth_pct": -40.36,
+    "orders_growth_pct": -44.06,
+    "vendors_growth_pct": 5.2,
+    "products_growth_pct": 8.4,
+    "overall_growth_pct": -40.36,
+    "monthly_trend": [
+      {
+        "month": "2025-10",
+        "revenue": 2773.0,
+        "order_count": 13,
+        "growth_pct": 0.0
+      },
+      {
+        "month": "2025-11",
+        "revenue": 135793.0,
+        "order_count": 342,
+        "growth_pct": 4796.97
+      },
+      {
+        "month": "2025-12",
+        "revenue": 163810.0,
+        "order_count": 301,
+        "growth_pct": 20.63
+      },
+      {
+        "month": "2026-01",
+        "revenue": 103713.0,
+        "order_count": 145,
+        "growth_pct": -36.69
+      },
+      {
+        "month": "2026-02",
+        "revenue": 88006.0,
+        "order_count": 185,
+        "growth_pct": -15.14
+      },
+      {
+        "month": "2026-03",
+        "revenue": 93390.0,
+        "order_count": 208,
+        "growth_pct": 6.12
+      },
+      {
+        "month": "2026-04",
+        "revenue": 81118.0,
+        "order_count": 204,
+        "growth_pct": -13.14
+      },
+      {
+        "month": "2026-05",
+        "revenue": 80191.0,
+        "order_count": 214,
+        "growth_pct": -1.14
+      },
+      {
+        "month": "2026-06",
+        "revenue": 138947.0,
+        "order_count": 249,
+        "growth_pct": 73.27
+      },
+      {
+        "month": "2026-07",
+        "revenue": 123781.0,
+        "order_count": 248,
+        "growth_pct": -10.91
+      },
+      {
+        "month": "2026-08",
+        "revenue": 178685.0,
+        "order_count": 333,
+        "growth_pct": 44.36
+      },
+      {
+        "month": "2026-09",
+        "revenue": 163584.0,
+        "order_count": 345,
+        "growth_pct": -8.45
+      },
+      {
+        "month": "2026-10",
+        "revenue": 97568.0,
+        "order_count": 193,
+        "growth_pct": -40.36
+      }
+    ]
+  },
+  "top_vendors": [
+    {
+      "vendor_id": 40,
+      "vendor_name": "Vendor #40",
+      "revenue": 231185.0,
+      "orders": 307,
+      "average_order_value": 753.05,
+      "market_share_pct": 15.93,
+      "rank": 1
+    },
+    {
+      "vendor_id": 47,
+      "vendor_name": "Vendor #47",
+      "revenue": 215000.0,
+      "orders": 30,
+      "average_order_value": 7166.67,
+      "market_share_pct": 14.81,
+      "rank": 2
+    },
+    {
+      "vendor_id": 33,
+      "vendor_name": "Vendor #33",
+      "revenue": 210665.0,
+      "orders": 243,
+      "average_order_value": 866.93,
+      "market_share_pct": 14.52,
+      "rank": 3
+    },
+    {
+      "vendor_id": 45,
+      "vendor_name": "Vendor #45",
+      "revenue": 205000.0,
+      "orders": 26,
+      "average_order_value": 7884.62,
+      "market_share_pct": 14.12,
+      "rank": 4
+    },
+    {
+      "vendor_id": 34,
+      "vendor_name": "Vendor #34",
+      "revenue": 131140.0,
+      "orders": 285,
+      "average_order_value": 460.14,
+      "market_share_pct": 9.04,
+      "rank": 5
+    }
+  ],
+  "customer_segments": [
+    {
+      "segment": "High-Value",
+      "customer_count": 38,
+      "total_spend": 603230.0,
+      "avg_spend": 15874.47,
+      "pct_of_customers": 25.3
+    },
+    {
+      "segment": "Regular",
+      "customer_count": 37,
+      "total_spend": 251141.0,
+      "avg_spend": 6787.59,
+      "pct_of_customers": 24.7
+    },
+    {
+      "segment": "Occasional",
+      "customer_count": 37,
+      "total_spend": 146403.0,
+      "avg_spend": 3956.84,
+      "pct_of_customers": 24.7
+    },
+    {
+      "segment": "At-Risk",
+      "customer_count": 38,
+      "total_spend": 88510.0,
+      "avg_spend": 2329.21,
+      "pct_of_customers": 25.3
+    }
+  ]
+}

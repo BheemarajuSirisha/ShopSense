@@ -4,6 +4,9 @@ import { Toaster } from 'react-hot-toast';
 import Sidebar from './Sidebar';
 import Header from './Header';
 
+import { useAuth } from '../context/useAuth';
+import { Clock, AlertCircle } from 'lucide-react';
+
 const PAGE_TITLES = {
   '/': 'Executive Dashboard',
   '/vendors': 'Vendor Management',
@@ -18,6 +21,12 @@ const PAGE_TITLES = {
 export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+  const { user } = useAuth();
+
+  const isVendor = user?.tokenRole === 'vendor';
+  const vendorStatus = user?.vendor_status || 'approved';
+  const isPending = isVendor && vendorStatus === 'pending';
+  const isSuspended = isVendor && vendorStatus === 'suspended';
 
   const currentTitle = PAGE_TITLES[location.pathname] || 'ShopSense Analytics';
 
@@ -52,6 +61,34 @@ export default function Layout() {
         />
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+          {/* Vendor Pending Status Banner */}
+          {isPending && (
+            <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3 shadow-xs">
+              <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <div className="text-xs">
+                <p className="font-bold">Vendor Account Status: Pending Approval</p>
+                <p className="mt-0.5 text-amber-800 leading-relaxed">
+                  Your merchant registration has been recorded and is currently awaiting administrator review. 
+                  You can inspect your dashboard, but catalog modifications and inventory restocks are restricted until approved.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Vendor Suspended Status Banner */}
+          {isSuspended && (
+            <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 flex items-start gap-3 shadow-xs">
+              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+              <div className="text-xs">
+                <p className="font-bold">Vendor Account Status: Suspended</p>
+                <p className="mt-0.5 text-rose-800 leading-relaxed">
+                  Your merchant partner account has been suspended by the platform administrator. 
+                  Editing catalog items and recording sales are disabled.
+                </p>
+              </div>
+            </div>
+          )}
+
           <Outlet />
         </main>
 

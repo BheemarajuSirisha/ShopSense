@@ -1,5 +1,63 @@
 # 🏬 ShopSense – Multi-Vendor E-Commerce Analytics Platform
-> **Milestone 1: Marketplace Foundation & Vendor Analytics**
+> **Milestone 3: Advanced Analytics, APIs, MLflow & Reporting**
+
+---
+
+## 🚀 Milestone 3 Quickstart Guide
+
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Start the High-Performance FastAPI Analytics Service
+Loads data once into memory cache at startup (lifespan) and serves sub-millisecond REST analytics:
+```bash
+uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+```
+Interactive Swagger API documentation: `http://localhost:8000/docs`
+
+### 3. Launch the Streamlit Interactive BI Dashboard
+Features 6 views (Revenue, Vendor Performance, Benchmarking, Customers, Forecast, and Data Consistency Check with CSV & Excel export):
+```bash
+streamlit run dashboard/app.py
+```
+
+### 4. Train & Register Forecasting Model in MLflow
+Tracks metrics, signatures, input examples, registers `InventoryForecast`, and tags `production`/`staging` aliases:
+```bash
+python track_inventory.py
+```
+
+### 5. Run Automated Workflow Scheduler (APScheduler)
+Executes data refresh, metric recomputation, model retraining, and report generation with zero operational failures:
+```bash
+# Execute all jobs immediately and verify audit summary:
+python workflows/scheduler.py --run-now
+
+# Or start the standing scheduler daemon:
+python workflows/scheduler.py --daemon
+```
+
+### 6. Run Performance Load Testing & SLA Verification
+Verifies that REST endpoints respond within **300ms at p95** under simulated marketplace traffic:
+```bash
+# Automated concurrent load test runner:
+python benchmark_load.py
+
+# Or via Locust CLI:
+locust -f locustfile.py --headless -u 20 -r 5 --run-time 30s --host http://localhost:8000
+```
+
+### 7. Run Pytest Test Suite
+Runs all 19 test cases covering API endpoints, Pydantic validation, recommendations, and scheduler jobs:
+```bash
+pytest tests/test_milestone3_api.py -v
+```
+
+---
+
+> **Milestone 1 & 2: Marketplace Foundation, Inventory Intelligence & Customer Analytics**
 
 ShopSense is an enterprise-grade multi-vendor e-commerce foundation and real-time financial analytics platform. Built with a modern decoupled architecture, it couples a high-performance **Python FastAPI** and **SQLAlchemy 2.0** backend persisted in **PostgreSQL** with a bespoke **React (Vite)** dashboard styled in the **"Plum Magenta Blush"** design system.
 

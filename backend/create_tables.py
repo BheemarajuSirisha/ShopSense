@@ -131,6 +131,15 @@ def migrate_existing_columns():
         "ALTER TABLE transactions ADD COLUMN IF NOT EXISTS status VARCHAR(50) DEFAULT 'completed';",
         "ALTER TABLE transactions ADD COLUMN IF NOT EXISTS is_synthetic BOOLEAN DEFAULT FALSE;",
 
+        # Customers table extensions
+        "ALTER TABLE customers ADD COLUMN IF NOT EXISTS full_name VARCHAR(150);",
+        "ALTER TABLE customers ADD COLUMN IF NOT EXISTS address VARCHAR(255);",
+        "UPDATE customers SET full_name = name WHERE full_name IS NULL OR full_name = '';",
+
+        # Vendors status extension
+        "ALTER TABLE vendors ADD COLUMN IF NOT EXISTS status VARCHAR(50) DEFAULT 'approved';",
+        "UPDATE vendors SET status = 'approved' WHERE status IS NULL OR status = '';",
+
         # Backfill cost_price where 0 or null (assume 60% of price for healthy 40% margin)
         "UPDATE products SET cost_price = ROUND(CAST(price * 0.60 AS NUMERIC), 2) WHERE cost_price IS NULL OR cost_price = 0;",
         "UPDATE products SET availability = CASE WHEN stock <= 0 THEN 'out_of_stock' WHEN stock <= 15 THEN 'low_stock' ELSE 'in_stock' END WHERE availability IS NULL OR availability = '';",
@@ -155,7 +164,7 @@ def create_missing_tables(existing_tables):
 
     required_tables = {
         "vendors", "products", "inventory", "transactions",
-        "warehouses", "inventory_movements", "customers", "customer_interactions"
+        "warehouses", "inventory_movements", "customers", "customer_interactions", "users"
     }
     missing_tables = required_tables - set(existing_tables)
 

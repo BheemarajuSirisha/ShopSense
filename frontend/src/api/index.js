@@ -1,8 +1,19 @@
 import apiClient from './axios';
 
+// Ensure baseURL defaults to '/api' for Vite reverse proxy routing
+apiClient.defaults.baseURL = '/api';
+
 export const authApi = {
   login: async (data) => {
     const res = await apiClient.post('/auth/login', data);
+    return res.data;
+  },
+  registerVendor: async (data) => {
+    const res = await apiClient.post('/auth/register/vendor', data);
+    return res.data;
+  },
+  registerCustomer: async (data) => {
+    const res = await apiClient.post('/auth/register/customer', data);
     return res.data;
   },
   getDemoTokens: async () => {

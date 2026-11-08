@@ -21,10 +21,20 @@ apiClient.interceptors.request.use((config) => {
   return config;
 }, (error) => Promise.reject(error));
 
-// Response interceptor for unified error toasts
+// Response interceptor for unified error toasts and 401 redirect
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (error.response && error.response.status === 401) {
+      sessionStorage.removeItem('shopsense_jwt_token');
+      sessionStorage.removeItem('shopsense_auth_user');
+      localStorage.removeItem('shopsense_jwt_token');
+      localStorage.removeItem('shopsense_auth_user');
+      if (!window.location.pathname.includes('/login')) {
+        window.location.href = '/login';
+      }
+    }
+
     let message = 'An unexpected error occurred. Please try again.';
 
     if (error.response) {

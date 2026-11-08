@@ -1,152 +1,112 @@
 from typing import Optional
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from sqlalchemy import select
 from app.database import get_db
-from app.models.vendor import Vendor
-from app.models.customer import Customer
-from app.utils.auth import create_access_token, get_current_user
+from app.utils.auth import get_current_user
+from app.services.auth_service import (
+    authenticate_user,
+    register_vendor,
+    register_customer,
+    seed_default_users
+)
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 
 class LoginRequest(BaseModel):
-    email: str
-    password: Optional[str] = "password123"
-    role: Optional[str] = None  # admin, vendor, customer
-    vendor_id: Optional[int] = None
-    customer_id: Optional[int] = None
+    email: str = Field(..., description="User account email")
+    password: str = Field(..., description="User password")
 
 
-class TokenResponse(BaseModel):
-    access_token: str
-    token_type: str = "bearer"
-    user: dict
+class VendorRegisterRequest(BaseModel):
+    business_name: str = Field(..., min_length=2, max_length=150)
+    owner_name: str = Field(..., min_length=2, max_length=100)
+    email: str = Field(..., description="Unique vendor email")
+    phone: str = Field(..., min_length=7, max_length=30)
+    category: str = Field(..., min_length=2, max_length=50)
+    password: str = Field(..., min_length=8, description="Minimum 8 characters with letter and number")
 
 
-@router.post("/login", response_model=TokenResponse)
-@router.post("/token", response_model=TokenResponse)
-def login_for_access_token(req: LoginRequest, db: Session = Depends(get_db)):
+class CustomerRegisterRequest(BaseModel):
+    full_name: str = Field(..., min_length=2, max_length=150)
+    email: str = Field(..., description="Unique customer email")
+    phone: Optional[str] = Field(None, max_length=30)
+    address: Optional[str] = Field(None, max_length=255)
+    city: Optional[str] = Field(None, max_length=100)
+    password: str = Field(..., min_length=8, description="Minimum 8 characters with letter and number")
+
+
+@router.post("/login")
+@router.post("/token")
+def login(req: LoginRequest, db: Session = Depends(get_db)):
     """
-    Authenticates user and returns a signed JWT access token.
-    Determines role and vendor_id/customer_id securely.
+    Authenticates user with email and password against the users database table.
+    Enforces active account validation and returns a signed JWT access token.
     """
-    email_clean = req.email.strip().lower()
-    role = (req.role or "").lower()
-    vendor_id = req.vendor_id
-    customer_id = req.customer_id
-    name = "User"
+    return authenticate_user(db, email=req.email, password=req.password)
 
-    # Identify role from email or explicit role
-    if "admin" in email_clean or role == "admin":
-        role = "admin"
-        name = "Siri Admin"
-        vendor_id = None
-        customer_id = None
-    elif "merchant" in email_clean or "vendor" in email_clean or role == "vendor":
-        role = "vendor"
-        # Find corresponding vendor in DB
-        vendor = db.execute(select(Vendor).where(Vendor.email == email_clean)).scalar_one_or_none()
-        if not vendor:
-            vendor = db.execute(select(Vendor).order_by(Vendor.vendor_id.asc())).scalars().first()
-        if vendor:
-            vendor_id = vendor.vendor_id
-            name = vendor.business_name
-        else:
-            vendor_id = 1
-            name = "Aura Merchant"
-    elif "customer" in email_clean or role == "customer":
-        role = "customer"
-        customer = db.execute(select(Customer).where(Customer.email == email_clean)).scalar_one_or_none()
-        if not customer:
-            customer = db.execute(select(Customer).order_by(Customer.customer_id.asc())).scalars().first()
-        if customer:
-            customer_id = customer.customer_id
-            name = customer.name
-        else:
-            customer_id = 1
-            name = "Dev Customer"
-    else:
-        # Default fallback to customer
-        role = "customer"
-        customer = db.execute(select(Customer).order_by(Customer.customer_id.asc())).scalars().first()
-        customer_id = customer.customer_id if customer else 1
-        name = customer.name if customer else "Dev Customer"
 
-    token_payload = {
-        "sub": email_clean,
-        "name": name,
-        "email": email_clean,
-        "role": role,
-        "vendor_id": vendor_id,
-        "customer_id": customer_id,
-    }
+@router.get("/me")
+def get_me(current_user: dict = Depends(get_current_user)):
+    """
+    Returns current authenticated user profile decoded from the JWT.
+    """
+    return current_user
 
-    token = create_access_token(token_payload)
 
-    return {
-        "access_token": token,
-        "token_type": "bearer",
-        "user": token_payload,
-    }
+@router.post("/register/vendor", status_code=status.HTTP_201_CREATED)
+def register_vendor_endpoint(req: VendorRegisterRequest, db: Session = Depends(get_db)):
+    """
+    Registers a new vendor account with status 'pending' awaiting admin approval.
+    Enforces password complexity (min 8 chars, letter + number).
+    Duplicate email returns 409 Conflict.
+    """
+    return register_vendor(
+        db,
+        business_name=req.business_name,
+        owner_name=req.owner_name,
+        email=req.email,
+        phone=req.phone,
+        category=req.category,
+        password=req.password
+    )
+
+
+@router.post("/register/customer", status_code=status.HTTP_201_CREATED)
+def register_customer_endpoint(req: CustomerRegisterRequest, db: Session = Depends(get_db)):
+    """
+    Registers a new customer account and creates linked user credentials.
+    Enforces password complexity (min 8 chars, letter + number).
+    Duplicate email returns 409 Conflict.
+    Returns access token for immediate seamless login.
+    """
+    return register_customer(
+        db,
+        full_name=req.full_name,
+        email=req.email,
+        phone=req.phone,
+        address=req.address,
+        city=req.city,
+        password=req.password
+    )
 
 
 @router.get("/demo-tokens")
 def get_demo_tokens(db: Session = Depends(get_db)):
     """
-    Convenience endpoint returning signed JWTs for Admin, Vendor, and Customer personas.
+    Ensures default accounts are seeded and returns demonstration JWT tokens.
     """
-    first_vendor = db.execute(select(Vendor).order_by(Vendor.vendor_id.asc())).scalars().first()
-    v_id = first_vendor.vendor_id if first_vendor else 1
-    v_name = first_vendor.business_name if first_vendor else "Aura Merchant"
+    seed_default_users(db)
+    from app.services.auth_service import authenticate_user
+    from app.utils.auth import SEED_ADMIN_PASSWORD, SEED_DEMO_PASSWORD
 
-    first_cust = db.execute(select(Customer).order_by(Customer.customer_id.asc())).scalars().first()
-    c_id = first_cust.customer_id if first_cust else 1
-    c_name = first_cust.name if first_cust else "Dev Customer"
-
-    admin_payload = {
-        "sub": "admin@shopsense.com",
-        "name": "Siri Admin",
-        "email": "admin@shopsense.com",
-        "role": "admin",
-        "vendor_id": None,
-        "customer_id": None,
-    }
-    vendor_payload = {
-        "sub": first_vendor.email if first_vendor else "merchant@shopsense.com",
-        "name": v_name,
-        "email": first_vendor.email if first_vendor else "merchant@shopsense.com",
-        "role": "vendor",
-        "vendor_id": v_id,
-        "customer_id": None,
-    }
-    customer_payload = {
-        "sub": first_cust.email if first_cust else "customer1@devcustomer.shopsense.internal",
-        "name": c_name,
-        "email": first_cust.email if first_cust else "customer1@devcustomer.shopsense.internal",
-        "role": "customer",
-        "vendor_id": None,
-        "customer_id": c_id,
-    }
+    admin_res = authenticate_user(db, "admin@shopsense.com", SEED_ADMIN_PASSWORD)
+    vendor_res = authenticate_user(db, "vendor@shopsense.com", SEED_DEMO_PASSWORD)
+    customer_res = authenticate_user(db, "customer@shopsense.com", SEED_DEMO_PASSWORD)
 
     return {
-        "admin": {
-            "token": create_access_token(admin_payload),
-            "user": admin_payload,
-        },
-        "vendor": {
-            "token": create_access_token(vendor_payload),
-            "user": vendor_payload,
-        },
-        "customer": {
-            "token": create_access_token(customer_payload),
-            "user": customer_payload,
-        },
+        "admin": admin_res,
+        "vendor": vendor_res,
+        "customer": customer_res
     }
-
-
-@router.get("/me")
-def get_current_user_profile(user: dict = Depends(get_current_user)):
-    """Returns profile of currently authenticated user from decoded JWT."""
-    return user

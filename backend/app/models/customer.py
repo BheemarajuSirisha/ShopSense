@@ -8,9 +8,11 @@ class Customer(Base):
     __tablename__ = "customers"
 
     customer_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    name = Column(String(120), nullable=False, index=True)
+    name = Column(String(120), nullable=True, index=True)
+    full_name = Column(String(150), nullable=True, index=True)
     email = Column(String(150), unique=True, nullable=False, index=True)
     phone = Column(String(50), nullable=True)
+    address = Column(String(255), nullable=True)
     city = Column(String(100), nullable=True)
     state = Column(String(100), nullable=True)
     customer_segment = Column(String(50), nullable=True, default="Regular")  # High-Value, Regular, Occasional, At-Risk
@@ -24,3 +26,4 @@ class Customer(Base):
     # Relationships
     transactions = relationship("Transaction", back_populates="customer")
     interactions = relationship("CustomerInteraction", back_populates="customer", cascade="all, delete-orphan")
+    user = relationship("User", back_populates="customer", uselist=False)
