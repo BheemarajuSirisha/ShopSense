@@ -30,10 +30,10 @@ python track_inventory.py
 ```
 
 ### 5. Run Automated Workflow Scheduler (APScheduler)
-Executes data refresh, metric recomputation, model retraining, and report generation with zero operational failures:
+Executes data refresh, metric recomputation, daily model retraining (cron at 2:00 AM), and report generation with zero operational failures:
 ```bash
-# Execute all jobs immediately and verify audit summary:
-python workflows/scheduler.py --run-now
+# Execute all scheduled jobs immediately and verify audit summary:
+python workflows/scheduler.py --run-once
 
 # Or start the standing scheduler daemon:
 python workflows/scheduler.py --daemon
@@ -42,18 +42,34 @@ python workflows/scheduler.py --daemon
 ### 6. Run Performance Load Testing & SLA Verification
 Verifies that REST endpoints respond within **300ms at p95** under simulated marketplace traffic:
 ```bash
-# Automated concurrent load test runner:
+# Run headless Locust load test with 50 concurrent users over 60 seconds:
+locust -f locustfile.py --headless -u 50 -r 10 -t 60s --host http://127.0.0.1:8000 --csv reports/locust
+
+# Or run concurrent benchmark runner:
 python benchmark_load.py
-
-# Or via Locust CLI:
-locust -f locustfile.py --headless -u 20 -r 5 --run-time 30s --host http://localhost:8000
 ```
 
-### 7. Run Pytest Test Suite
-Runs all 19 test cases covering API endpoints, Pydantic validation, recommendations, and scheduler jobs:
+### 7. Run Workflow & System Evaluation Validation Suites
+Executes empirical verification for all system SLAs, reliability benchmarks, and ML quality metrics:
 ```bash
-pytest tests/test_milestone3_api.py -v
+# 1. Run 100-cycle workflow reliability validation (Target: 100%):
+python validation/workflow_validation.py
+
+# 2. Run system SLA & ML evaluation metrics (Target: all metrics PASS):
+python validation/evaluate_metrics.py
 ```
+
+### 8. Run Pytest Test Suite
+Runs all test cases covering API endpoints, Pydantic validation, recommendations, scheduler jobs, and validation components:
+```bash
+pytest -v
+```
+
+---
+
+## 📚 System Architecture & Validation Documentation
+- **Architecture & System Flows**: See [docs/architecture.md](docs/architecture.md) for full Mermaid system diagrams, purchase flow lifecycles, and component-to-file mappings.
+- **Validation Report**: See [docs/validation_report.md](docs/validation_report.md) for metric thresholds, achieved values, and empirical evidence.
 
 ---
 

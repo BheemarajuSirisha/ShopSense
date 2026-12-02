@@ -131,11 +131,11 @@ export default function Sidebar({ isOpen, onClose }) {
               );
             })}
 
-            {/* Milestone 3 Deliverables */}
+            {/* Analytics Prototypes */}
             <div className="pt-3 mt-3 border-t border-white/10 px-3 pb-1">
               <span className="text-[10px] uppercase font-bold tracking-wider text-[#52DEE5]/90 flex items-center justify-between">
-                <span>Milestone 3 Prototypes</span>
-                <span className="text-[9px] px-1 rounded bg-[#52DEE5]/20 text-[#52DEE5]">NEW</span>
+                <span>Analytics Prototypes</span>
+                <span className="text-[9px] px-1 rounded bg-[#52DEE5]/20 text-[#52DEE5]">BI</span>
               </span>
             </div>
 
@@ -146,7 +146,7 @@ export default function Sidebar({ isOpen, onClose }) {
               className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-cyan-200 bg-gradient-to-r from-cyan-500/20 via-teal-500/15 to-transparent hover:from-cyan-500/30 hover:to-teal-500/25 border border-cyan-400/40 shadow-xs transition-all group"
             >
               <Sparkles className="w-4 h-4 text-cyan-300 group-hover:scale-110 transition-transform shrink-0" />
-              <span className="tracking-wide text-white">M3 Streamlit BI Prototype</span>
+              <span className="tracking-wide text-white">Streamlit BI Prototype</span>
               <span className="ml-auto text-[9px] uppercase px-1.5 py-0.5 rounded bg-cyan-400 text-[#0F2C33] font-black">
                 8501 ↗
               </span>
@@ -159,7 +159,7 @@ export default function Sidebar({ isOpen, onClose }) {
               className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-white/70 hover:text-white hover:bg-white/10 transition-all group"
             >
               <ExternalLink className="w-3.5 h-3.5 text-[#52DEE5] shrink-0" />
-              <span className="tracking-wide">M3 Swagger APIs</span>
+              <span className="tracking-wide">Swagger API Docs</span>
               <span className="ml-auto text-[9px] text-white/50">8000 ↗</span>
             </a>
           </nav>

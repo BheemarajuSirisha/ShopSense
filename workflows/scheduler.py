@@ -14,6 +14,7 @@ from typing import Dict, Any, Optional
 
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.schedulers.blocking import BlockingScheduler
+from apscheduler.events import EVENT_JOB_EXECUTED, EVENT_JOB_ERROR
 
 from api.cache import data_cache
 from api.forecast_routes import load_forecast_model
@@ -161,7 +162,7 @@ def report_generation_job():
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "platform": "ShopSense Marketplace Analytics Platform",
-        "milestone": "Milestone 3: Advanced Analytics, APIs & Reporting",
+        "service": "Advanced Analytics, APIs & Reporting",
         "financial_summary": data_cache.revenue_summary,
         "top_vendors": data_cache.vendor_performance[:5],
         "customer_segments": data_cache.customer_analytics.get("segments", []),
@@ -216,6 +217,26 @@ def report_generation_job():
 # -------------------------------------------------------------
 # Scheduler Factory
 # -------------------------------------------------------------
+def job_status_listener(event):
+    """
+    APScheduler event listener for executed and failed jobs.
+    Logs job name, status, timestamp, duration, error to job-status log.
+    """
+    job_id = getattr(event, "job_id", "unknown_job")
+    ts = datetime.now(timezone.utc).isoformat()
+    if getattr(event, "exception", None):
+        status = "FAILED"
+        err_msg = str(event.exception)
+    else:
+        status = "SUCCESS"
+        err_msg = "None"
+
+    duration_ms = 0.0
+    log_line = f"{ts} | LISTENER | JOB: {job_id:<32} | STATUS: {status:<8} | {duration_ms:>8.2f}ms | ERROR: {err_msg}\n"
+    with open(JOB_STATUS_LOG, "a", encoding="utf-8") as f:
+        f.write(log_line)
+
+
 def create_scheduler(blocking: bool = False):
     scheduler = BlockingScheduler() if blocking else BackgroundScheduler()
 
@@ -239,13 +260,14 @@ def create_scheduler(blocking: bool = False):
         replace_existing=True
     )
 
-    # Job 3: Model Retraining + Registration every 6 hours
+    # Job 3: Daily Model Retraining (cron, hour=2)
     scheduler.add_job(
         lambda: robust_job_wrapper(model_retraining_registration_job, "model_retraining_registration_job"),
-        "interval",
-        hours=6,
+        "cron",
+        hour=2,
+        minute=0,
         id="model_retraining_registration_job",
-        name="Demand Forecast Model Retraining & Registration",
+        name="Daily Demand Forecast Model Retraining & Registration",
         replace_existing=True
     )
 
@@ -258,6 +280,9 @@ def create_scheduler(blocking: bool = False):
         name="Executive Analytical Report Generation",
         replace_existing=True
     )
+
+    # Register listener
+    scheduler.add_listener(job_status_listener, EVENT_JOB_EXECUTED | EVENT_JOB_ERROR)
 
     return scheduler
 
@@ -308,25 +333,31 @@ def print_job_history_summary():
 
 if __name__ == "__main__":
     import argparse
+    import signal
+
     parser = argparse.ArgumentParser(description="ShopSense Analytical Workflow Scheduler")
-    parser.add_argument("--run-now", action="store_true", help="Execute all jobs immediately")
+    parser.add_argument("--run-once", action="store_true", help="Execute all jobs immediately once and exit")
+    parser.add_argument("--run-now", action="store_true", help="Execute all jobs immediately once and exit")
     parser.add_argument("--summary", action="store_true", help="Print job execution history summary")
     parser.add_argument("--daemon", action="store_true", help="Start blocking background scheduler daemon")
     args = parser.parse_args()
 
-    if args.run_now:
+    if args.run_once or args.run_now:
         run_all_jobs_now()
         print_job_history_summary()
     elif args.summary:
         print_job_history_summary()
-    elif args.daemon:
+    else:
         sched = create_scheduler(blocking=True)
+        def handle_shutdown(signum, frame):
+            logger.info("Graceful shutdown signal received. Shutting down scheduler...")
+            sched.shutdown(wait=False)
+            sys.exit(0)
+
+        signal.signal(signal.SIGINT, handle_shutdown)
         try:
-            logger.info("Starting blocking scheduler daemon. Press Ctrl+C to stop.")
+            logger.info("Starting scheduler daemon. Press Ctrl+C to stop.")
             sched.start()
         except (KeyboardInterrupt, SystemExit):
             logger.info("Stopping scheduler daemon.")
-    else:
-        # Default: execute all jobs and print summary
-        run_all_jobs_now()
-        print_job_history_summary()
+            sched.shutdown(wait=False)

@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/analytics/vendor-performance,"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",3,2026-11-12T17:17:41Z,2026-11-12T17:17:41Z
+GET,/analytics/benchmark,"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",3,2026-11-12T17:17:41Z,2026-11-12T17:17:41Z
+GET,/recommend/{customer_id},"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",1,2026-11-12T17:17:41Z,2026-11-12T17:17:41Z
+GET,/analytics/revenue,"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",3,2026-11-12T17:17:41Z,2026-11-12T17:17:41Z

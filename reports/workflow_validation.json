@@ -1,0 +1,207 @@
+{
+  "validation_timestamp": "2026-11-12T17:39:18.820433+00:00",
+  "total_runs": 100,
+  "successful_runs": 100,
+  "failed_runs": 0,
+  "reliability_percentage": 100.0,
+  "average_duration_ms": 209.22,
+  "target_met": true,
+  "acceptance_criteria": "Reliability = 100% across 100 consecutive workflow runs with 0 failures.",
+  "runs_sample": [
+    {
+      "run_id": 1,
+      "status": "SUCCESS",
+      "duration_ms": 251.75,
+      "timestamp": "2026-11-12T17:38:58.136486+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 2,
+      "status": "SUCCESS",
+      "duration_ms": 172.4,
+      "timestamp": "2026-11-12T17:38:58.309106+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 3,
+      "status": "SUCCESS",
+      "duration_ms": 157.53,
+      "timestamp": "2026-11-12T17:38:58.466756+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 4,
+      "status": "SUCCESS",
+      "duration_ms": 188.56,
+      "timestamp": "2026-11-12T17:38:58.655417+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 5,
+      "status": "SUCCESS",
+      "duration_ms": 217.9,
+      "timestamp": "2026-11-12T17:38:58.873413+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 6,
+      "status": "SUCCESS",
+      "duration_ms": 213.7,
+      "timestamp": "2026-11-12T17:38:59.087273+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 7,
+      "status": "SUCCESS",
+      "duration_ms": 340.53,
+      "timestamp": "2026-11-12T17:38:59.427978+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 8,
+      "status": "SUCCESS",
+      "duration_ms": 262.39,
+      "timestamp": "2026-11-12T17:38:59.690531+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 9,
+      "status": "SUCCESS",
+      "duration_ms": 194.47,
+      "timestamp": "2026-11-12T17:38:59.885178+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 10,
+      "status": "SUCCESS",
+      "duration_ms": 309.22,
+      "timestamp": "2026-11-12T17:39:00.194515+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 96,
+      "status": "SUCCESS",
+      "duration_ms": 168.15,
+      "timestamp": "2026-11-12T17:39:18.073812+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 97,
+      "status": "SUCCESS",
+      "duration_ms": 205.08,
+      "timestamp": "2026-11-12T17:39:18.279010+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 98,
+      "status": "SUCCESS",
+      "duration_ms": 170.65,
+      "timestamp": "2026-11-12T17:39:18.449772+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 99,
+      "status": "SUCCESS",
+      "duration_ms": 203.07,
+      "timestamp": "2026-11-12T17:39:18.652948+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    },
+    {
+      "run_id": 100,
+      "status": "SUCCESS",
+      "duration_ms": 167.2,
+      "timestamp": "2026-11-12T17:39:18.820266+00:00",
+      "steps": {
+        "data_refresh": true,
+        "metric_recompute": true,
+        "model_retrain": true,
+        "report_generation": true
+      },
+      "error": null
+    }
+  ]
+}

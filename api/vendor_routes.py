@@ -85,3 +85,60 @@ def get_vendor(vendor_id: int):
     """
     return VendorItem(**get_vendor_record(vendor_id))
 
+
+@router.post("", response_model=VendorItem, status_code=status.HTTP_201_CREATED)
+def create_vendor(payload: dict):
+    """
+    Registers a new vendor partner.
+    """
+    new_id = max(list(VENDOR_DIRECTORY.keys())) + 1 if VENDOR_DIRECTORY else 50
+    b_name = payload.get("business_name", f"Vendor #{new_id}")
+    o_name = payload.get("owner_name", "Partner")
+    email = payload.get("email", f"vendor{new_id}@shopsense.com")
+    phone = payload.get("phone", "+1 555 0199")
+    cat = payload.get("category", "General")
+    VENDOR_DIRECTORY[new_id] = (b_name, o_name, email, phone, cat)
+    return VendorItem(
+        vendor_id=new_id,
+        business_name=b_name,
+        owner_name=o_name,
+        email=email,
+        phone=phone,
+        category=cat,
+        status="active"
+    )
+
+
+@router.put("/{vendor_id}", response_model=VendorItem)
+def update_vendor(vendor_id: int, payload: dict):
+    """
+    Updates existing vendor details.
+    """
+    rec = get_vendor_record(vendor_id)
+    b_name = payload.get("business_name", rec["business_name"])
+    o_name = payload.get("owner_name", rec["owner_name"])
+    email = payload.get("email", rec["email"])
+    phone = payload.get("phone", rec["phone"])
+    cat = payload.get("category", rec["category"])
+    VENDOR_DIRECTORY[vendor_id] = (b_name, o_name, email, phone, cat)
+    return VendorItem(
+        vendor_id=vendor_id,
+        business_name=b_name,
+        owner_name=o_name,
+        email=email,
+        phone=phone,
+        category=cat,
+        status=rec.get("status", "active")
+    )
+
+
+@router.patch("/{vendor_id}/status", response_model=VendorItem)
+def update_vendor_status(vendor_id: int, payload: dict):
+    """
+    Updates vendor approval or active status.
+    """
+    rec = get_vendor_record(vendor_id)
+    rec["status"] = payload.get("status", "active")
+    return VendorItem(**rec)
+
+

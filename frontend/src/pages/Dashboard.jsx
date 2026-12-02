@@ -170,23 +170,23 @@ export default function Dashboard() {
         {/* Live Status indicator */}
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#BCEEF1] shadow-xs text-xs font-semibold text-[#2BB8BF] shrink-0 self-start sm:self-auto">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>{role === 'vendor' ? 'Milestone 3 Analytical Scoped' : 'Milestone 3 Fast In-Memory API Connected'}</span>
+          <span>{role === 'vendor' ? 'Merchant Scoped' : 'Fast In-Memory API Connected'}</span>
         </div>
       </div>
 
-      {/* Milestone 3 Executive Showcase & BI Link Banner */}
+      {/* Analytics Showcase & BI Link Banner */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F2C33] via-[#143E48] to-[#1E4D58] p-6 text-white shadow-xl border border-cyan-400/20">
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-400/20 text-cyan-200 text-xs font-semibold border border-cyan-300/30">
               <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-              <span>Milestone 3 Advanced Analytics & Microservices</span>
+              <span>Advanced Analytics & Microservices</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
               ShopSense BI Prototype & In-Memory Analytical Engine
             </h2>
             <p className="text-sm text-cyan-100/80 leading-relaxed">
-              Milestone 3 introduces high-performance microservices (&lt;215ms p95 latency), an interactive Streamlit + Plotly BI prototype with marketplace benchmarking, MLflow model tracking, and scheduled data pipelines.
+              ShopSense introduces high-performance microservices (&lt;215ms p95 latency), an interactive Streamlit + Plotly BI prototype with marketplace benchmarking, MLflow model tracking, and scheduled data pipelines.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 text-cyan-200 border border-white/10">
@@ -220,7 +220,7 @@ export default function Dashboard() {
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs border border-white/20 transition-all text-center"
             >
               <Activity className="w-3.5 h-3.5 text-cyan-300" />
-              <span>Explore M3 Swagger APIs (Port 8000)</span>
+              <span>Explore Swagger API Docs (Port 8000)</span>
               <ExternalLink className="w-3.5 h-3.5 text-cyan-300" />
             </a>
           </div>

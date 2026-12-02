@@ -29,14 +29,14 @@ async def lifespan(app: FastAPI):
     data_cache.load_data()
     print("🤖 [Startup] Pre-loading forecasting model...")
     load_forecast_model()
-    print("✨ [Startup] ShopSense Milestone 3 Analytical API is ready to serve requests.")
+    print("✨ [Startup] ShopSense Analytical API is ready to serve requests.")
     yield
     print("🛑 [Shutdown] Cleaning up API resources.")
 
 
 app = FastAPI(
     title="ShopSense – Marketplace Analytics Platform API",
-    description="Milestone 3: Advanced Analytics, Marketplace Benchmarking, Demand Forecasting & Recommendations.",
+    description="Advanced Analytics, Marketplace Benchmarking, Demand Forecasting & Recommendations.",
     version="3.0.0",
     lifespan=lifespan,
     docs_url="/docs",
@@ -102,7 +102,7 @@ def root():
     """
     return {
         "platform": "ShopSense – Marketplace Analytics Platform",
-        "milestone": "Milestone 3: Advanced Analytics, APIs, MLflow & Reporting",
+        "service": "Advanced Analytics, APIs, MLflow & Reporting",
         "status": "online",
         "version": "3.0.0",
         "documentation": "/docs",

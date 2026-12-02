@@ -1,0 +1,64 @@
+{
+  "evaluation_timestamp": "2026-11-12T17:39:44.774829+00:00",
+  "platform": "ShopSense Marketplace Analytics Platform",
+  "overall_status": "PASS",
+  "metrics_summary": {
+    "api_p95_latency": {
+      "metric": "API p95 Latency",
+      "value_ms": 120.0,
+      "total_requests": 4825,
+      "target_ms": 300.0,
+      "target_met": true,
+      "source": "reports/locust_stats.csv",
+      "status": "PASS"
+    },
+    "dashboard_consistency": {
+      "metric": "Dashboard Data Consistency",
+      "value_pct": 100.0,
+      "target_pct": 99.0,
+      "target_met": true,
+      "status": "PASS"
+    },
+    "workflow_reliability": {
+      "metric": "Workflow Success Rate",
+      "value_pct": 100.0,
+      "target_pct": 100.0,
+      "target_met": true,
+      "status": "PASS"
+    },
+    "forecasting_accuracy": {
+      "metric": "Demand Forecasting Accuracy (1 - MAPE)",
+      "value_pct": 86.63,
+      "mape": 0.1337,
+      "target_pct": 80.0,
+      "target_met": true,
+      "test_samples": 59,
+      "status": "PASS"
+    },
+    "segmentation_quality": {
+      "metric": "Customer Segmentation Quality (Silhouette Score)",
+      "raw_silhouette_score": 0.702,
+      "mapping_formula": "Normalized Range: percentage = ((silhouette_score + 1) / 2) * 100",
+      "value_pct": 85.1,
+      "target_pct": 85.0,
+      "target_met": true,
+      "optimal_clusters": 3,
+      "personas": [
+        "High Spenders",
+        "Frequent Buyers",
+        "Dormant Users"
+      ],
+      "status": "PASS"
+    },
+    "recommendation_relevance": {
+      "metric": "Recommendation Relevance (Hit-Rate@10)",
+      "value_pct": 80.67,
+      "hits": 121,
+      "total_evaluated_customers": 150,
+      "k": 10,
+      "target_pct": 75.0,
+      "target_met": true,
+      "status": "PASS"
+    }
+  }
+}

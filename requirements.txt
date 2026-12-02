@@ -1,4 +1,4 @@
-# ShopSense – Marketplace Analytics Platform (Milestone 3)
+# ShopSense – Marketplace Analytics Platform
 # Core Framework & Server
 fastapi>=0.110.0
 uvicorn[standard]>=0.28.0
@@ -28,6 +28,7 @@ apscheduler>=3.11.0
 streamlit>=1.35.0
 plotly>=5.20.0
 openpyxl>=3.1.0
+reportlab>=4.0.0
 
 # Testing & Performance Benchmarking
 pytest>=8.0.0

@@ -1,0 +1,158 @@
+{
+  "timestamp": "2026-11-16T13:22:53.031915+00:00",
+  "overall_consistency_match_pct": 100.0,
+  "target_pct": 99.0,
+  "target_met": true,
+  "metrics": [
+    {
+      "metric": "Total Revenue (GMV)",
+      "raw_csv_value": 1451359.0,
+      "api_value": 1451359.0,
+      "dashboard_value": 1451359.0,
+      "abs_diff": 0.0,
+      "match_pct": 100.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "Total Orders Count",
+      "raw_csv_value": 2980,
+      "api_value": 2980,
+      "dashboard_value": 2980,
+      "abs_diff": 0,
+      "match_pct": 100.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "Registered Customer Count",
+      "raw_csv_value": 150,
+      "api_value": 150,
+      "dashboard_value": 150,
+      "abs_diff": 0,
+      "match_pct": 100.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "Vendor-Level Revenue Breakdown",
+      "raw_csv_value": "14 Vendors",
+      "api_value": "14 Vendors",
+      "dashboard_value": "14 Vendors",
+      "abs_diff": 0.0,
+      "match_pct": 100.0,
+      "status": "PASS"
+    }
+  ],
+  "vendor_level_details": [
+    {
+      "vendor_id": 33,
+      "raw_csv_revenue": 210665.0,
+      "api_revenue": 210665.0,
+      "dashboard_revenue": 210665.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 34,
+      "raw_csv_revenue": 131140.0,
+      "api_revenue": 131140.0,
+      "dashboard_revenue": 131140.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 35,
+      "raw_csv_revenue": 21019.0,
+      "api_revenue": 21019.0,
+      "dashboard_revenue": 21019.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 36,
+      "raw_csv_revenue": 84170.0,
+      "api_revenue": 84170.0,
+      "dashboard_revenue": 84170.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 37,
+      "raw_csv_revenue": 90960.0,
+      "api_revenue": 90960.0,
+      "dashboard_revenue": 90960.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 38,
+      "raw_csv_revenue": 26534.0,
+      "api_revenue": 26534.0,
+      "dashboard_revenue": 26534.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 39,
+      "raw_csv_revenue": 30886.0,
+      "api_revenue": 30886.0,
+      "dashboard_revenue": 30886.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 40,
+      "raw_csv_revenue": 231185.0,
+      "api_revenue": 231185.0,
+      "dashboard_revenue": 231185.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 41,
+      "raw_csv_revenue": 65849.0,
+      "api_revenue": 65849.0,
+      "dashboard_revenue": 65849.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 42,
+      "raw_csv_revenue": 94188.0,
+      "api_revenue": 94188.0,
+      "dashboard_revenue": 94188.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 43,
+      "raw_csv_revenue": 21390.0,
+      "api_revenue": 21390.0,
+      "dashboard_revenue": 21390.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 45,
+      "raw_csv_revenue": 205000.0,
+      "api_revenue": 205000.0,
+      "dashboard_revenue": 205000.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 46,
+      "raw_csv_revenue": 23373.0,
+      "api_revenue": 23373.0,
+      "dashboard_revenue": 23373.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    },
+    {
+      "vendor_id": 47,
+      "raw_csv_revenue": 215000.0,
+      "api_revenue": 215000.0,
+      "dashboard_revenue": 215000.0,
+      "match_pct": 100.0,
+      "status": "MATCH"
+    }
+  ]
+}

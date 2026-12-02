@@ -326,7 +326,7 @@ class DataCache:
         SEGMENT_STRATEGIES = {
             "High-Value": "VIP Concierge, early access to luxury collections, priority fulfillment.",
             "Regular": "Cross-sell relevant categories, weekly loyalty discount drops.",
-            "Occasional": "Re-engagement flash sales, seasonal milestone coupons.",
+            "Occasional": "Re-engagement flash sales, seasonal loyalty coupons.",
             "At-Risk": "Win-back email sequence with customized discount codes."
         }
         RECENCY_DAYS = {
@@ -337,7 +337,7 @@ class DataCache:
         }
 
         segment_dist = []
-        segments_m3 = []
+        segments_list = []
         for seg_name in ["High-Value", "Regular", "Occasional", "At-Risk"]:
             subset = df_cust[df_cust["segment"] == seg_name]
             cnt = int(len(subset))
@@ -356,7 +356,7 @@ class DataCache:
                 "recommended_strategy": SEGMENT_STRATEGIES.get(seg_name, "Engage customer.")
             })
 
-            segments_m3.append({
+            segments_list.append({
                 "segment": seg_name,
                 "customer_count": cnt,
                 "total_spend": s_spend,
@@ -413,11 +413,11 @@ class DataCache:
                 })
 
         self.customer_analytics = {
-            # Milestone 3 compatibility:
+            # Standard segment breakdown:
             "total_customers": total_customers,
             "average_spend": avg_spend,
             "total_spend": total_spend,
-            "segments": segments_m3,
+            "segments": segments_list,
             # Frontend UI rich data:
             "total_customers_analyzed": total_customers,
             "total_spending": total_spend,

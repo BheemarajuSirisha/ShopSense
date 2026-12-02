@@ -6,7 +6,7 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 DEMO_ACCOUNTS = {
     "admin": {
-        "access_token": "demo-admin-jwt-token-m3",
+        "access_token": "demo-admin-jwt-token",
         "token_type": "bearer",
         "user": {
             "id": "user-admin-1",
@@ -18,7 +18,7 @@ DEMO_ACCOUNTS = {
         }
     },
     "vendor": {
-        "access_token": "demo-vendor-jwt-token-m3",
+        "access_token": "demo-vendor-jwt-token",
         "token_type": "bearer",
         "user": {
             "id": "user-merchant-1",
@@ -30,7 +30,7 @@ DEMO_ACCOUNTS = {
         }
     },
     "customer": {
-        "access_token": "demo-customer-jwt-token-m3",
+        "access_token": "demo-customer-jwt-token",
         "token_type": "bearer",
         "user": {
             "id": "user-customer-1",
@@ -60,7 +60,7 @@ def get_demo_tokens() -> Dict[str, Any]:
 @router.post("/login")
 def login(payload: LoginRequest = Body(...)) -> Dict[str, Any]:
     """
-    Simulated M3 login endpoint: accepts credentials and returns JWT token & user profile.
+    Simulated login endpoint: accepts credentials and returns JWT token & user profile.
     """
     email = payload.email.lower().strip()
     if "merchant" in email or "vendor" in email:
