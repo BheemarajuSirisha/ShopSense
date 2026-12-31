@@ -15,6 +15,14 @@ from api.vendor_routes import router as vendor_router
 from api.product_routes import router as product_router
 from api.inventory_routes import router as inventory_router
 from api.schemas import HealthResponse
+from backend.config import PROJECT_NAME, PROJECT_VERSION, PROJECT_DESCRIPTION
+from api.logger import get_system_logger
+from api.analytics_kpis import kpi_cache
+from api.sales_routes import router as sales_router
+from api.executive_routes import router as executive_router
+from api.admin_routes import router as admin_router
+
+logger = get_system_logger("shopsense.api")
 
 
 @asynccontextmanager
@@ -24,20 +32,25 @@ async def lifespan(app: FastAPI):
     1. Loads all CSV datasets once into memory at server startup.
     2. Precomputes analytical and recommendation indexes.
     3. Loads the demand forecasting model once from MLflow registry (with pkl fallback).
+    4. Loads 100K+ vectorized executive KPI cache once into memory.
     """
     print("🚀 [Startup] Initializing in-memory analytics data cache...")
     data_cache.load_data()
     print("🤖 [Startup] Pre-loading forecasting model...")
     load_forecast_model()
+    print("⚡ [Startup] Initializing vectorized 100K KPI cache...")
+    kpi_cache.load()
+    logger.info("ShopSense Analytical API startup complete (M3 cache + 100K KPI cache loaded).")
     print("✨ [Startup] ShopSense Analytical API is ready to serve requests.")
     yield
+    logger.info("ShopSense Analytical API shutting down.")
     print("🛑 [Shutdown] Cleaning up API resources.")
 
 
 app = FastAPI(
-    title="ShopSense – Marketplace Analytics Platform API",
-    description="Advanced Analytics, Marketplace Benchmarking, Demand Forecasting & Recommendations.",
-    version="3.0.0",
+    title=PROJECT_NAME,
+    description=PROJECT_DESCRIPTION,
+    version=PROJECT_VERSION,
     lifespan=lifespan,
     docs_url="/docs",
     redoc_url="/redoc",
@@ -78,6 +91,9 @@ app.include_router(auth_router)
 app.include_router(vendor_router)
 app.include_router(product_router)
 app.include_router(inventory_router)
+app.include_router(sales_router)
+app.include_router(executive_router)
+app.include_router(admin_router)
 
 # Also include /api prefixed aliases for compatibility
 app.include_router(revenue_router, prefix="/api")
@@ -90,6 +106,9 @@ app.include_router(auth_router, prefix="/api")
 app.include_router(vendor_router, prefix="/api")
 app.include_router(product_router, prefix="/api")
 app.include_router(inventory_router, prefix="/api")
+app.include_router(sales_router, prefix="/api")
+app.include_router(executive_router, prefix="/api")
+app.include_router(admin_router, prefix="/api")
 
 
 # -------------------------------------------------------------
@@ -112,6 +131,7 @@ def root():
 
 
 @app.get("/health", response_model=HealthResponse, tags=["Health"])
+@app.get("/api/health", response_model=HealthResponse, tags=["Health"])
 def health_check():
     """
     Health check endpoint returning system status, cache state, and dataset stats.
@@ -140,6 +160,8 @@ def refresh_cache_endpoint():
     """
     data_cache.refresh()
     load_forecast_model()
+    kpi_cache.load(force=True)
+    logger.info("Data cache, 100K KPI cache, and forecasting model refreshed via /refresh")
     return {
         "status": "success",
         "message": "Data cache and forecasting model refreshed successfully.",

@@ -49,6 +49,10 @@ export default function Dashboard() {
     return <CustomerShop />;
   }
 
+  return <MarketplaceDashboard role={role} user={user} />;
+}
+
+function MarketplaceDashboard({ role, user }) {
   const [loading, setLoading] = useState(true);
   const [salesPeriod, setSalesPeriod] = useState('30d'); // '7d', '30d', '6m'
   const [salesOverviewData, setSalesOverviewData] = useState([]);
@@ -175,7 +179,7 @@ export default function Dashboard() {
       </div>
 
       {/* Analytics Showcase & BI Link Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F2C33] via-[#143E48] to-[#1E4D58] p-6 text-white shadow-xl border border-cyan-400/20">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F2C33] via-[#14363E] to-[#183C45] p-6 text-white shadow-xl border border-cyan-400/20">
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-400/20 text-cyan-200 text-xs font-semibold border border-cyan-300/30">
@@ -206,11 +210,11 @@ export default function Dashboard() {
               href="http://localhost:8501"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-[#0F2C33] font-bold text-sm shadow-lg hover:shadow-cyan-500/25 hover:brightness-110 transition-all text-center"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white font-bold text-sm shadow-lg hover:shadow-cyan-400/20 hover:brightness-110 transition-all text-center"
             >
-              <Sparkles className="w-4 h-4 text-[#0F2C33]" />
+              <Sparkles className="w-4 h-4 text-white" />
               <span>Open Streamlit BI Prototype (Port 8501)</span>
-              <ExternalLink className="w-4 h-4 text-[#0F2C33]" />
+              <ExternalLink className="w-4 h-4 text-white" />
             </a>
 
             <a
@@ -709,7 +713,7 @@ export default function Dashboard() {
                   className="flex items-center justify-between p-3 rounded-xl bg-[#F0FCFD]/50 border border-[#BCEEF1] hover:border-[#52DEE5] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-6 h-6 rounded-full bg-[#52DEE5] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                    <span className="w-6 h-6 rounded-full bg-cyan-400 text-[#0F2C33] font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">
                       {idx + 1}
                     </span>
                     <div className="min-w-0">

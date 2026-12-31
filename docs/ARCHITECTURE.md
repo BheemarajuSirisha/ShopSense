@@ -88,4 +88,12 @@ flowchart LR
 | **`/recommend` Endpoint** | Purchase Flow | REST API Endpoint | `GET /api/recommend/{customer_id}` (`api/recommendation_routes.py`) | Returns personalized top-$K$ product recommendations with fallback to popular items for cold-start users. |
 | **Inventory Status Check** | Purchase Flow | REST API Endpoint | `GET /api/inventory/low-stock`, `GET /api/inventory/stock-status` | Computes real-time warehouse availability and flags items at or below reorder thresholds. |
 | **`/forecast` Endpoint** | Purchase Flow | REST API Endpoint | `GET /api/forecast/{month}`, `GET /api/forecast` (`api/forecast_routes.py`) | Forecasts monthly and 30-day unit demand using trained ML models to automate restocking. |
+| **Production Configuration** | Platform Core | Config Module | `backend/config.py` | Centralizes version `1.0.0`, `DATABASE_URL` env loading, `MAX_RECORDS=100000`, model/log/data paths. |
+| **Vectorized 100K KPI Engine** | Analysis Engine | Cached Pandas Engine | `api/analytics_kpis.py`, `data/transactions_100k.csv` | Load-once singleton cache computing revenue, average sales, top vendor, trends on 100K+ rows. |
+| **Executive & Sales APIs** | Integration Layer | FastAPI Routers | `api/executive_routes.py`, `api/sales_routes.py` | Serves `/executive`, `/executive/bi`, `/sales/summary`, `/sales/vendors`, `/sales/trends`, `/sales/top-products`. |
+| **Admin & System Monitoring** | Integration Layer | Health & Model Monitor | `api/admin_routes.py`, `api/forecast_monitor.py` | Executes live subsystem checks (`/system-status`) and real held-out MAE validation (`MAE > 300` rule). |
+| **Centralized Logging** | Platform Core | Rotating File Logger | `api/logger.py`, `logs/system.log` | Structured logging across API startup, endpoints, and validation pipelines. |
+| **Executive BI & Admin Portal** | User Interfaces | Streamlit Dashboard | `dashboard/executive_dashboard.py` | Interactive Plotly (`st.plotly_chart`) Executive KPIs, Advanced BI, and Admin Operations Portal. |
+| **Containerization** | Deployment | Docker & Compose | `Dockerfile`, `docker-compose.yml` | Python 3.11 container exposing port `8000` with `unless-stopped` restart policy. |
+
 

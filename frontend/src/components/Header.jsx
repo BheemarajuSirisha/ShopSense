@@ -15,7 +15,7 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../context/useAuth';
 import { DEMO_USERS } from '../context/demoUsers';
 
-export default function Header({ onOpenSidebar }) {
+export default function Header({ onOpenSidebar, title }) {
   const { user, login, logout } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -40,7 +40,8 @@ export default function Header({ onOpenSidebar }) {
     try {
       await login(null, null, roleKey);
       setDropdownOpen(false);
-      toast.success(`Switched to ${roleKey === 'admin' ? 'Administrator' : 'Merchant Vendor'}`);
+      const label = roleKey === 'admin' ? 'Administrator' : (roleKey === 'customer' ? 'Customer' : 'Merchant Vendor');
+      toast.success(`Switched to ${label}`);
     } catch {
       toast.error('Failed to switch user');
     }
@@ -79,8 +80,14 @@ export default function Header({ onOpenSidebar }) {
         </div>
       </div>
 
-      {/* Right: Notification Bell, Avatar Dropdown, Date Chip */}
+      {/* Right: Module Badge, Date Chip, Notification Bell, Avatar Dropdown */}
       <div className="flex items-center gap-3 sm:gap-4">
+        {title && (
+          <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F0FCFD] border border-[#BCEEF1] text-xs font-semibold text-[#0F2C33] shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-[#2BB8BF]" />
+            <span>{title}</span>
+          </div>
+        )}
         {/* Date Chip on the right */}
         <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#BCEEF1] text-xs font-medium text-[#6B4A62] shadow-xs">
           <Calendar className="w-3.5 h-3.5 text-[#52DEE5]" />
@@ -88,7 +95,7 @@ export default function Header({ onOpenSidebar }) {
         </div>
 
         {/* Development Data Badge */}
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-50/90 border border-cyan-200 text-cyan-800 text-xs font-semibold shadow-xs">
+        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E0F7F8] border border-[#BCEEF1] text-[#0F2C33] text-xs font-semibold shadow-xs">
           <span className="w-2 h-2 rounded-full bg-[#52DEE5] animate-pulse" />
           <span>Development Data</span>
         </div>
@@ -132,7 +139,7 @@ export default function Header({ onOpenSidebar }) {
             <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#BCEEF1] shadow-xl py-2 z-50 text-xs">
               <div className="px-4 py-2 border-b border-[#BCEEF1]/60">
                 <p className="font-semibold text-[#3B0A33]">{user?.name || 'Administrator'}</p>
-                <p className="text-[11px] text-[#A98AA0] truncate">{user?.email || 'admin@shopsense.com'}</p>
+                <p className="text-[11px] text-[#A98AA0] truncate">{user?.email || 'sirisha@gmail.com'}</p>
               </div>
 
               <div className="py-1">

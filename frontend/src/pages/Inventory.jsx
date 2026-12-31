@@ -456,7 +456,7 @@ export default function Inventory() {
                               ? 'bg-rose-50 text-rose-700 border border-rose-200'
                               : isMed
                               ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                              : 'bg-cyan-50 text-cyan-700 border border-cyan-200'
+                              : 'bg-[#E0F7F8] text-[#14363E] border border-[#BCEEF1]'
                           }`}
                         >
                           {rec.priority} Priority
@@ -625,7 +625,7 @@ export default function Inventory() {
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               isSale
-                                ? 'bg-cyan-50 text-cyan-800 border border-cyan-200'
+                                ? 'bg-[#E0F7F8] text-[#0F2C33] border border-[#BCEEF1]'
                                 : isRestock
                                 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                                 : isCancel

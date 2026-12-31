@@ -40,7 +40,15 @@ def get_revenue_analytics():
         overall_growth_pct=summary["overall_growth_pct"],
         monthly_trend=[
             MonthlyRevenueItem(**item) for item in summary["monthly_trend"]
-        ]
+        ],
+        total_units_sold=summary.get("total_units_sold", 0),
+        active_vendors_count=summary.get("active_vendors_count", 0),
+        total_products_count=summary.get("total_products_count", 0),
+        low_stock_items_count=summary.get("low_stock_items_count", 0),
+        revenue_growth_pct=summary.get("revenue_growth_pct", 0.0),
+        orders_growth_pct=summary.get("orders_growth_pct", 0.0),
+        vendors_growth_pct=summary.get("vendors_growth_pct", 0.0),
+        products_growth_pct=summary.get("products_growth_pct", 0.0),
     )
 
 

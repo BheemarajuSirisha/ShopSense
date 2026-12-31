@@ -104,11 +104,12 @@ export default function Login() {
     }
 
     try {
-      const user = await login(email, password);
+      const user = await login(email, password, null, activeTab);
       toast.success(`Welcome back, ${user.name}!`);
       navigate(from, { replace: true });
     } catch (err) {
-      const errorMsg = err.response?.data?.detail?.message || err.response?.data?.detail || 'Invalid email or password';
+      const detail = err.response?.data?.detail;
+      const errorMsg = (typeof detail === 'string' ? detail : detail?.message) || err.message || 'Invalid email or password';
       toast.error(errorMsg);
     }
   };
@@ -116,9 +117,9 @@ export default function Login() {
   // 1-Click Admin Access
   const handleAdminQuickAccess = async () => {
     try {
-      setEmail('admin@shopsense.com');
-      setPassword('AdminPass123');
-      const user = await login('admin@shopsense.com', 'AdminPass123', 'admin');
+      setEmail('sirisha@gmail.com');
+      setPassword('Siri@1426');
+      const user = await login('sirisha@gmail.com', 'Siri@1426', 'admin', 'admin');
       toast.success(`Welcome back, ${user.name}!`);
       navigate(from, { replace: true });
     } catch (err) {
@@ -191,10 +192,9 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#F0FCFD] via-[#E0F7F8] to-[#E6FAF9] flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
       {/* Background Ambient Glows */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#52DEE5]/20 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-[#2BB8BF]/15 blur-3xl pointer-events-none" />
+      
 
       {/* Main Container Card */}
       <motion.div
@@ -281,7 +281,7 @@ export default function Login() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@shopsense.com"
+                  placeholder="sirisha@gmail.com"
                   className="w-full pl-10 pr-4 py-2.5 bg-[#F0FCFD]/50 border border-[#BCEEF1] rounded-xl text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
                 />
               </div>
@@ -343,7 +343,7 @@ export default function Login() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="text-center p-6 space-y-4 rounded-2xl bg-cyan-50/60 border border-cyan-200"
+                className="text-center p-6 space-y-4 rounded-2xl bg-[#F0FCFD] border border-[#BCEEF1]"
               >
                 <div className="w-12 h-12 rounded-full bg-[#52DEE5] text-[#0F2C33] flex items-center justify-center mx-auto shadow-md">
                   <CheckCircle2 className="w-6 h-6" />
@@ -521,7 +521,7 @@ export default function Login() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="vendor@shopsense.com"
+                      placeholder="vendor@gmail.com"
                       className="w-full pl-10 pr-4 py-2.5 bg-[#F0FCFD]/50 border border-[#BCEEF1] rounded-xl text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
                     />
                   </div>
@@ -723,7 +723,7 @@ export default function Login() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="customer@shopsense.com"
+                      placeholder="customer@gmail.com"
                       className="w-full pl-10 pr-4 py-2.5 bg-[#F0FCFD]/50 border border-[#BCEEF1] rounded-xl text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
                     />
                   </div>

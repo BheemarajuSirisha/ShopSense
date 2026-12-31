@@ -192,7 +192,7 @@ export default function CustomerAnalytics() {
 
       {/* Privacy Notice Banner */}
       {data?.privacy_notice && (
-        <div className="p-3.5 rounded-2xl bg-cyan-50/60 border border-cyan-200 flex items-center gap-2.5 text-xs text-cyan-900">
+        <div className="p-3.5 rounded-2xl bg-[#F0FCFD] border border-[#BCEEF1] flex items-center gap-2.5 text-xs text-[#0F2C33]">
           <ShieldCheck className="w-4 h-4 text-[#2BB8BF] shrink-0" />
           <span>{data.privacy_notice}</span>
         </div>

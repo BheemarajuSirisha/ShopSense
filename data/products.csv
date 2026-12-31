@@ -55,3 +55,14 @@ product_id,product_name,category,subcategory,price,cost_price,stock,availability
 163,Black Summer Truffle Butter Jar,Gourmet & Beverage,General Goods,28.0,16.8,63,in_stock,active,42,False
 166,laptops,Jewelry & Luxury,Earrings,345.0,207.0,100,in_stock,active,43,False
 169,laptops,Jewelry & Luxury,Earrings,5000.0,3000.0,46,in_stock,active,47,False
+
+170,AeroBook Pro 14 Ultrabook Laptop,Consumer Electronics,Laptops,1499.0,980.0,32,in_stock,active,46,False
+171,ChronoTi Titanium GMT Watch,Jewelry & Luxury,Timepieces,890.0,520.0,19,in_stock,active,33,False
+172,Suede Atelier Low-Top Sneakers,Fashion & Apparel,Footwear,245.0,135.0,44,in_stock,active,37,False
+173,Lumix Retro Mirrorless Camera 35mm,Consumer Electronics,Cameras,1280.0,810.0,14,in_stock,active,42,False
+174,Nordic Matte Espresso Cup Set,Home & Living,Ceramics,64.0,32.0,68,in_stock,active,39,False
+175,Botanical Peptide Night Repair Serum,Beauty & Wellness,Skincare,92.0,45.0,52,in_stock,active,38,False
+176,Full-Grain Tuscan Travel Backpack,Accessories,Bags,360.0,195.0,27,in_stock,active,36,False
+177,Single-Origin Kyoto Matcha Reserve,Gourmet & Beverage,Beverages,54.0,26.0,75,in_stock,active,41,False
+178,Velvet Saffron & Cedarwood Eau de Parfum,Fragrance & Care,Perfumes,215.0,108.0,36,in_stock,active,43,False
+179,Sculpted 18k Gold Pearl Drop Necklace,Jewelry & Luxury,Necklaces,640.0,375.0,21,in_stock,active,33,False

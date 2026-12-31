@@ -2,7 +2,7 @@ export const DEMO_USERS = {
   admin: {
     id: 'user-admin-1',
     name: 'Siri Admin',
-    email: 'admin@shopsense.com',
+    email: 'sirisha@gmail.com',
     role: 'Platform Administrator',
     tokenRole: 'admin',
     avatar: 'SA',
@@ -13,7 +13,7 @@ export const DEMO_USERS = {
   vendor: {
     id: 'user-merchant-1',
     name: 'Aura Merchant',
-    email: 'merchant@shopsense.com',
+    email: 'vendor@gmail.com',
     role: 'Verified Merchant Vendor',
     tokenRole: 'vendor',
     avatar: 'AM',
@@ -24,7 +24,7 @@ export const DEMO_USERS = {
   customer: {
     id: 'user-customer-1',
     name: 'Aditi Sharma',
-    email: 'aditi.sharma102@devcustomer.shopsense.internal',
+    email: 'customer@gmail.com',
     role: 'Verified Customer',
     tokenRole: 'customer',
     avatar: 'AS',

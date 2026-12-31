@@ -1,0 +1,18 @@
+services:
+  shopsense-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shopsense_api
+    ports:
+      - "8000:8000"
+    environment:
+      - MAX_RECORDS=100000
+      - MAE_RETRAIN_THRESHOLD=300.0
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      - ./models:/app/models
+    restart: unless-stopped
+

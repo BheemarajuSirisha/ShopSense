@@ -440,14 +440,20 @@ class DataCache:
     def _precompute_recommendations(self):
         # 1. Product catalog index
         self.product_catalog.clear()
+        inv_map = {}
+        if not self.df_inventory.empty and "current_stock" in self.df_inventory.columns:
+            inv_map = dict(zip(self.df_inventory["product_id"], self.df_inventory["current_stock"]))
         if not self.df_products.empty:
             for _, row in self.df_products.iterrows():
                 p_id = int(row["product_id"])
+                v_id = int(row.get("vendor_id", 33))
                 self.product_catalog[p_id] = {
                     "product_id": p_id,
                     "product_name": str(row.get("product_name", f"Product {p_id}")),
                     "category": str(row.get("category", "General")),
                     "price": float(row.get("price", 0.0)),
+                    "vendor_id": v_id,
+                    "current_stock": int(inv_map.get(p_id, row.get("stock", 25))),
                     "status": str(row.get("status", "active")),
                 }
 
@@ -519,6 +525,8 @@ class DataCache:
                     "product_name": p_meta["product_name"],
                     "category": p_meta["category"],
                     "price": p_meta["price"],
+                    "vendor_id": p_meta.get("vendor_id", 33),
+                    "current_stock": p_meta.get("current_stock", 25),
                     "score": round(0.95 - (i * 0.05), 2),
                     "reason": "Marketplace bestseller (Recommended for you)"
                 })
@@ -573,6 +581,8 @@ class DataCache:
                 "product_name": p_meta["product_name"],
                 "category": p_meta["category"],
                 "price": p_meta["price"],
+                "vendor_id": p_meta.get("vendor_id", 33),
+                "current_stock": p_meta.get("current_stock", 25),
                 "score": norm_score,
                 "reason": reason
             })

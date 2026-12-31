@@ -55,3 +55,14 @@ inventory_id,product_id,current_stock,warehouse,reorder_level,last_updated,is_sy
 165,165,7,Central Warehouse,15,2026-10-29 16:12:58.256347+05:30,False
 168,168,45,Central Warehouse,15,2026-10-29 16:12:58.256347+05:30,False
 163,163,63,Metro East Facility,15,2026-10-29 16:12:58.256347+05:30,False
+
+170,170,32,Central Warehouse,15,2026-12-02 10:55:00.000000+05:30,False
+171,171,19,Central Warehouse,15,2026-12-02 10:55:00.000000+05:30,False
+172,172,44,Metro East Facility,15,2026-12-02 10:55:00.000000+05:30,False
+173,173,14,West Coast Hub,15,2026-12-02 10:55:00.000000+05:30,False
+174,174,68,Central Warehouse,15,2026-12-02 10:55:00.000000+05:30,False
+175,175,52,Northern Depot,15,2026-12-02 10:55:00.000000+05:30,False
+176,176,27,Central Warehouse,15,2026-12-02 10:55:00.000000+05:30,False
+177,177,75,West Coast Hub,15,2026-12-02 10:55:00.000000+05:30,False
+178,178,36,Metro East Facility,15,2026-12-02 10:55:00.000000+05:30,False
+179,179,21,Central Warehouse,15,2026-12-02 10:55:00.000000+05:30,False

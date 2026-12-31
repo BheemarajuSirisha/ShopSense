@@ -105,6 +105,7 @@ export default function Sidebar({ isOpen, onClose }) {
                 <NavLink
                   key={item.path}
                   to={item.path}
+                  end={item.path === '/'}
                   onClick={() => onClose && onClose()}
                   className={({ isActive }) =>
                     `flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-sm transition-all duration-200 group ${

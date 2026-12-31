@@ -23,6 +23,7 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../context/useAuth';
 import { recommendationsApi, productsApi, transactionsApi } from '../api';
 import { formatINR } from '../utils/formatters';
+import { getProductImage, FALLBACK_PRODUCT_SVG } from '../utils/productImages';
 import Badge from '../components/Badge';
 
 const CATEGORIES = [
@@ -78,7 +79,10 @@ export default function CustomerShop() {
 
     try {
       // 1. Fetch Recommendations for this authenticated customer
-      const recsPromise = recommendationsApi.get({ limit: 6 }).catch(() => []);
+      const recsPromise = recommendationsApi.get({
+        customer_id: user?.customer_id || 44,
+        limit: 6,
+      }).catch(() => []);
       // 2. Fetch Catalog Products
       const prodsPromise = productsApi.getAll({ limit: 60 }).catch(() => []);
 
@@ -95,6 +99,17 @@ export default function CustomerShop() {
 
   // Add to Cart with ML Click Tracking
   const handleAddToCart = async (product, isRecommended = false) => {
+    const availableStock = Number(product.current_stock ?? product.stock ?? 25);
+    const existingItem = cart.find((item) => item.product_id === product.product_id);
+    if (availableStock <= 0) {
+      toast.error(`"${product.product_name}" is currently out of stock.`);
+      return;
+    }
+    if (existingItem && existingItem.quantity >= availableStock) {
+      toast.error(`Only ${availableStock} units available in stock.`);
+      return;
+    }
+
     // ML Click tracking for empirical CTR computation
     try {
       await recommendationsApi.trackInteraction({
@@ -168,13 +183,14 @@ export default function CustomerShop() {
     setIsCheckingOut(true);
 
     try {
-      // Record transaction for each item in PostgreSQL
+      // Record transaction for each item in ledger
       for (const item of cart) {
         await transactionsApi.create({
           product_id: item.product_id,
           vendor_id: item.vendor_id,
+          customer_id: user?.customer_id || 44,
           quantity: item.quantity,
-          amount: item.price * item.quantity,
+          amount: Number((item.price * item.quantity).toFixed(2)),
         });
 
         // Also track purchase interaction
@@ -199,7 +215,9 @@ export default function CustomerShop() {
       // Reload products to reflect decremented stock
       loadData();
     } catch (err) {
-      toast.error(err.response?.data?.detail?.message || 'Checkout failed. Please try again.');
+      const detail = err.response?.data?.detail;
+      const msg = (typeof detail === 'string' ? detail : detail?.message) || err.message || 'Checkout failed. Please try again.';
+      toast.error(msg);
     } finally {
       setIsCheckingOut(false);
     }
@@ -241,9 +259,9 @@ export default function CustomerShop() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-[#0F2C33] font-bold text-sm shadow-lg hover:shadow-cyan-400/20 active:scale-95 transition-all"
+              className="relative inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white font-bold text-sm shadow-lg hover:shadow-cyan-400/20 active:scale-95 transition-all"
             >
-              <ShoppingCart className="w-5 h-5 text-[#0F2C33]" />
+              <ShoppingCart className="w-5 h-5 text-white" />
               <span>My Shopping Cart</span>
               {cartItemCount > 0 && (
                 <span className="w-6 h-6 rounded-full bg-[#0F2C33] text-white text-xs font-bold flex items-center justify-center animate-bounce">
@@ -260,7 +278,7 @@ export default function CustomerShop() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#52DEE5] to-[#2BB8BF] flex items-center justify-center text-white shadow-xs">
-              <Sparkles className="w-4 h-4 text-[#0F2C33]" />
+              <Sparkles className="w-4 h-4 text-white" />
             </div>
             <div>
               <h2 className="text-xl font-bold font-heading text-[#3B0A33] tracking-tight">
@@ -307,12 +325,17 @@ export default function CustomerShop() {
                 >
                   {/* Top Header Card Info */}
                   <div>
-                    {/* Visual Placeholder Banner */}
-                    <div className={`w-full h-32 rounded-xl bg-gradient-to-br ${bgGradient} border border-[#BCEEF1]/60 flex flex-col items-center justify-center p-3 text-center relative overflow-hidden mb-3`}>
-                      <Package className="w-10 h-10 opacity-70 group-hover:scale-110 transition-transform duration-300" />
-                      <span className="text-[10px] uppercase font-bold tracking-wider mt-1 opacity-80">
-                        {item.category}
-                      </span>
+                    {/* Product Image */}
+                    <div className="w-full h-36 rounded-xl border border-[#BCEEF1]/60 relative overflow-hidden mb-3 bg-[#F0FCFD]">
+                      <img
+                        src={getProductImage(item)}
+                        alt={item.product_name}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = FALLBACK_PRODUCT_SVG;
+                        }}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      />
                       {item.score && (
                         <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-xs text-[10px] font-bold text-[#0F2C33] shadow-xs">
                           {Math.round(item.score * 100)}% Match
@@ -466,12 +489,17 @@ export default function CustomerShop() {
                   className="plum-card group relative flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82,222,229,0.06)] hover:shadow-[0_12px_28px_rgba(82,222,229,0.14)] hover:-translate-y-1 transition-all p-4"
                 >
                   <div>
-                    {/* Visual Placeholder */}
-                    <div className={`w-full h-28 rounded-xl bg-gradient-to-br ${bgGradient} border border-[#BCEEF1]/60 flex flex-col items-center justify-center p-2 text-center mb-3`}>
-                      <Package className="w-8 h-8 opacity-70 group-hover:scale-105 transition-transform" />
-                      <span className="text-[10px] uppercase font-bold tracking-wider mt-1 opacity-70">
-                        {p.category}
-                      </span>
+                    {/* Product Image */}
+                    <div className="w-full h-32 rounded-xl border border-[#BCEEF1]/60 overflow-hidden mb-3 bg-[#F0FCFD]">
+                      <img
+                        src={getProductImage(p)}
+                        alt={p.product_name}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = FALLBACK_PRODUCT_SVG;
+                        }}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
                     </div>
 
                     <div className="flex items-center justify-between text-[11px] text-[#A98AA0] mb-1">
@@ -639,7 +667,7 @@ export default function CustomerShop() {
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-cyan-50/80 border border-cyan-200 text-[11px] text-cyan-900 flex items-center gap-2">
+                    <div className="p-3 rounded-xl bg-[#E0F7F8] border border-[#BCEEF1] text-[11px] text-[#0F2C33] flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-[#2BB8BF] shrink-0" />
                       <span>Stock automatically locked & decremented via PostgreSQL atomic transaction.</span>
                     </div>
@@ -647,7 +675,7 @@ export default function CustomerShop() {
                     <button
                       onClick={handleCheckout}
                       disabled={isCheckingOut}
-                      className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-[#0F2C33] font-bold text-sm shadow-md hover:shadow-cyan-400/20 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                      className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#52DEE5] to-[#2BB8BF] text-white font-bold text-sm shadow-md hover:shadow-cyan-400/20 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
                     >
                       {isCheckingOut ? (
                         <span>Processing Order...</span>

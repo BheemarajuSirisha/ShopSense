@@ -12,6 +12,9 @@ const PAGE_TITLES = {
   '/vendors': 'Vendor Management',
   '/products': 'Product Catalog',
   '/inventory': 'Warehouse Inventory',
+  '/forecasting': 'Demand Forecasting',
+  '/customer-analytics': 'Customer Analytics',
+  '/recommendations': 'Recommendation Analytics',
   '/analytics': 'Performance Analytics',
   '/reports': 'Financial Reports',
   '/settings': 'System Settings',
@@ -31,7 +34,7 @@ export default function Layout() {
   const currentTitle = PAGE_TITLES[location.pathname] || 'ShopSense Analytics';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#F0FCFD] to-[#E0F7F8] flex text-[#6B4A62]">
+    <div className="min-h-screen bg-white flex text-[#6B4A62]">
       {/* Toast Notifications Provider in Plum Magenta Palette */}
       <Toaster
         position="top-right"
@@ -92,7 +95,7 @@ export default function Layout() {
           <Outlet />
         </main>
 
-        <footer className="py-6 px-8 border-t border-[#BCEEF1] text-center text-xs text-[#A98AA0] bg-white/40">
+        <footer className="py-6 px-8 border-t border-[#BCEEF1] text-center text-xs text-[#A98AA0] bg-white">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 max-w-7xl mx-auto">
             <span className="font-heading">
               <strong className="text-[#52DEE5]">ShopSense</strong> – Multi-Vendor E-Commerce Analytics Platform

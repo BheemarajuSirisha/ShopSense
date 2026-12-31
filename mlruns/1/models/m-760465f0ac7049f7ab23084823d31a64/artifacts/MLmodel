@@ -1,0 +1,39 @@
+artifact_path: file:C:/Users/SIRI/OneDrive/Desktop/shopsense/mlruns/1/models/m-760465f0ac7049f7ab23084823d31a64/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.7
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: m-760465f0ac7049f7ab23084823d31a64
+model_size_bytes: 1002620
+model_uuid: m-760465f0ac7049f7ab23084823d31a64
+prompts: null
+run_id: b16fba2013fd4a3380ae4f4f3c926a9b
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "integer", "name": "month", "required": true}, {"type": "integer",
+    "name": "quarter", "required": true}, {"type": "long", "name": "is_weekend", "required":
+    true}, {"type": "double", "name": "sin_month", "required": true}, {"type": "double",
+    "name": "cos_month", "required": true}, {"type": "double", "name": "lag_1", "required":
+    true}, {"type": "double", "name": "lag_7", "required": true}, {"type": "double",
+    "name": "rolling_mean_7", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-02 03:47:42.887534'

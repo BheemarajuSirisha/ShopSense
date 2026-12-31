@@ -17,6 +17,7 @@ import { TableSkeleton } from '../components/SkeletonLoader';
 import EmptyState from '../components/EmptyState';
 import { productsApi, vendorsApi } from '../api';
 import { formatINR } from '../utils/formatters';
+import { getProductImage, FALLBACK_PRODUCT_SVG } from '../utils/productImages';
 
 const CATEGORIES = [
   'All',
@@ -230,7 +231,7 @@ export default function Products() {
             <button
               onClick={() => setViewMode('table')}
               className={`p-1.5 rounded-lg text-xs transition-colors ${
-                viewMode === 'table' ? 'bg-[#52DEE5] text-white shadow-xs' : 'text-[#6B4A62] hover:text-[#3B0A33]'
+                viewMode === 'table' ? 'bg-cyan-400 text-[#0F2C33] shadow-xs' : 'text-[#6B4A62] hover:text-[#3B0A33]'
               }`}
               title="Table view"
             >
@@ -239,7 +240,7 @@ export default function Products() {
             <button
               onClick={() => setViewMode('grid')}
               className={`p-1.5 rounded-lg text-xs transition-colors ${
-                viewMode === 'grid' ? 'bg-[#52DEE5] text-white shadow-xs' : 'text-[#6B4A62] hover:text-[#3B0A33]'
+                viewMode === 'grid' ? 'bg-cyan-400 text-[#0F2C33] shadow-xs' : 'text-[#6B4A62] hover:text-[#3B0A33]'
               }`}
               title="Grid view"
             >
@@ -288,12 +289,25 @@ export default function Products() {
                   const isLow = p.stock <= (p.reorder_level || 15);
                   return (
                     <tr key={p.product_id} className="hover:bg-[#F0FCFD]/40 transition-colors group">
-                      <td className="py-4 px-4 sm:px-6">
-                        <div className="font-semibold text-[#3B0A33] group-hover:text-[#52DEE5] transition-colors">
-                          {p.product_name}
-                        </div>
-                        <div className="text-[11px] text-[#A98AA0]">
-                          SKU #{p.product_id.toString().padStart(5, '0')} • {p.warehouse || 'Central'}
+                      <td className="py-3.5 px-4 sm:px-6">
+                        <div className="flex items-center gap-3">
+                          <img
+                            src={getProductImage(p)}
+                            alt={p.product_name}
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = FALLBACK_PRODUCT_SVG;
+                            }}
+                            className="w-11 h-11 rounded-xl object-cover border border-[#BCEEF1] bg-[#F0FCFD] shrink-0 shadow-xs"
+                          />
+                          <div>
+                            <div className="font-semibold text-[#3B0A33] group-hover:text-[#52DEE5] transition-colors">
+                              {p.product_name}
+                            </div>
+                            <div className="text-[11px] text-[#A98AA0]">
+                              SKU #{p.product_id.toString().padStart(5, '0')} • {p.warehouse || 'Central'}
+                            </div>
+                          </div>
                         </div>
                       </td>
 
@@ -360,9 +374,21 @@ export default function Products() {
             return (
               <div
                 key={p.product_id}
-                className="plum-card p-5 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)] hover:shadow-[0_14px_30px_rgba(82, 222, 229,0.14)] hover:-translate-y-0.5 transition-all"
+                className="plum-card group p-5 flex flex-col justify-between bg-white rounded-2xl border border-[#BCEEF1] shadow-[0_8px_24px_rgba(82, 222, 229,0.08)] hover:shadow-[0_14px_30px_rgba(82, 222, 229,0.14)] hover:-translate-y-0.5 transition-all"
               >
                 <div>
+                  <div className="w-full h-36 rounded-xl overflow-hidden border border-[#BCEEF1]/80 bg-[#F0FCFD] mb-3 relative">
+                    <img
+                      src={getProductImage(p)}
+                      alt={p.product_name}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = FALLBACK_PRODUCT_SVG;
+                      }}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <Badge variant="category" size="sm">
                       {p.category}

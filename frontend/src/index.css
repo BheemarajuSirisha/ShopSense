@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --bg-gradient-from: #F0FCFD;
-  --bg-gradient-to: #E0F7F8;
+  --bg-gradient-from: #FFFFFF;
+  --bg-gradient-to: #FFFFFF;
   --sidebar-from: #0F2C33;
   --sidebar-to: #2BB8BF;
   --primary-magenta: #52DEE5;
@@ -19,7 +19,7 @@
 }
 
 body {
-  background: linear-gradient(135deg, #F0FCFD 0%, #E0F7F8 100%);
+  background: #FFFFFF;
   background-attachment: fixed;
   color: #6B4A62;
   font-family: 'Poppins', system-ui, -apple-system, sans-serif;

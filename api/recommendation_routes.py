@@ -1,6 +1,7 @@
 from typing import Optional
 from fastapi import APIRouter, Path, Query, HTTPException, status
 from api.cache import data_cache
+from api.vendor_routes import get_vendor_record
 from api.schemas import (
     RecommendationResponse,
     ProductRecommendationItem
@@ -67,8 +68,12 @@ def list_recommendations(
             "product_name": r["product_name"],
             "category": r["category"],
             "price": r["price"],
+            "vendor_id": r.get("vendor_id", 33),
+            "vendor_name": get_vendor_record(int(r.get("vendor_id", 33)))["business_name"],
+            "current_stock": r.get("current_stock", 25),
             "score": r["score"],
-            "reason": r["reason"]
+            "reason": r["reason"],
+            "recommendation_reason": r["reason"],
         }
         for r in recs
     ]

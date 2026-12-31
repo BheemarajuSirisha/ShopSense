@@ -36,19 +36,27 @@ export function AuthProvider({ children }) {
     };
   };
 
-  const login = async (email, password, presetKey = null) => {
+  const login = async (email, password, presetKey = null, expectedRole = null) => {
     setLoading(true);
 
     try {
+      if (presetKey && !email) {
+        throw new Error('Use demo preset');
+      }
       // 1. Direct API Login
       const res = await authApi.login({
-        email: email.trim(),
-        password: password
+        email: (email || '').trim(),
+        password: password,
+        ...(expectedRole ? { expected_role: expectedRole } : {}),
       });
 
       const token = res.access_token;
       const rawUser = res.user;
       const normalized = normalizeUserData(rawUser, token);
+
+      if (expectedRole && normalized.tokenRole !== expectedRole) {
+        throw new Error(`Access denied: ${normalized.tokenRole} account cannot sign in from the ${expectedRole} tab.`);
+      }
 
       sessionStorage.setItem('shopsense_jwt_token', token);
       sessionStorage.setItem('shopsense_auth_user', JSON.stringify(normalized));

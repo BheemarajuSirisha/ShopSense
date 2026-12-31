@@ -141,6 +141,33 @@ def create_product(payload: ProductCreateRequest):
     )
 
 
+@router.get("/{product_id}", response_model=ProductItem)
+def get_product(product_id: int):
+    """
+    Returns single product by ID.
+    """
+    data_cache.ensure_loaded()
+    match = data_cache.df_products[data_cache.df_products["product_id"] == product_id]
+    if match.empty:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Product #{product_id} not found.")
+
+    row = match.iloc[0]
+    v_id = int(row.get("vendor_id", 33))
+    v_info = get_vendor_record(v_id)
+
+    return ProductItem(
+        product_id=product_id,
+        product_name=str(row.get("product_name", f"Product #{product_id}")),
+        category=str(row.get("category", "General")),
+        price=float(row.get("price", 0.0)),
+        stock=int(row.get("stock", 50)),
+        vendor_id=v_id,
+        vendor_name=v_info["business_name"],
+        warehouse="Central Warehouse",
+        status=str(row.get("status", "active")),
+    )
+
+
 @router.put("/{product_id}", response_model=ProductItem)
 def update_product(product_id: int, payload: ProductUpdateRequest):
     """
