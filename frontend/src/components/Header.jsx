@@ -139,7 +139,7 @@ export default function Header({ onOpenSidebar, title }) {
             <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-[#BCEEF1] shadow-xl py-2 z-50 text-xs">
               <div className="px-4 py-2 border-b border-[#BCEEF1]/60">
                 <p className="font-semibold text-[#3B0A33]">{user?.name || 'Administrator'}</p>
-                <p className="text-[11px] text-[#A98AA0] truncate">{user?.email || 'sirisha@gmail.com'}</p>
+                <p className="text-[11px] text-[#A98AA0] truncate">{user?.email || 'admin@example.com'}</p>
               </div>
 
               <div className="py-1">

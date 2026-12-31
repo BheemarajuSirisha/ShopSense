@@ -2,7 +2,7 @@ export const DEMO_USERS = {
   admin: {
     id: 'user-admin-1',
     name: 'Siri Admin',
-    email: 'sirisha@gmail.com',
+    email: 'admin@example.com',
     role: 'Platform Administrator',
     tokenRole: 'admin',
     avatar: 'SA',
@@ -13,7 +13,7 @@ export const DEMO_USERS = {
   vendor: {
     id: 'user-merchant-1',
     name: 'Aura Merchant',
-    email: 'vendor@gmail.com',
+    email: 'vendor@example.com',
     role: 'Verified Merchant Vendor',
     tokenRole: 'vendor',
     avatar: 'AM',
@@ -24,7 +24,7 @@ export const DEMO_USERS = {
   customer: {
     id: 'user-customer-1',
     name: 'Aditi Sharma',
-    email: 'customer@gmail.com',
+    email: 'customer@example.com',
     role: 'Verified Customer',
     tokenRole: 'customer',
     avatar: 'AS',

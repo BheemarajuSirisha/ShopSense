@@ -22,17 +22,17 @@ flowchart LR
 
 ### 1. Strict Role-Based Access & Portal Isolation
 Each portal tab validates both credentials and account role (`Admin`, `Vendor`, `Customer`), blocking cross-portal login attempts (`403 Forbidden`) and invalid credentials (`401 Unauthorized`):
-- **Administrator Portal (`sirisha@gmail.com`)**:
+- **Administrator Portal**:
   - Real-time KPI overview (Gross Merchandise Value, total orders, units sold, active vendors, low-stock alerts).
   - Vendor partner onboarding, approval, suspension, and revenue benchmarking.
   - Full SKU catalog management, multi-warehouse inventory tracking, and one-click restocking.
   - Paginated transaction ledger with vendor/date filtering and CSV export.
   - Customer RFM segmentation (`High-Value`, `Regular`, `Occasional`, `At-Risk`), cohort analytics, and executive PDF/JSON reports.
   - Header **Switch Persona** menu for testing Admin, Vendor, and Customer views.
-- **Vendor Merchant Portal (`vendor@gmail.com`)**:
+- **Vendor Merchant Portal**:
   - Dedicated merchant dashboard (`My Dashboard`, `My Products`, `My Inventory`, `My Sales`, `My Analytics`, `My Profile`).
   - Self-registration workflow with pending administrator approval state.
-- **Customer Shopping Portal (`customer@gmail.com`)**:
+- **Customer Shopping Portal**:
   - **Recommended For You**: Personalized item-based collaborative filtering & co-purchase recommendations with match scores and explanations.
   - **Marketplace Catalog**: Live search, 8-category filters, quick-view modal, and live inventory counts.
   - **Shopping Cart & Checkout**: Slide-over cart drawer, stock availability guards, checkout order placement (`POST /transactions`), automatic inventory decrement, and **My Orders** ledger tracking.
@@ -110,15 +110,16 @@ backend\venv\Scripts\streamlit.exe run dashboard\app.py --server.port 8501 --ser
 
 ---
 
-## Login Credentials
+## Authentication & Environment Setup
 
-Each login tab accepts only accounts matching that role:
+Portal credentials are never hardcoded in the repository. Copy `backend/.env.example` to `backend/.env` (gitignored) and configure your local environment variables:
 
-| Role Tab | Email | Password | Quick Access |
-| :--- | :--- | :--- | :--- |
-| **Admin** | `sirisha@gmail.com` | `Siri@1426` | **1-Click Admin Access** button |
-| **Vendor** | `vendor@gmail.com` | `pass1234` | Or register a new Vendor account |
-| **Customer** | `customer@gmail.com` | `pass1234` | Or register a new Customer account |
+- `DATABASE_URL` & `SECRET_KEY`
+- `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+- `VENDOR_EMAIL` / `VENDOR_PASSWORD`
+- `CUSTOMER_EMAIL` / `CUSTOMER_PASSWORD`
+
+Each login tab (**Admin**, **Vendor**, **Customer**) enforces strict role matching, and new Vendor/Customer accounts can also register directly from the `/login` screen.
 
 ---
 

@@ -7,8 +7,12 @@ from pydantic import BaseModel
 load_dotenv("backend/.env")
 load_dotenv(".env")
 
-SEED_ADMIN_PASSWORD = os.getenv("SEED_ADMIN_PASSWORD") or "AdminPass123"
-SEED_DEMO_PASSWORD = os.getenv("SEED_DEMO_PASSWORD") or "DemoUser123"
+ADMIN_EMAIL = (os.getenv("ADMIN_EMAIL") or "admin@example.com").lower().strip()
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD") or os.getenv("SEED_ADMIN_PASSWORD") or ""
+VENDOR_EMAIL = (os.getenv("VENDOR_EMAIL") or "vendor@example.com").lower().strip()
+VENDOR_PASSWORD = os.getenv("VENDOR_PASSWORD") or os.getenv("SEED_DEMO_PASSWORD") or ""
+CUSTOMER_EMAIL = (os.getenv("CUSTOMER_EMAIL") or "customer@example.com").lower().strip()
+CUSTOMER_PASSWORD = os.getenv("CUSTOMER_PASSWORD") or os.getenv("SEED_DEMO_PASSWORD") or ""
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -19,7 +23,7 @@ DEMO_ACCOUNTS = {
         "user": {
             "id": "user-admin-1",
             "name": "Siri Admin",
-            "email": "sirisha@gmail.com",
+            "email": ADMIN_EMAIL,
             "role": "admin",
             "vendor_id": None,
             "customer_id": None,
@@ -31,7 +35,7 @@ DEMO_ACCOUNTS = {
         "user": {
             "id": "user-merchant-1",
             "name": "Aura Merchant",
-            "email": "vendor@gmail.com",
+            "email": VENDOR_EMAIL,
             "role": "vendor",
             "vendor_id": 33,
             "vendor_status": "approved",
@@ -44,7 +48,7 @@ DEMO_ACCOUNTS = {
         "user": {
             "id": "user-customer-1",
             "name": "Aditi Sharma",
-            "email": "customer@gmail.com",
+            "email": CUSTOMER_EMAIL,
             "role": "customer",
             "vendor_id": None,
             "customer_id": 44,
@@ -52,18 +56,18 @@ DEMO_ACCOUNTS = {
     },
 }
 
-# Email-keyed account store for strict credential & role verification
+# Email-keyed account store loaded from environment configuration
 REGISTERED_ACCOUNTS: Dict[str, Dict[str, Any]] = {
-    "sirisha@gmail.com": {
-        "password": "Siri@1426",
+    ADMIN_EMAIL: {
+        "password": ADMIN_PASSWORD,
         "response": DEMO_ACCOUNTS["admin"],
     },
-    "vendor@gmail.com": {
-        "password": "pass1234",
+    VENDOR_EMAIL: {
+        "password": VENDOR_PASSWORD,
         "response": DEMO_ACCOUNTS["vendor"],
     },
-    "customer@gmail.com": {
-        "password": "pass1234",
+    CUSTOMER_EMAIL: {
+        "password": CUSTOMER_PASSWORD,
         "response": DEMO_ACCOUNTS["customer"],
     },
 }
@@ -133,7 +137,7 @@ def login(payload: LoginRequest = Body(...)) -> Dict[str, Any]:
 
     record = REGISTERED_ACCOUNTS.get(email)
     if record:
-        if password != record["password"]:
+        if not record["password"] or password != record["password"]:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid email or password",

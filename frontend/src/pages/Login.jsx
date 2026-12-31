@@ -114,12 +114,10 @@ export default function Login() {
     }
   };
 
-  // 1-Click Admin Access
+  // 1-Click Admin Access (uses backend demo session config without embedding secrets in frontend code)
   const handleAdminQuickAccess = async () => {
     try {
-      setEmail('sirisha@gmail.com');
-      setPassword('Siri@1426');
-      const user = await login('sirisha@gmail.com', 'Siri@1426', 'admin', 'admin');
+      const user = await login(null, null, 'admin', 'admin');
       toast.success(`Welcome back, ${user.name}!`);
       navigate(from, { replace: true });
     } catch (err) {
@@ -281,7 +279,7 @@ export default function Login() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="sirisha@gmail.com"
+                  placeholder="admin@example.com"
                   className="w-full pl-10 pr-4 py-2.5 bg-[#F0FCFD]/50 border border-[#BCEEF1] rounded-xl text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
                 />
               </div>
@@ -521,7 +519,7 @@ export default function Login() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="vendor@gmail.com"
+                      placeholder="vendor@example.com"
                       className="w-full pl-10 pr-4 py-2.5 bg-[#F0FCFD]/50 border border-[#BCEEF1] rounded-xl text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
                     />
                   </div>
@@ -723,7 +721,7 @@ export default function Login() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="customer@gmail.com"
+                      placeholder="customer@example.com"
                       className="w-full pl-10 pr-4 py-2.5 bg-[#F0FCFD]/50 border border-[#BCEEF1] rounded-xl text-sm text-[#3B0A33] placeholder-[#A98AA0] focus:outline-none focus:ring-2 focus:ring-[#52DEE5]/20 focus:border-[#52DEE5] transition-all"
                     />
                   </div>
